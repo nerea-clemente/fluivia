@@ -530,6 +530,30 @@
     return h;
   }
 
+  /* ---------- Cifras del panel que suben contando ----------
+     La primera vez que se ve una cifra cuenta desde 0; después, desde el valor
+     que tenía en el paso anterior, y solo si ha cambiado. */
+  var cifrasVistas = {};
+  function contarCifras(raiz) {
+    var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    raiz.querySelectorAll(".kpi strong").forEach(function (el) {
+      var etiqueta = el.parentNode.querySelector("span"), m = /^(\D*?)(\d[\d.]*)/.exec(el.textContent);
+      if (!m) return;
+      var clave = (location.hash || "inicio") + "|" + (etiqueta ? etiqueta.textContent : ""), fin = +m[2].replace(/\./g, "");
+      var desde = clave in cifrasVistas ? cifrasVistas[clave] : 0;
+      cifrasVistas[clave] = fin;
+      if (quieto || desde === fin || !isFinite(fin) || fin > 100000) return;
+      var texto = el.textContent, ini = performance.now(), dur = 600;
+      var poner = function (v) { el.textContent = texto.replace(m[2], new Intl.NumberFormat(document.documentElement.lang).format(v)); };
+      poner(desde);
+      (function paso(t) {
+        var x = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - x, 3);
+        poner(Math.round(desde + (fin - desde) * e));
+        if (x < 1 && el.isConnected) requestAnimationFrame(paso); else el.textContent = texto;
+      })(ini);
+    });
+  }
+
   /* ---------- Pintar ---------- */
   function render(foco) {
     var ruta = rutaActual();
@@ -541,6 +565,7 @@
     cont.innerHTML = html;
     view.replaceChildren(cont);
     vigilarLogos(document);
+    contarCifras(cont);
     // Dentro del móvil, que se vea lo último que ha pasado (o el botón que toca pulsar)
     cont.querySelectorAll(".m-cuerpo").forEach(function (el) {
       var pista = el.querySelector(".pista");

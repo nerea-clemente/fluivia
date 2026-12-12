@@ -25,6 +25,22 @@
       .then(function (res) { if (!res.ok) throw new Error(res.status); });
   };
 
+  /* ---- Formularios: «enviado» con una marca que se dibuja y campos que tiemblan si faltan ---- */
+  var exito = function (el, texto) {
+    el.className = "form-status is-ok";
+    el.textContent = "";
+    var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "check-ok");
+    p.setAttribute("d", "M5 12.5 10 17 19 7");
+    svg.appendChild(p); el.appendChild(svg);
+    var span = document.createElement("span"); span.textContent = texto; el.appendChild(span);
+  };
+  var sacudir = function (form) {
+    form.querySelectorAll(".field.has-error").forEach(function (f) {
+      f.classList.remove("sacude"); void f.offsetWidth; f.classList.add("sacude");
+    });
+  };
+
   /* ---- Textos en cada idioma (según <html lang>) ---- */
   var IDIOMA = (document.documentElement.lang || "es").slice(0, 2);
   var TEXTOS = {
@@ -253,13 +269,12 @@
       status.textContent = "";
 
       var invalid = validate();
-      if (invalid) { invalid.focus(); return; }
+      if (invalid) { sacudir(form); invalid.focus(); return; }
 
       var data = new FormData(form);
       var done = function () {
         form.reset();
-        status.className = "form-status is-ok";
-        status.textContent = t("enviado");
+        exito(status, t("enviado"));
       };
 
       var porCorreo = function () {
@@ -275,8 +290,7 @@
       window.location.href = "mailto:" + CONFIG.CONTACT_EMAIL +
         "?subject=" + encodeURIComponent(t("asuntoContacto", { nombre: data.get("nombre") })) +
         "&body=" + encodeURIComponent(body);
-      status.className = "form-status is-ok";
-      status.textContent = t("correoAbierto");
+      exito(status, t("correoAbierto"));
       };
 
       if (!CONFIG.NETLIFY_FORMS) { porCorreo(); return; }
@@ -354,7 +368,7 @@
       demoStatus.className = "form-status";
       demoStatus.textContent = "";
       var invalid = demoValidate();
-      if (invalid) { invalid.focus(); return; }
+      if (invalid) { sacudir(demoForm); invalid.focus(); return; }
 
       var datos = {
         nombre: demoForm.elements.nombre.value.trim(),
@@ -367,8 +381,7 @@
       };
       var hecho = function () {
         demoForm.reset();
-        demoStatus.className = "form-status is-ok";
-        demoStatus.textContent = t("demoLista", { email: datos.email });
+        exito(demoStatus, t("demoLista", { email: datos.email }));
       };
 
       var demoPorCorreo = function () {
@@ -383,8 +396,7 @@
       window.location.href = "mailto:" + CONFIG.CONTACT_EMAIL +
         "?subject=" + encodeURIComponent(t("demoAsunto", { negocio: datos.negocio })) +
         "&body=" + encodeURIComponent(cuerpo);
-      demoStatus.className = "form-status is-ok";
-      demoStatus.textContent = t("demoCorreoAbierto");
+      exito(demoStatus, t("demoCorreoAbierto"));
       };
 
       // Envío en menos de 3 segundos: un bot. Se le da por bueno sin enviar nada.
