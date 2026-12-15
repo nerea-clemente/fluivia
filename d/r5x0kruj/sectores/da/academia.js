@@ -43,9 +43,9 @@
         if (p === 0) {
           movil = u.movil({ quien: "Frejas mobil", hora: "17.40", titulo: titulo, cuerpo:
             '<div class="caja anim"><p class="peq"><strong>Part 1 · Vælg det ord, der mangler</strong></p><p>On her first night in Dublin, Marta ___ up a conversation with the woman next door.</p>' + u.opc(["A struck", "B made", "C took", "D set"], 1) + "</div>" +
-            u.check([["Det var »struck«, ikke »made«", "falta", "Man siger »strike up a conversation«: at falde i snak med nogen. »Make« hører sammen med »friends«.", " anim anim-2"]]) +
+            u.check([["Det var ”struck“, ikke ”made“", "falta", "Man siger ”strike up a conversation“: at falde i snak med nogen. ”Make“ hører sammen med ”friends”.", " anim anim-2"]]) +
             '<div class="caja"><p class="peq"><strong>Part 3 · Dan det rigtige ord</strong></p><p>Losing the final was a huge ___ for the team. <span class="tenue">(DISAPPOINT)</span></p></div>' +
-            u.check([["disappointment", "ok", "Godt: efter »a huge« skal der et navneord."]]) +
+            u.check([["disappointment", "ok", "Godt: efter ”a huge” skal der et navneord."]]) +
             u.btn("Videre til Reading", true, "ancho")
           });
         } else if (p === 1) {
@@ -53,7 +53,7 @@
             '<div class="caja anim"><p class="peq"><strong>The night library</strong></p><p class="peq">Every Thursday, the library in Hartfield stays open until midnight. Students asked for it: they had nowhere quiet to revise. “We expected five people,” says Joan, the librarian. “Forty <mark>turned up</mark>.”</p></div>' +
             '<div class="fila">' + u.chip("1 ✓", "ok") + u.chip("2 ✓", "ok") + u.chip("3 ✗", "alerta") + u.chip("4 …", "info") + "</div>" +
             '<div class="caja"><p class="peq"><strong>3. What does “turned up” mean?</strong></p>' + u.opc(["A arrived", "B left", "C complained", "D signed up"], 3) + "</div>" +
-            u.check([["Det var »arrived«, ikke »signed up«", "falta", "»Turn up« betyder at dukke op: de regnede med fem, og der kom fyrre. »Sign up« er at melde sig til.", " anim anim-2"]]) +
+            u.check([["Det var ”arrived“, ikke ”signed up“", "falta", "”Turn up“ betyder at dukke op: de regnede med fem, og der kom fyrre. ”Sign up” er at melde sig til.", " anim anim-2"]]) +
             u.btn("Videre til Listening", true, "ancho")
           });
         } else if (p === 2) {
@@ -76,8 +76,8 @@
           movil = u.movil({ quien: "Frejas mobil", hora: "18.14", titulo: "Resultat · Prøve 4", cuerpo:
             '<div class="caja caja-suave anim" style="text-align:center"><p class="tenue">Forventet niveau</p><p class="marca-fuente" style="font-size:24px;line-height:1.2">Du er på vej mod B2</p><p class="tenue">Cirka 166 point. B2 starter ved 160.</p></div>' +
             u.barra(20, 28, "Use of English") + u.barra(31, 42, "Reading") + u.barra(17, 30, "Listening") +
-            u.check([["Listening 7: det var »water bottle«", "falta", "Du skrev »helmet«, men hjelmen får man udleveret: “Just bring a water bottle.”", " anim anim-2"]]) +
-            '<div class="caja caja-alerta anim anim-2"><h5>' + u.icono("alerta") + 'Det skal du øve</h5><ul class="lista-simple"><li><span>Listening Part 2</span><strong>3 fejl</strong></li><li><span>Phrasal verbs med »up«</span><strong>2 fejl</strong></li></ul></div>'
+            u.check([["Listening 7: det var ”water bottle“", "falta", "Du skrev ”helmet”, men hjelmen får man udleveret: “Just bring a water bottle.”", " anim anim-2"]]) +
+            '<div class="caja caja-alerta anim anim-2"><h5>' + u.icono("alerta") + 'Det skal du øve</h5><ul class="lista-simple"><li><span>Listening Part 2</span><strong>3 fejl</strong></li><li><span>Phrasal verbs med ”up”</span><strong>2 fejl</strong></li></ul></div>'
           });
         } else {
           movil = u.movil({ quien: "Frejas mobil", hora: x.fin ? "19.02" : "18.30", titulo: "Mine prøver", cuerpo:

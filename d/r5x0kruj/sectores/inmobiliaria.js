@@ -17,7 +17,7 @@
   dolores: [
     ["Contactos que se enfrían", "Un interesado escribe desde el portal a las 21:30 y nadie le contesta hasta el día siguiente. Para entonces ya ha llamado a otra agencia."],
     ["Visitas a base de mensajes", "Cuadrar una visita lleva diez mensajes, y después nadie pregunta qué le pareció."],
-    ["Propietarios que preguntan", "El propietario pregunta «¿cómo va lo mío?» y, sin datos de visitas, cuesta hablar de bajar el precio."],
+    ["Propietarios que preguntan", "El propietario pregunta “¿cómo va lo mío?” y, sin datos de visitas, cuesta hablar de bajar el precio."],
     ["Papeles hasta la notaría", "La nota simple, el certificado energético y los papeles del banco están repartidos entre correos y carpetas."]
   ],
   casos: [
@@ -41,8 +41,8 @@
         var atico = { titulo: "Ático con terraza", zona: "Ensanche", m2: 110, hab: 3, banos: 2, tono: ["#CFDCE3", "#7F9DAE"] };
         if (x.p === 0) {
           return u.ventana({ quien: "Correo de la agencia", seccion: "Contactos", cuerpo:
-            u.mail({ de: "Portal inmobiliario", sinLogo: true, asunto: "Nuevo contacto para «Piso en C/ Colón 14»", clase: " anim", cuerpo:
-              "<p><strong>Elena Ruiz</strong> · 600 123 456</p><p>«Hola, me interesa el piso. ¿Sigue disponible? ¿Se puede ver esta semana?»</p><p class=\"tenue\">Recibido a las 21:30</p>" }) +
+            u.mail({ de: "Portal inmobiliario", sinLogo: true, asunto: "Nuevo contacto para “Piso en C/ Colón 14”", clase: " anim", cuerpo:
+              "<p><strong>Elena Ruiz</strong> · 600 123 456</p><p>“Hola, me interesa el piso. ¿Sigue disponible? ¿Se puede ver esta semana?”</p><p class=\"tenue\">Recibido a las 21:30</p>" }) +
             '<div class="fila">' + u.chip("Pablo no está conectado", "pend") + u.btn("Ver qué pasa", true) + "</div>"
           });
         }

@@ -25,7 +25,7 @@
       .then(function (res) { if (!res.ok) throw new Error(res.status); });
   };
 
-  /* ---- Formularios: «enviado» con una marca que se dibuja y campos que tiemblan si faltan ---- */
+  /* ---- Formularios: “enviado” con una marca que se dibuja y campos que tiemblan si faltan ---- */
   var exito = function (el, texto) {
     el.className = "form-status is-ok";
     el.textContent = "";
@@ -58,7 +58,7 @@
       demoError: "No hemos podido enviarla. Inténtalo de nuevo en un momento o escríbenos a {email}.",
       demoQuiero: "Quiero ver la demo.", demoAsunto: "Quiero ver la demo · {negocio}",
       demoCorreoAbierto: "Se ha abierto tu programa de correo con la petición preparada. Envíala y te mandamos la demo.",
-      interes: "Me interesa «{x}». "
+      interes: "Me interesa “{x}”. "
     },
     en: {
       abrirMenu: "Open menu", cerrarMenu: "Close menu",
@@ -90,7 +90,7 @@
       demoError: "Vi kunne ikke sende den. Prøv igen om lidt, eller skriv til os på {email}.",
       demoQuiero: "Jeg vil gerne se demoen.", demoAsunto: "Jeg vil gerne se demoen · {negocio}",
       demoCorreoAbierto: "Dit mailprogram er åbnet med forespørgslen klar. Send den, så sender vi dig demoen.",
-      interes: "Jeg er interesseret i »{x}«. "
+      interes: "Jeg er interesseret i ”{x}”. "
     }
   };
   var T = TEXTOS[IDIOMA] || TEXTOS.es;
@@ -244,13 +244,13 @@
       return firstInvalid;
     };
 
-    // Los enlaces «Me interesa» llevan el nombre en español; aquí se traduce.
+    // Los enlaces “Me interesa” llevan el nombre en español; aquí se traduce.
     var PRODUCTOS = {
       en: { "Consultas en orden": "Enquiries, sorted", "Citas sin llamadas": "Bookings without calls", "Documentos sin perseguir": "Documents without chasing", "Oficina digital": "Digital office", "Ver una demo": "See a demo" },
       da: { "Consultas en orden": "Styr på henvendelserne", "Citas sin llamadas": "Booking uden opkald", "Documentos sin perseguir": "Dokumenter uden rykkere", "Oficina digital": "Digitalt kontor", "Ver una demo": "Se en demo" }
     };
 
-    // Si se llega desde «Me interesa», prepara el mensaje con el producto
+    // Si se llega desde “Me interesa”, prepara el mensaje con el producto
     try {
       var interes = new URLSearchParams(window.location.search).get("interes");
       if (interes && !form.elements.mensaje.value) {

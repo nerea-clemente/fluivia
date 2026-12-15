@@ -9,7 +9,7 @@ const URL_VIES = 'https://ec.europa.eu/taxation_customs/vies/rest-api/ms';
 // Devuelve { estado: 'valido' | 'no-valido' | 'no-disponible', nombre, direccion, detalle }.
 export async function comprobar(nif, fetcher = fetch) {
   const pais = nif.slice(0, 2), numero = nif.slice(2);
-  // Grecia usa «EL» en VIES aunque su código de país sea GR.
+  // Grecia usa “EL” en VIES aunque su código de país sea GR.
   const ms = pais === 'GR' ? 'EL' : pais;
   let res;
   try {
@@ -22,7 +22,7 @@ export async function comprobar(nif, fetcher = fetch) {
   try { d = await res.json(); } catch { return { estado: 'no-disponible', detalle: 'Respuesta de VIES no válida' }; }
   const valido = d.isValid === true || d.valid === true;
   const errorUsuario = String(d.userError || '');
-  // VIES responde «no válido» también cuando el servicio de ese país está caído.
+  // VIES responde “no válido” también cuando el servicio de ese país está caído.
   if (!valido && errorUsuario && errorUsuario !== 'VALID' && errorUsuario !== 'INVALID') {
     return { estado: 'no-disponible', detalle: `VIES no ha podido comprobarlo ahora (${errorUsuario})` };
   }

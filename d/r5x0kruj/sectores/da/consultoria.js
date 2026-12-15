@@ -17,7 +17,7 @@
   dolores: [
     ["Tilbud, der tager flere dage", "Efter hvert møde sidder nogen og laver et tilbud ved at kopiere det sidste. Imens bliver kunden kold."],
     ["Halve opstarter", "Hver ny kunde bliver sat op i hånden, med spørgeskema, adgange, mapper og opgaver, og der mangler altid noget. Første uge går med at jagte adgangskoder."],
-    ["Godkendelser, der forsvinder i indbakken", "»Her er version 3«, svar i en anden tråd og en talebesked på Messenger. Til sidst ved ingen, hvilken version der var den rigtige, eller hvem der sagde ja."],
+    ["Godkendelser, der forsvinder i indbakken", "”Her er version 3”, svar i en anden tråd og en talebesked på Messenger. Til sidst ved ingen, hvilken version der var den rigtige, eller hvem der sagde ja."],
     ["Rapporter og fakturaer, der æder to dage", "I starten af måneden skal tal fra Meta, Google og hjemmesiden ind i en præsentation, timerne tælles sammen, og fakturaerne laves, kunde for kunde."]
   ],
   casos: [
@@ -41,7 +41,7 @@
           return u.ventana({ quien: "Idas computer", seccion: "Tilbud", cuerpo:
             '<div class="entre"><strong>Bageriet Holm · første møde</strong>' + u.chip("I dag kl. 10.00 · 40 min.", "info") + "</div>" +
             u.ficha([["Med", "Anders Holm og hans søster Lise"], ["Virksomhed", "Håndværksbageri med to butikker"], ["Kom via", "Anbefalet af Tandlæge Ravn"]]) +
-            '<div class="caja anim"><h5>' + u.icono("mic") + 'Det, der blev sagt</h5><p class="tenue">»Vi vil gerne sælge lagkager på bestilling via hjemmesiden. Lige nu foregår det hele over telefonen.« · »Min søster tager sig af Instagram, når hun har tid.« · »Vi havde tænkt omkring 4.500 kr. om måneden, ikke meget mere.«</p></div>' +
+            '<div class="caja anim"><h5>' + u.icono("mic") + 'Det, der blev sagt</h5><p class="tenue">”Vi vil gerne sælge lagkager på bestilling via hjemmesiden. Lige nu foregår det hele over telefonen.“ · ”Min søster tager sig af Instagram, når hun har tid.“ · ”Vi havde tænkt omkring 4.500 kr. om måneden, ikke meget mere.”</p></div>' +
             u.campos([["Idas noter", "Start med sociale medier og lokale annoncer. Begge søskende skal sige ja. De vil gerne i gang før jul."]]) +
             '<div class="fila">' + u.btn("Lav tilbuddet", true) + "</div>"
           });
@@ -229,7 +229,7 @@
         if (x.p === 2) {
           return u.ventana({ quien: "Lauras computer", seccion: "Godkendelser", cuerpo:
             '<div class="entre"><strong>Drømmekage · fredag d. 13.</strong>' + u.chip("Rettelse ønsket", "alerta") + "</div>" +
-            '<div class="caja anim"><h5>' + u.icono("chat") + "Kommentar fra Anders</h5><p>»En hel drømmekage koster 95 kr., ikke 85 kr.«</p><p class=\"tenue\">Til version 1 · mandag kl. 19.42</p></div>" +
+            '<div class="caja anim"><h5>' + u.icono("chat") + "Kommentar fra Anders</h5><p>”En hel drømmekage koster 95 kr., ikke 85 kr.”</p><p class=\"tenue\">Til version 1 · mandag kl. 19.42</p></div>" +
             '<div class="dos anim anim-2">' +
               "<div>" + opslag(t3, "Drømmekage · 85 kr.") + '<p class="peq tenue">Version 1</p></div>' +
               "<div>" + opslag(t3, "Drømmekage · 95 kr.") + '<p class="peq"><strong>Version 2</strong> · prisen er rettet</p></div>' +

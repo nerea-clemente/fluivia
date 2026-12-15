@@ -17,7 +17,7 @@
   dolores: [
     ["Perseguir la documentación", "Cada trimestre se escribe uno a uno a 140 clientes para que manden facturas y extractos, y se apunta en un Excel quién falta."],
     ["Facturas en mil formatos", "Llegan fotos de tickets, PDF y papeles arrugados, y alguien los teclea uno a uno en el programa de contabilidad."],
-    ["Las mismas preguntas", "Por WhatsApp y a cualquier hora te preguntan «¿hasta cuándo tengo para el IVA?» o «¿me puedo desgravar el coche?»."],
+    ["Las mismas preguntas", "Por WhatsApp y a cualquier hora te preguntan “¿hasta cuándo tengo para el IVA?” o “¿me puedo desgravar el coche?”."],
     ["Altas que se alargan", "Para dar de alta a un cliente nuevo hacen falta varios correos y siempre falta un papel."]
   ],
   casos: [

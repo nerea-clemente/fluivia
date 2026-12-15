@@ -4,11 +4,11 @@
   publish = "_site"
   # Solo se publica la web si ha cambiado algo de la web. Los cambios de la
   # Oficina (oficina/) van a Cloudflare y no gastan despliegues de Netlify.
-  # «git diff --quiet» sale con 0 (= no construir) si no hay cambios.
+  # “git diff --quiet” sale con 0 (= no construir) si no hay cambios.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!oficina' ':!README.md'"
 
 # Respuesta automática a los formularios: netlify/functions/submission-created.mjs
-# (usa los textos de oficina/src/correo.js). Los formularios «contacto» y «demo»
+# (usa los textos de oficina/src/correo.js). Los formularios “contacto” y “demo”
 # los detecta Netlify solo, por el data-netlify="true" del HTML.
 [functions]
   directory = "netlify/functions"

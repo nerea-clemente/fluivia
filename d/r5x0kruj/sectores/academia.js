@@ -43,17 +43,17 @@
         if (p === 0) {
           movil = u.movil({ quien: "Móvil de Lucía", hora: "17:40", titulo: titulo, cuerpo:
             '<div class="caja anim"><p class="peq"><strong>Part 1 · Elige la palabra que falta</strong></p><p>On her first night in Dublin, Marta ___ up a conversation with the woman next door.</p>' + u.opc(["A struck", "B made", "C took", "D set"], 1) + "</div>" +
-            u.check([["Era «struck», no «made»", "falta", "Se dice «strike up a conversation»: empezar a hablar con alguien. «Make» va con «friends».", " anim anim-2"]]) +
+            u.check([["Era “struck”, no “made”", "falta", "Se dice “strike up a conversation”: empezar a hablar con alguien. “Make” va con “friends”.", " anim anim-2"]]) +
             '<div class="caja"><p class="peq"><strong>Part 3 · Forma la palabra</strong></p><p>Losing the final was a huge ___ for the team. <span class="tenue">(DISAPPOINT)</span></p></div>' +
-            u.check([["disappointment", "ok", "Bien: después de «a huge» va un sustantivo."]]) +
+            u.check([["disappointment", "ok", "Bien: después de “a huge” va un sustantivo."]]) +
             u.btn("Pasar al Reading", true, "ancho")
           });
         } else if (p === 1) {
           movil = u.movil({ quien: "Móvil de Lucía", hora: "17:52", titulo: titulo, cuerpo:
-            '<div class="caja anim"><p class="peq"><strong>The night library</strong></p><p class="peq">Every Thursday, the library in Hartfield stays open until midnight. Students asked for it: they had nowhere quiet to revise. «We expected five people,» says Joan, the librarian. «Forty <mark>turned up</mark>.»</p></div>' +
+            '<div class="caja anim"><p class="peq"><strong>The night library</strong></p><p class="peq">Every Thursday, the library in Hartfield stays open until midnight. Students asked for it: they had nowhere quiet to revise. “We expected five people,” says Joan, the librarian. “Forty <mark>turned up</mark>.”</p></div>' +
             '<div class="fila">' + u.chip("1 ✓", "ok") + u.chip("2 ✓", "ok") + u.chip("3 ✗", "alerta") + u.chip("4 …", "info") + "</div>" +
-            '<div class="caja"><p class="peq"><strong>3. What does «turned up» mean?</strong></p>' + u.opc(["A arrived", "B left", "C complained", "D signed up"], 3) + "</div>" +
-            u.check([["Era «arrived», no «signed up»", "falta", "«Turn up» es aparecer, llegar: esperaban a cinco y llegaron cuarenta. «Sign up» es apuntarse.", " anim anim-2"]]) +
+            '<div class="caja"><p class="peq"><strong>3. What does “turned up” mean?</strong></p>' + u.opc(["A arrived", "B left", "C complained", "D signed up"], 3) + "</div>" +
+            u.check([["Era “arrived”, no “signed up”", "falta", "“Turn up” es aparecer, llegar: esperaban a cinco y llegaron cuarenta. “Sign up” es apuntarse.", " anim anim-2"]]) +
             u.btn("Pasar al Listening", true, "ancho")
           });
         } else if (p === 2) {
@@ -76,8 +76,8 @@
           movil = u.movil({ quien: "Móvil de Lucía", hora: "18:14", titulo: "Resultado · Examen 4", cuerpo:
             '<div class="caja caja-suave anim" style="text-align:center"><p class="tenue">Banda estimada</p><p class="marca-fuente" style="font-size:24px;line-height:1.2">Vas camino del B2</p><p class="tenue">Unos 166 puntos. El B2 empieza en 160.</p></div>' +
             u.barra(20, 28, "Use of English") + u.barra(31, 42, "Reading") + u.barra(17, 30, "Listening") +
-            u.check([["Listening 7: era «water bottle»", "falta", "Pusiste «helmet», pero el casco lo dan ellos: «Just bring a water bottle.»", " anim anim-2"]]) +
-            '<div class="caja caja-alerta anim anim-2"><h5>' + u.icono("alerta") + 'Para repasar</h5><ul class="lista-simple"><li><span>Listening Part 2</span><strong>3 fallos</strong></li><li><span>Phrasal verbs con «up»</span><strong>2 fallos</strong></li></ul></div>'
+            u.check([["Listening 7: era “water bottle”", "falta", "Pusiste “helmet”, pero el casco lo dan ellos: “Just bring a water bottle.”", " anim anim-2"]]) +
+            '<div class="caja caja-alerta anim anim-2"><h5>' + u.icono("alerta") + 'Para repasar</h5><ul class="lista-simple"><li><span>Listening Part 2</span><strong>3 fallos</strong></li><li><span>Phrasal verbs con “up”</span><strong>2 fallos</strong></li></ul></div>'
           });
         } else {
           movil = u.movil({ quien: "Móvil de Lucía", hora: x.fin ? "19:02" : "18:30", titulo: "Mis exámenes", cuerpo:

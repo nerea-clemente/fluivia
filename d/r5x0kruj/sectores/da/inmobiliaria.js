@@ -17,7 +17,7 @@
   dolores: [
     ["Interesserede, der bliver kolde", "En køber skriver via Boligsiden kl. 21.30 og får først svar næste dag. Til den tid har hun ringet til en anden mægler."],
     ["Fremvisninger via sms-ping-pong", "Det tager ti beskeder at finde en tid, og bagefter spørger ingen, hvad køberen syntes."],
-    ["Sælgere, der spørger", "Sælgeren spørger »hvordan går det med vores hus?«, og uden tal fra fremvisningerne er det svært at tale om at sætte prisen ned."],
+    ["Sælgere, der spørger", "Sælgeren spørger ”hvordan går det med vores hus?”, og uden tal fra fremvisningerne er det svært at tale om at sætte prisen ned."],
     ["Papirer frem til overtagelsen", "Tilstandsrapporten, energimærket og lånetilbuddet ligger spredt ud over mails og mapper."]
   ],
   casos: [
@@ -41,8 +41,8 @@
         var atico = { titulo: "Penthouse med tagterrasse", zona: "Havnen", m2: 110, hab: 3, banos: 2, tono: ["#CFDCE3", "#7F9DAE"] };
         if (x.p === 0) {
           return u.ventana({ quien: "Mæglerens indbakke", seccion: "Henvendelser", cuerpo:
-            u.mail({ de: "Boligsiden", sinLogo: true, asunto: "Ny henvendelse om »Lejlighed, Vestergade 14«", clase: " anim", cuerpo:
-              "<p><strong>Emma Lund</strong> · 20 12 34 56</p><p>»Hej. Jeg er interesseret i lejligheden. Er den stadig til salg? Kan jeg se den i denne uge?«</p><p class=\"tenue\">Modtaget kl. 21.30</p>" }) +
+            u.mail({ de: "Boligsiden", sinLogo: true, asunto: "Ny henvendelse om ”Lejlighed, Vestergade 14”", clase: " anim", cuerpo:
+              "<p><strong>Emma Lund</strong> · 20 12 34 56</p><p>”Hej. Jeg er interesseret i lejligheden. Er den stadig til salg? Kan jeg se den i denne uge?”</p><p class=\"tenue\">Modtaget kl. 21.30</p>" }) +
             '<div class="fila">' + u.chip("Peter er ikke online", "pend") + u.btn("Se, hvad der sker", true) + "</div>"
           });
         }

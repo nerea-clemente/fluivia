@@ -178,7 +178,7 @@ export const PLANTILLAS = {
   'datos-facturacion': {
     nombre: 'Pedir los datos para facturar',
     asunto: 'Lo que necesito para la factura',
-    texto: 'Hola, {nombre}:\n\nPara preparar la factura necesito estos datos:\n\n· Razón social\n· NIF\n· Dirección fiscal\n\n[[Te|Os]] facturo desde Dinamarca, que también es UE, así que la factura irá sin IVA y con «inversión del sujeto pasivo»: el IVA lo declaráis vosotros en vuestra declaración trimestral. Para eso vuestro NIF tiene que estar dado de alta en el registro de operaciones intracomunitarias (ROI). Si no lo está, vuestra gestoría lo hace en un momento con el modelo 036.\n\nGracias,\nNerea',
+    texto: 'Hola, {nombre}:\n\nPara preparar la factura necesito estos datos:\n\n· Razón social\n· NIF\n· Dirección fiscal\n\n[[Te|Os]] facturo desde Dinamarca, que también es UE, así que la factura irá sin IVA y con “inversión del sujeto pasivo”: el IVA lo declaráis vosotros en vuestra declaración trimestral. Para eso vuestro NIF tiene que estar dado de alta en el registro de operaciones intracomunitarias (ROI). Si no lo está, vuestra gestoría lo hace en un momento con el modelo 036.\n\nGracias,\nNerea',
   },
   propuesta: {
     nombre: 'Envío de propuesta',
@@ -262,7 +262,7 @@ const PROBLEMA_DA = {
 
 // La frase del primer correo que muestra que sabemos cómo es su día a día.
 const GANCHO = {
-  gestoria: 'En muchas gestorías, cada trimestre se va media semana persiguiendo facturas y contestando «¿hasta cuándo tengo para el IVA?».',
+  gestoria: 'En muchas gestorías, cada trimestre se va media semana persiguiendo facturas y contestando “¿hasta cuándo tengo para el IVA?”.',
   inmobiliaria: 'En muchas inmobiliarias, un contacto que escribe desde Idealista a las nueve de la noche ya ha llamado a otra agencia cuando se le contesta al día siguiente.',
   clinica: 'En muchas clínicas, el teléfono suena en mitad de las sesiones y los huecos de las cancelaciones se quedan vacíos.',
   academia: 'En muchas academias, las matrículas de septiembre y las renovaciones de junio se comen horas, y las familias preguntan lo mismo cada semana.',
@@ -282,7 +282,7 @@ const OFERTA = {
 };
 
 // ---- Correos en español: los firma Nerea, como en Study and Beyond -------------
-// Remitente «Nerea de Fluivia», texto sin tarjeta (parece escrito a mano) y, al
+// Remitente “Nerea de Fluivia”, texto sin tarjeta (parece escrito a mano) y, al
 // final, la firma con el isotipo y el WhatsApp de España.
 export const WHATSAPP_ES = '+34 635 369 915';
 const WHATSAPP_URL = 'https://wa.me/34635369915';
@@ -332,7 +332,7 @@ export function rellenar(t, c, env) {
     sector_plural_da: SECTOR_DA_PLURAL[c.sector] || 'små virksomheder', demo: enlaceDemo(env, c.sector, c.empresa, idiomaDe(c)), cita: env.CITA_URL || 'responde a este correo y buscamos un hueco',
     oferta: OFERTA[c.sector] || '',
     asunto_1: ASUNTO[c.sector] || '¿Cuánto tiempo se va en {empresa} en tareas que se repiten?',
-    // Para meterla en una frase: «Una pregunta rápida: ¿cuántas…?»
+    // Para meterla en una frase: “Una pregunta rápida: ¿cuántas…?”
     pregunta: (ASUNTO[c.sector] || '¿Cuánto tiempo se va en {empresa} en tareas que se repiten?').replace(/^¿(.)/, (m, x) => '¿' + x.toLowerCase()),
     coste: COSTE[c.sector] || 'Como son cinco minutos aquí y allá, casi nadie lo cuenta como un problema, pero sumados son horas cada semana.',
     problema: PROBLEMA[c.sector] || 'las tareas que se repiten cada semana',
@@ -340,7 +340,7 @@ export function rellenar(t, c, env) {
     scene_da: ESCENA_DA[c.sector] || 'De samme opgaver gentager sig hver uge: svar på de faste spørgsmål, påmindelser og data, der skal flyttes fra ét sted til et andet.',
     problema_da: PROBLEMA_DA[c.sector] || 'de opgaver, der gentager sig hver uge',
     gancho: GANCHO[c.sector] || 'Muchas pequeñas empresas pierden horas cada semana contestando lo mismo, pidiendo papeles o pasando datos de un sitio a otro.' };
-  // Sin nombre de persona: «Hola:» / «Hej» en vez de «Hola, :».
+  // Sin nombre de persona: “Hola:” / “Hej” en vez de “Hola, :”.
   // Dos pasadas: algunos valores (el asunto del sector) llevan a su vez {empresa}.
   const poner = (x) => x.replace(/\{(\w+)\}/g, (m, k) => (k in vals ? vals[k] : m));
   return poner(poner(String(t))).replace(/\n{3,}/g, '\n\n')

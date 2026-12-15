@@ -18,7 +18,7 @@ case "$IDIOMA" in
   es) ORIGEN="." ; DOMINIO="https://fluivia.es" ;;
   en) ORIGEN="en"; DOMINIO="https://fluivia.ai" ;;
   da) ORIGEN="da"; DOMINIO="https://fluivia.dk" ;;
-  *) echo "IDIOMA tiene que ser es, en o da (es «$IDIOMA»)"; exit 1 ;;
+  *) echo "IDIOMA tiene que ser es, en o da (es “$IDIOMA”)"; exit 1 ;;
 esac
 
 rm -rf _site
@@ -40,4 +40,4 @@ printf 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' "$DOMINIO" > _site
 if [ "$IDIOMA" = "es" ]; then
   printf '/en/*  https://fluivia.ai/:splat  301!\n/da/*  https://fluivia.dk/:splat  301!\n' > _site/_redirects
 fi
-echo "Web en «$IDIOMA» lista en _site/ ($(find _site -type f | wc -l) archivos)"
+echo "Web en “$IDIOMA” lista en _site/ ($(find _site -type f | wc -l) archivos)"

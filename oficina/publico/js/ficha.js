@@ -98,13 +98,13 @@
     if (pais === "DK") {
       h = caja("fiscal-info", "fiscal", "<p><strong>Cliente en Dinamarca:</strong> su factura lleva el 25 % de <em>moms</em>.</p>");
     } else if (!nif) {
-      h = caja("fiscal-pend", "alerta", "<p><strong>Falta el NIF-IVA.</strong> Sin él no se puede facturar sin IVA danés. Usa la plantilla «Pedir los datos para facturar».</p>");
+      h = caja("fiscal-pend", "alerta", "<p><strong>Falta el NIF-IVA.</strong> Sin él no se puede facturar sin IVA danés. Usa la plantilla “Pedir los datos para facturar”.</p>");
       chip = "pend";
     } else if (!/^[A-Z]{2}[A-Z0-9]{2,13}$/.test(nif)) {
       h = caja("fiscal-mal", "alerta", "<p><strong>El NIF-IVA no tiene buen formato.</strong> Escríbelo con el prefijo del país, por ejemplo ESB12345678.</p>");
       chip = "mal";
     } else if (comprobado && v.estado === "valido") {
-      h = caja("fiscal-ok", "check", "<p><strong>Válido en VIES</strong> (comprobado el " + esc(Of.momento(v.fecha)) + ")" + (v.nombre ? ": " + esc(v.nombre) : "") + ".</p><p>Su factura va <strong>sin IVA</strong>, con la mención «Inversión del sujeto pasivo / Reverse charge».</p>");
+      h = caja("fiscal-ok", "check", "<p><strong>Válido en VIES</strong> (comprobado el " + esc(Of.momento(v.fecha)) + ")" + (v.nombre ? ": " + esc(v.nombre) : "") + ".</p><p>Su factura va <strong>sin IVA</strong>, con la mención “Inversión del sujeto pasivo / Reverse charge”.</p>");
     } else if (comprobado && v.estado === "no-valido") {
       h = caja("fiscal-mal", "alerta", "<p><strong>No válido en VIES</strong> (comprobado el " + esc(Of.momento(v.fecha)) + ").</p><p>Normalmente es que no está dado de alta en operaciones intracomunitarias (ROI). Pídele que su gestoría lo haga con el modelo 036. Hasta entonces, su factura tendría que llevar el 25 % de IVA danés.</p>");
       chip = "mal";
@@ -157,7 +157,7 @@
     ["enviar-correo", "abrir-programar", "probar-correo"].forEach(function (k) { $(k).hidden = !c.email; });
     if (!nuevo) {
       var enEs = (c.idioma || (c.pais === "DK" ? "da" : "es")) === "es";
-      $("correo-a").textContent = !c.email ? "No tiene correo: copia el texto y mándalo por SMS, WhatsApp o LinkedIn." : (enEs ? "Sale como «Nerea de Fluivia», con tu firma y el WhatsApp, a " : "Sale desde Fluivia (info@fluivia.ai) a ") + c.email + ". La prueba te llega a ti.";
+      $("correo-a").textContent = !c.email ? "No tiene correo: copia el texto y mándalo por SMS, WhatsApp o LinkedIn." : (enEs ? "Sale como “Nerea de Fluivia”, con tu firma y el WhatsApp, a " : "Sale desde Fluivia (info@fluivia.ai) a ") + c.email + ". La prueba te llega a ti.";
       cargarProgramados();
       // Correo preparado desde la importación: se deja listo en la caja de correo.
       if (c.borrador && !$("correo-asunto").value && !$("correo-texto").value) {
@@ -224,7 +224,7 @@
     var texto = $("apunte-texto").value.trim();
     if (!texto) { Of.aviso("Escribe qué ha pasado.", true); $("apunte-texto").focus(); return; }
     c.historial = (c.historial || []).concat([{ fecha: new Date().toISOString(), tipo: $("apunte-tipo").value, texto: texto }]);
-    // Si estaba en «nuevo» y ya le has escrito o llamado, pasa a «contactado».
+    // Si estaba en “nuevo” y ya le has escrito o llamado, pasa a “contactado”.
     if (etapa === "nuevo" && $("apunte-tipo").value !== "nota") { etapa = "contactado"; pintarEtapas(); }
     guardar().then(function () { $("apunte-texto").value = ""; }).catch(function () {});
   });
@@ -232,13 +232,13 @@
   // ---- Secuencia de prospección: al mandar un paso, se apunta el siguiente ----
   // (días después, qué toca). Todos empiezan en el paso 1: aún no ven el problema.
   var SIGUIENTE = {
-    "primer-contacto": [4, "Paso 2: correo «Cómo lo resuelven otros» (si no ha contestado)"],
-    "linkedin-es": [4, "Paso 2: «Cómo lo resuelven otros», por correo o LinkedIn"],
+    "primer-contacto": [4, "Paso 2: correo “Cómo lo resuelven otros” (si no ha contestado)"],
+    "linkedin-es": [4, "Paso 2: “Cómo lo resuelven otros”, por correo o LinkedIn"],
     "segundo-contacto": [4, "Paso 3: correo con la demo y la llamada (si ha dicho que sí, ya)"],
     "tercer-contacto": [5, "Llamar o escribir por LinkedIn si no ha contestado"],
     "caso-estudio": [5, "Seguimiento del caso real gratis"],
-    "primer-contacto-dk": [4, "Trin 2: «Hvordan andre løser det» (hvis intet svar)"],
-    "linkedin-dk": [4, "Trin 2: «Hvordan andre løser det», på mail eller LinkedIn"],
+    "primer-contacto-dk": [4, "Trin 2: “Hvordan andre løser det” (hvis intet svar)"],
+    "linkedin-dk": [4, "Trin 2: “Hvordan andre løser det”, på mail eller LinkedIn"],
     "segundo-contacto-dk": [4, "Mandar la demo si ha dicho que sí; si no, llamar"],
     "tras-demo": [5, "Llamar para hablar de la demo"]
   };
@@ -340,7 +340,7 @@
     var v = $("correo-texto").value.trim();
     if (!v) { Of.aviso("No hay texto que copiar.", true); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () {
-      Of.aviso("Texto copiado. Cuando lo mandes, apúntalo como «LinkedIn».");
+      Of.aviso("Texto copiado. Cuando lo mandes, apúntalo como “LinkedIn”.");
       $("apunte-tipo").value = "linkedin";
       if (!$("apunte-texto").value) $("apunte-texto").value = "Mensaje por LinkedIn: " + ($("correo-asunto").value || "primer contacto") + ".";
     }, function () { $("correo-texto").select(); Of.aviso("Cópialo con Ctrl+C"); });

@@ -15,7 +15,7 @@
   panel: ["Beskeder", "Bestillinger", "Leverandører", "Kundeklub", "Anmeldelser"],
   situacion: "To boghandlere, en eftermiddagshjælp og omkring 12.000 bøger i butikken. En lille webshop, en kundeklub med nyhedsbrev og beskeder på Messenger, Instagram og sms, der tikker ind, mens der er kunder ved disken.",
   dolores: [
-    ["»Har I den her bog?« hele dagen", "Folk spørger på Messenger, Instagram og telefon, og for at svare skal man væk fra disken og kigge i systemet."],
+    ["”Har I den her bog?” hele dagen", "Folk spørger på Messenger, Instagram og telefon, og for at svare skal man væk fra disken og kigge i systemet."],
     ["Bestillinger i et kladdehæfte", "Bogen kommer fra forlaget, og ingen husker at give kunden besked, eller også får kunden besked to gange."],
     ["Følgesedler og fakturaer alle vegne", "De kommer fra ti forlag og grossister, på papir og på mail, og når kvartalet slutter, efterlyser bogholderen dem, der mangler."],
     ["Kunder, der kun kommer én gang", "Mange køber en julegave og kommer aldrig igen. Og de glade kunder skriver ikke en anmeldelse."]
@@ -88,7 +88,7 @@
       montaje: { plazo: "2 uger", con: "Dit kassesystem, din webshop og sms" },
       nav: "Bestil og hent",
       titulo: "Bestillinger, der selv giver besked, når de er klar til afhentning",
-      hoy: "Er en bog ikke på lager, bliver den skrevet i et hæfte og bestilt hjem, og når den kommer, skal nogen huske at ringe til kunden. Webshopordrer med »Hent i butikken« ligger i en helt anden indbakke.",
+      hoy: "Er en bog ikke på lager, bliver den skrevet i et hæfte og bestilt hjem, og når den kommer, skal nogen huske at ringe til kunden. Webshopordrer med ”Hent i butikken” ligger i en helt anden indbakke.",
       con: "Bestillingen bliver oprettet med kundens oplysninger, uanset om den kommer fra disken eller webshoppen, og kommer med i næste ordre til grossisten. Når følgesedlen bliver tjekket ind, får kunden en sms om, at bogen er klar til afhentning.",
       pasos: [
         { quien: "equipo", nombre: "Nanna, boghandler", t: "Peter bestiller en bog ved disken", d: "Han vil have en bog med cykelruter, som I ikke har inde. Nanna opretter bestillingen på et halvt minut med hans mobilnummer, og han betaler med det samme med MobilePay.", boton: "Gem bestillingen" },

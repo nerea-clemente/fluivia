@@ -11,44 +11,49 @@ estar en la web de cualquier empresa de tecnología, se reescribe.
 
 ## Cómo suena
 
-- De tú (en inglés, *you*; en danés, *du*). Nosotros somos «nosotros», no «el equipo de Fluivia».
+- De tú (en inglés, *you*; en danés, *du*). Nosotros somos “nosotros”, no “el equipo de Fluivia”.
 - Frases completas, de longitud normal. Cada párrafo cuenta una cosa.
-- Concreto antes que abstracto: «los alumnos eligen su clase desde el portal» y
-  no «optimiza la gestión de reservas».
+- Concreto antes que abstracto: “los alumnos eligen su clase desde el portal” y
+  no “optimiza la gestión de reservas”.
 - Contamos qué pasa y quién hace qué: qué ve el cliente, qué hace su equipo,
   qué hacemos nosotros.
-- Las condiciones se dicen claras y dentro de la frase: «Son precios sin IVA»,
-  «su licencia va aparte y te la detallamos en la propuesta».
+- Las condiciones se dicen claras y dentro de la frase: “Son precios sin IVA”,
+  “su licencia va aparte y te la detallamos en la propuesta”.
 - Si algo depende, se dice que depende y de qué.
 
 ## Títulos
 
 - El título principal dice qué hacemos o para qué sirve, sin repetir la entradilla.
-  Puede ser corto y algo de marca («La gestión de tu autoescuela, más fácil»).
+  Puede ser corto y algo de marca (“La gestión de tu autoescuela, más fácil”).
 - Sin punto final en los títulos.
-- Los títulos de sección son etiquetas o preguntas normales: «Qué incluye»,
-  «Cómo lo montamos», «¿Cómo sería el portal?», «Preguntas frecuentes».
-- Nada de dos frases-eslogan seguidas («Menos papeleo. Más tiempo.»).
+- Los títulos de sección son etiquetas o preguntas normales: “Qué incluye”,
+  “Cómo lo montamos”, “¿Cómo sería el portal?”, “Preguntas frecuentes”.
+- Nada de dos frases-eslogan seguidas (“Menos papeleo. Más tiempo.”).
 
 ## Lo que suena a IA (evitar)
 
-- Frases cortas con punto para dar golpe («Sin llamadas. Sin papeles.»).
-- Tríadas por inercia («rápido, sencillo y seguro»).
-- Moldes de antes/después («Antes… Con Fluivia…», «De X a Y»).
-- Dos puntos para el remate («Nuestro trabajo: que no pierdas tiempo»).
-- Contraposiciones grandilocuentes («No es una herramienta, es…»).
+- Frases cortas con punto para dar golpe (“Sin llamadas. Sin papeles.”).
+- Tríadas por inercia (“rápido, sencillo y seguro”).
+- Moldes de antes/después (“Antes… Con Fluivia…”, “De X a Y”).
+- Dos puntos para el remate (“Nuestro trabajo: que no pierdas tiempo”).
+- Contraposiciones grandilocuentes (“No es una herramienta, es…”).
 - Palabras huecas: solución integral, potenciar, optimizar, transformar,
-  sin complicaciones, a otro nivel, sin fricción, inteligente, ecosistema, «ideal para».
-- Promesas sin base («ahorra un 80 %»), urgencia y exclamaciones de venta.
+  sin complicaciones, a otro nivel, sin fricción, inteligente, ecosistema, “ideal para”.
+- Promesas sin base (“ahorra un 80 %”), urgencia y exclamaciones de venta.
 - Rayas largas (—) para encadenar ideas; mejor punto o coma.
+
+## Comillas
+
+- Siempre comillas altas: “así”. Nunca las angulares (« » ni » «), tampoco en danés
+  (allí, ”así”) ni en los comentarios del código.
 
 ## Datos que se escriben siempre igual
 
 - La empresa es CLEMPA & Co. y Fluivia es su nombre comercial. CVR 43172794.
 - En la web no se nombra a ninguna persona del equipo.
-- Los correos en español (los de la Oficina y los automáticos) los firma Nerea, en primera persona, con remitente «Nerea de Fluivia» y la firma «Nerea Clemente» (nunca con el segundo apellido). En inglés y danés firma Fluivia.
+- Los correos en español (los de la Oficina y los automáticos) los firma Nerea, en primera persona, con remitente “Nerea de Fluivia” y la firma “Nerea Clemente” (nunca con el segundo apellido). En inglés y danés firma Fluivia.
 - WhatsApp de España: +34 635 369 915. Solo en la web en español (pie) y en la firma de los correos en español; la web en inglés y en danés no lleva teléfono.
-- Precios sin IVA, «desde» o «parte de», con la cuota mensual aparte:
+- Precios sin IVA, “desde” o “parte de”, con la cuota mensual aparte:
   consultas 690 € + 89 €/mes; citas 390 € + 49 €/mes; documentos 990 € + 99 €/mes;
   diagnóstico desde 190 € (se descuenta si se hace el proyecto). En danés, ×10 en DKK.
 - La cuota mensual incluye el mantenimiento y los ajustes pequeños.
@@ -61,7 +66,7 @@ Los contactos nuevos están en el primer nivel: todavía no ven que tienen un pr
 Por eso no se abre ofreciendo la demo ni la llamada. La secuencia sube un nivel en cada correo:
 
 1. **¿Os pasa esto?** Una escena concreta de su día a día y por qué importa, sin hablar de nosotros. Se pide solo un sí o un no.
-2. **Cómo lo resuelven otros.** Que vean que tiene solución, con el caso real, y se ofrece la demo como pregunta («¿te la mando?»).
+2. **Cómo lo resuelven otros.** Que vean que tiene solución, con el caso real, y se ofrece la demo como pregunta (“¿te la mando?”).
 3. **La demo y la llamada.** Ahora sí: la demo con su nombre, lo que montamos y el enlace para reservar.
 
 Los asuntos del primer correo son preguntas sobre el problema, nunca sobre la solución.
@@ -69,6 +74,6 @@ Los asuntos del primer correo son preguntas sobre el problema, nunca sobre la so
 ## Demos
 
 - La misma voz, pero más corta: son pantallas de un programa.
-- Los botones dicen lo que hacen («Reservar», «Enviar recordatorio»).
+- Los botones dicen lo que hacen (“Reservar”, “Enviar recordatorio”).
 - Los mensajes de ejemplo (correos, WhatsApp) suenan a personas reales,
   no a plantillas.

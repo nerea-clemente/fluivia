@@ -31,7 +31,7 @@
       pasos: [
         { quien: "cliente", nombre: "Lucía, paciente nueva", t: "Lucía pide cita a las 22:15 desde el móvil", d: "Elige qué le pasa, con quién quiere ir y la hora. Sin llamar y sin esperar a que abráis.", boton: "Reservar la cita" },
         { quien: "auto", t: "La víspera le llega un recordatorio", d: "Con botones para confirmar, cambiar o cancelar. A Lucía le ha surgido algo y cancela con un toque.", boton: "Lucía cancela" },
-        { quien: "auto", t: "El hueco se ofrece a la lista de espera", d: "Rubén había pedido cita «lo antes posible». Le llega el aviso al momento. Nadie de la clínica ha tenido que llamar.", boton: "Rubén acepta el hueco" },
+        { quien: "auto", t: "El hueco se ofrece a la lista de espera", d: "Rubén había pedido cita “lo antes posible”. Le llega el aviso al momento. Nadie de la clínica ha tenido que llamar.", boton: "Rubén acepta el hueco" },
         { quien: "equipo", nombre: "Recepción", t: "La agenda ya está recolocada", d: "Recepción ve el cambio hecho y el resumen del mes. Solo interviene si algo no cuadra.", boton: "Ver el resultado" }
       ],
       final: { antes: "Llamadas en mitad de las sesiones y 4 o 5 huecos perdidos cada semana.", ahora: "Las citas entran solas a cualquier hora y casi todas las cancelaciones se vuelven a ocupar." },
@@ -148,7 +148,7 @@
         } else {
           movil = u.movil({ quien: "Móvil de Laura", equipo: true, hora: "18:52", titulo: "Nota de sesión", cuerpo:
             '<p class="peq"><strong>Lucía Martín</strong> · sesión 1</p>' +
-            '<div class="caja caja-suave"><h5>' + u.icono("mic") + "Grabando · 0:28</h5><p class=\"tenue\">«Lumbalgia mecánica sin irradiación. Lasègue negativo. Terapia manual y ejercicios de control motor. Revisar en una semana, mandar ejercicios de casa.»</p></div>" +
+            '<div class="caja caja-suave"><h5>' + u.icono("mic") + "Grabando · 0:28</h5><p class=\"tenue\">“Lumbalgia mecánica sin irradiación. Lasègue negativo. Terapia manual y ejercicios de control motor. Revisar en una semana, mandar ejercicios de casa.”</p></div>" +
             u.btn("Grabación enviada", false, "claro")
           });
           ventana = u.ventana({ quien: "Ordenador de Laura", seccion: "Historias", cuerpo:

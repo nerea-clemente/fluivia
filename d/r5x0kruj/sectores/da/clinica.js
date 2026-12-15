@@ -31,7 +31,7 @@
       pasos: [
         { quien: "cliente", nombre: "Sara, ny patient", t: "Sara booker en tid fra mobilen kl. 22.15", d: "Hun vælger, hvad der er galt, hvem hun vil til, og hvornår. Uden at ringe og uden at vente på, at I åbner.", boton: "Book tiden" },
         { quien: "auto", t: "Dagen før får hun en påmindelse", d: "Med knapper til at bekræfte, flytte eller aflyse. Sara er blevet forhindret og melder afbud med ét tryk.", boton: "Sara melder afbud" },
-        { quien: "auto", t: "Tiden bliver tilbudt til ventelisten", d: "Rasmus har bedt om en tid »så hurtigt som muligt«. Han får besked med det samme. Ingen fra klinikken har ringet.", boton: "Rasmus tager tiden" },
+        { quien: "auto", t: "Tiden bliver tilbudt til ventelisten", d: "Rasmus har bedt om en tid ”så hurtigt som muligt”. Han får besked med det samme. Ingen fra klinikken har ringet.", boton: "Rasmus tager tiden" },
         { quien: "equipo", nombre: "Sekretæren", t: "Kalenderen er allerede på plads igen", d: "Sekretæren ser ændringen og månedens tal. Hun skal kun gribe ind, hvis noget ikke passer.", boton: "Se resultatet" }
       ],
       final: { antes: "Opkald midt i behandlingerne og 4-5 tabte tider hver uge.", ahora: "Bookingerne kommer ind af sig selv på alle tider af døgnet, og næsten alle afbud bliver fyldt igen." },
@@ -44,7 +44,7 @@
               ["Hvad drejer det sig om?", u.opc(["Ondt i ryg eller nakke", "Sportsskade", "Bækkenbund", "Genoptræningspilates"], 0)],
               ["Hvem vil du til?", u.opc(["Mette Lind", "Jonas Krogh", "Ligegyldigt"], 0)],
               ["Torsdag 16. okt.", u.opc(["17.00", "18.00", "19.30"], 1)],
-              ["Sygesikring »danmark«", u.opc(["Ja", "Nej"], 0)]
+              ["Sygesikring ”danmark”", u.opc(["Ja", "Nej"], 0)]
             ]) +
             '<p class="tenue">Første konsultation: 50 minutter. Tag behageligt tøj på.</p>' +
             u.btn("Book torsdag kl. 18.00", true, "ancho")
@@ -149,7 +149,7 @@
         } else {
           movil = u.movil({ quien: "Mettes mobil", equipo: true, hora: "18.52", titulo: "Journalnotat", cuerpo:
             '<p class="peq"><strong>Sara Nielsen</strong> · behandling 1</p>' +
-            '<div class="caja caja-suave"><h5>' + u.icono("mic") + "Optager · 0:28</h5><p class=\"tenue\">»Mekaniske lændesmerter uden udstråling. Lasègue negativ. Manuel behandling og motorisk kontroltræning. Opfølgning om en uge, send hjemmeøvelser.«</p></div>" +
+            '<div class="caja caja-suave"><h5>' + u.icono("mic") + "Optager · 0:28</h5><p class=\"tenue\">”Mekaniske lændesmerter uden udstråling. Lasègue negativ. Manuel behandling og motorisk kontroltræning. Opfølgning om en uge, send hjemmeøvelser.”</p></div>" +
             u.btn("Optagelse sendt", false, "claro")
           });
           ventana = u.ventana({ quien: "Mettes computer", seccion: "Journaler", cuerpo:

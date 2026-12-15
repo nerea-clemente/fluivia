@@ -15,7 +15,7 @@
   panel: ["Mensajes", "Encargos", "Proveedores", "Clientes", "Reseñas"],
   situacion: "Dos libreras, una persona por las tardes y unos 12.000 libros en tienda. Una web pequeña, un club de lectura y mensajes por WhatsApp e Instagram que llegan mientras se atiende el mostrador.",
   dolores: [
-    ["«¿Tenéis este libro?» a todas horas", "Te lo preguntan por WhatsApp, por Instagram y por teléfono, y para contestar hay que dejar el mostrador y mirar en el ordenador."],
+    ["“¿Tenéis este libro?” a todas horas", "Te lo preguntan por WhatsApp, por Instagram y por teléfono, y para contestar hay que dejar el mostrador y mirar en el ordenador."],
     ["Encargos en una libreta", "El libro llega de la distribuidora y nadie se acuerda de avisar, o se avisa dos veces."],
     ["Albaranes y facturas por todas partes", "Llegan de diez distribuidoras y editoriales, en papel y por correo, y a final de trimestre la gestoría pide lo que falta."],
     ["Clientes que vienen una vez", "Muchos compran un regalo en Navidad y no vuelven. Y los que salen contentos no dejan reseña."]
@@ -302,7 +302,7 @@
               ["Qué se ofrece", "Guardarle un ejemplar y la presentación del jueves"],
               ["Cuándo", "El día que llega el libro a la tienda"]
             ]) + "</div>" +
-            u.nota("Nadie recibe mensajes que no ha aceptado, y cualquiera puede darse de baja respondiendo «baja».")
+            u.nota("Nadie recibe mensajes que no ha aceptado, y cualquiera puede darse de baja respondiendo “baja”.")
           });
         } else {
           cuerpo = '<div class="anim">' + u.kpis([["4,7", "nota media en Google"], ["11", "reseñas nuevas este mes", "ok"], ["11 de 11", "respondidas"], ["8", "reservas tras el aviso de la novedad"]]) + "</div>" +

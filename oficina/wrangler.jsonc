@@ -1,4 +1,4 @@
-// Oficina de Fluivia (Worker «fluivia-oficina»).
+// Oficina de Fluivia (Worker “fluivia-oficina”).
 // Sirve la carpeta publico/ (solo con sesión, salvo la página de entrada) y guarda
 // los datos en un Durable Object con SQLite en la UE. También recibe los
 // formularios de la web (pedir demo y contacto) y los convierte en contactos.
@@ -25,7 +25,7 @@
   "r2_buckets": [
     { "binding": "COPIAS", "bucket_name": "fluivia-oficina-copias", "jurisdiction": "eu" }
   ],
-  // 02:30 copia de seguridad · 07:45 resumen de «hoy te toca» por correo (hora UTC).
+  // 02:30 copia de seguridad · 07:45 resumen de “hoy te toca” por correo (hora UTC).
   "triggers": { "crons": ["30 2 * * *", "45 6 * * *"] },
   "observability": { "enabled": true },
   // Los secretos van en Cloudflare con `npx wrangler secret put`, nunca aquí:
@@ -43,7 +43,7 @@
     // La demo privada y el enlace para reservar llamada (opcional).
     "DEMO_URL": "https://fluivia.es/d/r5x0kruj/",
     // Dónde está la Oficina (para los enlaces de los avisos). Cuenta de Cloudflare
-    // propia de Fluivia, con el subdominio «info-fluivia» en workers.dev.
+    // propia de Fluivia, con el subdominio “info-fluivia” en workers.dev.
     "OFICINA_URL": "https://fluivia-oficina.info-fluivia.workers.dev",
     "CITA_URL": "https://calendar.app.google/Xcbh1fATzCRWefia9"
   }

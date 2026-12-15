@@ -17,7 +17,7 @@
   dolores: [
     ["Sms-ordrer, der tastes ind i hånden", "Hver morgen sidder nogen og skriver snesevis af sms'er, mails og billeder af indkøbslister ind i ordresystemet. Og en gang imellem bliver en ordre liggende på en telefon."],
     ["Følgesedler på papir", "De bliver skrevet under i bilen og kommer krøllede tilbage til kontoret. Mangler der en kasse, eller er en gået i stykker, bliver det ikke skrevet ned."],
-    ["»Hvornår kommer I?«", "Kunderne ringer for at høre, hvornår varerne kommer, og kontoret ringer til chaufføren for at spørge."],
+    ["”Hvornår kommer I?”", "Kunderne ringer for at høre, hvornår varerne kommer, og kontoret ringer til chaufføren for at spørge."],
     ["Betalinger, der trækker ud", "Der er forfaldne fakturaer, som ingen når at rykke for, fordi det er ubehageligt, eller fordi der ikke er tid."]
   ],
   casos: [
@@ -30,7 +30,7 @@
       con: "Hver ordre bliver læst, når den kommer, lavet om til ordrelinjer med jeres varenumre, og lageret bliver tjekket. Kunden får en bekræftelse, og ordren ligger i jeres system.",
       pasos: [
         { quien: "cliente", nombre: "Jesper, Café Hjørnet", t: "Jesper bestiller, som han plejer, på sms", d: "Kl. 23.40, når caféen lukker. Ingen formularer eller nye apps: han skriver, som det falder ham ind.", boton: "Send ordren" },
-        { quien: "auto", t: "Ordren bliver forstået og sat i system", d: "Varerne bliver genkendt i jeres sortiment med varenummer og enhed. »Den sædvanlige« er den pilsner, Jesper bestiller hver uge.", boton: "Tjek lageret" },
+        { quien: "auto", t: "Ordren bliver forstået og sat i system", d: "Varerne bliver genkendt i jeres sortiment med varenummer og enhed. ”Den sædvanlige” er den pilsner, Jesper bestiller hver uge.", boton: "Tjek lageret" },
         { quien: "auto", t: "Lageret bliver tjekket, og ordren bekræftet", d: "Der er kun 3 kasser danskvand tilbage. Jesper får et alternativ, vælger og får en bekræftelse med leveringstiden.", boton: "Jesper vælger" },
         { quien: "equipo", nombre: "Søren, kontoret", t: "Om morgenen ligger ordrerne allerede i systemet", d: "Søren finder nattens ordrer i ordresystemet. Han kigger kun på dem, der har en note.", boton: "Se resultatet" }
       ],
@@ -64,7 +64,7 @@
               vand,
               [prod("Citroner, net 5 kg", "FR-005"), "1", u.chip("På lager", "ok")]
             ], ["", "", x.p === 2 ? "is-resaltada" : ""]) + "</div>" +
-            '<div class="caja caja-ia anim anim-2"><h5>Sådan er den forstået</h5><p>»Den sædvanlige« er pilsner i 30 l-fustage: Jesper har bestilt den hver uge i to år.</p></div>' +
+            '<div class="caja caja-ia anim anim-2"><h5>Sådan er den forstået</h5><p>”Den sædvanlige” er pilsner i 30 l-fustage: Jesper har bestilt den hver uge i to år.</p></div>' +
             (x.p === 1 ? '<div class="fila">' + u.btn("Tjek lageret", true) + "</div>" : "");
         } else {
           cuerpo = '<div class="anim">' + u.kpis([["23", "ordrer på sms og mail i nat"], ["21", "lagt i systemet automatisk", "ok"], ["2", "med en note til gennemsyn", "alerta"]]) + "</div>" +
@@ -156,7 +156,7 @@
       con: "Kunden får leveringsvinduet dagen før og en besked, når bilen er på vej. Bliver I forsinket, får kunden automatisk besked.",
       pasos: [
         { quien: "auto", t: "Dagen før: leveringsvinduet", d: "Når ruten er planlagt, får hver kunde at vide, hvornår varerne kommer, og hvem der kører.", boton: "Se leveringsdagen" },
-        { quien: "auto", t: "En besked, når bilen er på vej", d: "Tobias afslutter leveringen før, og Jesper får »Vi er der om ca. 15 minutter«. Ingen har skullet skrive den.", boton: "Der er forsinkelse" },
+        { quien: "auto", t: "En besked, når bilen er på vej", d: "Tobias afslutter leveringen før, og Jesper får ”Vi er der om ca. 15 minutter”. Ingen har skullet skrive den.", boton: "Der er forsinkelse" },
         { quien: "auto", t: "Ved forsinkelse får kunderne besked automatisk", d: "En kø forsinker ruten 25 minutter. De resterende kunder får det nye tidspunkt og kan svare, hvis de ikke er der.", boton: "Hotellet svarer" },
         { quien: "equipo", nombre: "Søren, kontoret", t: "Kontoret følger ruten uden at ringe rundt", d: "Søren kan se, hvor hver bil er, og hvilke kunder der har givet besked. Hotel Havblik er der ikke, så leveringen bliver flyttet til eftermiddagen.", boton: "Se resultatet" }
       ],

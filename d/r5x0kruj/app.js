@@ -105,7 +105,7 @@
   };
   var T = TXT[IDIOMA];
 
-  // Nombre corto del negocio para el selector de vista («Ver como: Alumno · Autoescuela · Las dos»)
+  // Nombre corto del negocio para el selector de vista (“Ver como: Alumno · Autoescuela · Las dos”)
   var NEGOCIO = {
     es: { academia: "Academia", autoescuela: "Autoescuela", clinica: "Clínica", comercio: "Tienda", consultoria: "Agencia", distribucion: "Distribuidora", gestoria: "Gestoría", inmobiliaria: "Inmobiliaria" },
     en: { academia: "School", autoescuela: "Driving school", clinica: "Clinic", comercio: "Shop", consultoria: "Agency", distribucion: "Wholesaler", gestoria: "Firm", inmobiliaria: "Agency" },

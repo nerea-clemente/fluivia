@@ -17,7 +17,7 @@
   dolores: [
     ["Pedidos por WhatsApp que se teclean a mano", "Cada mañana alguien pasa al programa de gestión decenas de mensajes, audios y fotos de listas. Y algún pedido se queda en el móvil."],
     ["Albaranes en papel", "Se firman en la furgoneta y vuelven arrugados a la oficina. Si falta una caja o llega rota, nadie lo apunta."],
-    ["«¿A qué hora llegáis?»", "Los clientes llaman para saber cuándo llega el reparto, y la oficina llama al repartidor para preguntarlo."],
+    ["“¿A qué hora llegáis?”", "Los clientes llaman para saber cuándo llega el reparto, y la oficina llama al repartidor para preguntarlo."],
     ["Cobros que se alargan", "Hay facturas vencidas que nadie reclama a tiempo, porque da apuro o porque no hay tiempo."]
   ],
   casos: [
@@ -30,7 +30,7 @@
       con: "Cada pedido se lee al llegar, se convierte en líneas con los códigos de tus productos y se comprueba el stock. El cliente recibe la confirmación y el pedido aparece en tu sistema.",
       pasos: [
         { quien: "cliente", nombre: "Manolo, Bar La Esquina", t: "Manolo pide como siempre, por WhatsApp", d: "A las 23:40, al cerrar el bar. Sin formularios ni aplicaciones nuevas: escribe como le sale.", boton: "Enviar el pedido" },
-        { quien: "auto", t: "El pedido se entiende y se ordena", d: "Se reconocen los productos de tu catálogo con su código y su formato. «La de siempre» es la cerveza que Manolo pide cada semana.", boton: "Comprobar el stock" },
+        { quien: "auto", t: "El pedido se entiende y se ordena", d: "Se reconocen los productos de tu catálogo con su código y su formato. “La de siempre” es la cerveza que Manolo pide cada semana.", boton: "Comprobar el stock" },
         { quien: "auto", t: "Se comprueba el stock y se confirma", d: "Del agua con gas solo quedan 3 cajas. Se le ofrece una alternativa, Manolo elige y recibe la confirmación con la hora de reparto.", boton: "Manolo elige" },
         { quien: "equipo", nombre: "Sergio, oficina", t: "Por la mañana, los pedidos ya están en el sistema", d: "Sergio encuentra los pedidos de la noche ya pasados al programa de gestión. Solo revisa los que llevan una nota.", boton: "Ver el resultado" }
       ],
@@ -64,7 +64,7 @@
               agua,
               [prod("Limones malla 5 kg", "FR-005"), "1", u.chip("Hay", "ok")]
             ], ["", "", x.p === 2 ? "is-resaltada" : ""]) + "</div>" +
-            '<div class="caja caja-ia anim anim-2"><h5>Cómo lo ha entendido</h5><p>«La de siempre» es la cerveza en barril de 30 L: la pide cada semana desde hace dos años.</p></div>' +
+            '<div class="caja caja-ia anim anim-2"><h5>Cómo lo ha entendido</h5><p>“La de siempre” es la cerveza en barril de 30 L: la pide cada semana desde hace dos años.</p></div>' +
             (x.p === 1 ? '<div class="fila">' + u.btn("Comprobar el stock", true) + "</div>" : "");
         } else {
           cuerpo = '<div class="anim">' + u.kpis([["23", "pedidos por WhatsApp esta noche"], ["21", "pasados al sistema solos", "ok"], ["2", "con nota para revisar", "alerta"]]) + "</div>" +
@@ -156,7 +156,7 @@
       con: "El cliente recibe la franja de entrega la víspera y un aviso cuando el reparto va hacia su local. Si hay un retraso, se le avisa solo.",
       pasos: [
         { quien: "auto", t: "La víspera, la franja de entrega", d: "Con la ruta ya planificada, cada cliente recibe a qué hora le llega su pedido y quién se lo lleva.", boton: "Ver el día del reparto" },
-        { quien: "auto", t: "Cuando el reparto va hacia él, un aviso", d: "Toni termina la entrega anterior y a Manolo le llega «Llegamos en unos 15 minutos». Nadie ha tenido que escribirlo.", boton: "Hay un retraso" },
+        { quien: "auto", t: "Cuando el reparto va hacia él, un aviso", d: "Toni termina la entrega anterior y a Manolo le llega “Llegamos en unos 15 minutos”. Nadie ha tenido que escribirlo.", boton: "Hay un retraso" },
         { quien: "auto", t: "Si hay un retraso, se avisa solo", d: "Un atasco retrasa la ruta 25 minutos. Los clientes que quedan reciben la nueva hora y pueden decir si no estarán.", boton: "El hotel responde" },
         { quien: "equipo", nombre: "Sergio, oficina", t: "La oficina ve la ruta sin llamar a nadie", d: "Sergio ve por dónde va cada reparto y qué clientes han avisado de algo. El Hotel Miramar no estará: su entrega pasa a la tarde.", boton: "Ver el resultado" }
       ],

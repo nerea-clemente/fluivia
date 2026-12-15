@@ -140,7 +140,7 @@ export function deLaWeb(existente, e) {
   return limpiar(c);
 }
 
-// Una empresa de la lista de prospección: ficha nueva en «nuevo», con la próxima
+// Una empresa de la lista de prospección: ficha nueva en “nuevo”, con la próxima
 // acción repartida para no tener que escribir a todas el mismo día.
 export function deProspeccion(e, fecha, autor) {
   const pais = ['ES', 'DK'].includes(e.pais) ? e.pais : 'ES';
@@ -164,8 +164,8 @@ export function deProspeccion(e, fecha, autor) {
   });
 }
 
-// Etiquetas y correo preparado que pueden venir en la lista (columnas «etiquetas»,
-// «borrador_asunto» y «borrador_texto», o «borrador» en JSON).
+// Etiquetas y correo preparado que pueden venir en la lista (columnas “etiquetas”,
+// “borrador_asunto” y “borrador_texto”, o “borrador” en JSON).
 export const etiquetasDe = (e) => (Array.isArray(e.etiquetas) ? e.etiquetas : String(e.etiquetas || '').split(/[,|]/)).map((x) => txt(x, 40).trim()).filter(Boolean);
 export function borradorDe(e) {
   const asunto = txt(e.borrador?.asunto ?? e.borrador_asunto, 200).trim(), texto = txt(e.borrador?.texto ?? e.borrador_texto, 10000).trim();

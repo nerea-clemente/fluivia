@@ -17,7 +17,7 @@
   dolores: [
     ["Jagten på bilag", "Hvert kvartal skriver I til 140 kunder én for én for at få fakturaer og kontoudtog og holder styr på, hvem der mangler, i et regneark."],
     ["Bilag i alle formater", "Der kommer fotos af kvitteringer, PDF'er og krøllede papirer, og en medarbejder taster dem ind i regnskabsprogrammet ét for ét."],
-    ["De samme spørgsmål", "På sms og på alle tider af døgnet spørger kunderne: »Hvornår skal momsen være betalt?« eller »Kan jeg trække bilen fra?«"],
+    ["De samme spørgsmål", "På sms og på alle tider af døgnet spørger kunderne: ”Hvornår skal momsen være betalt?“ eller ”Kan jeg trække bilen fra?”"],
     ["Nye kunder tager tid", "Det kræver en håndfuld mails at få en ny kunde på plads, og der mangler altid et papir."]
   ],
   casos: [

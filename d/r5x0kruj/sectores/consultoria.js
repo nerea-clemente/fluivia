@@ -17,7 +17,7 @@
   dolores: [
     ["Propuestas que tardan días", "Después de cada reunión, alguien rehace una propuesta copiando la última que se envió. Mientras tanto, el posible cliente se enfría."],
     ["Bienvenidas a medias", "Cada cliente nuevo se monta a mano, con su cuestionario, sus accesos, sus carpetas y sus tareas, y siempre falta algo. La primera semana se va en perseguir contraseñas."],
-    ["Aprobaciones perdidas en el correo", "«Te paso la versión 3», respuesta en otro hilo y un audio por WhatsApp. Al final nadie sabe cuál era la buena ni quién dijo que sí."],
+    ["Aprobaciones perdidas en el correo", "“Te paso la versión 3”, respuesta en otro hilo y un audio por WhatsApp. Al final nadie sabe cuál era la buena ni quién dijo que sí."],
     ["Informes que se comen dos días", "A primeros de mes, sacar datos de Meta, Google y la web, pegarlos en una presentación y escribir conclusiones, cliente a cliente."]
   ],
   casos: [
@@ -41,7 +41,7 @@
           return u.ventana({ quien: "Ordenador de Irene", seccion: "Propuestas", cuerpo:
             '<div class="entre"><strong>Obrador Sanz · primera reunión</strong>' + u.chip("Hoy, 10:00 · 40 min", "info") + "</div>" +
             u.ficha([["Con", "Andrés Sanz y su hermana Lucía"], ["Negocio", "Panadería con obrador y dos tiendas"], ["Cómo llegó", "Recomendado por Clínica Dental Ruiz"]]) +
-            '<div class="caja anim"><h5>' + u.icono("mic") + 'Lo que se habló</h5><p class="tenue">«Queremos vender tartas por encargo desde la web, ahora todo va por teléfono.» · «Instagram lo lleva mi hermana cuando puede.» · «Pensábamos en unos 600 € al mes, no mucho más.»</p></div>' +
+            '<div class="caja anim"><h5>' + u.icono("mic") + 'Lo que se habló</h5><p class="tenue">“Queremos vender tartas por encargo desde la web, ahora todo va por teléfono.” · “Instagram lo lleva mi hermana cuando puede.” · “Pensábamos en unos 600 € al mes, no mucho más.”</p></div>' +
             u.campos([["Notas de Irene", "Empezar por redes y anuncios en la zona. Deciden los dos hermanos. Quieren tenerlo en marcha antes de Navidad."]]) +
             '<div class="fila">' + u.btn("Preparar la propuesta", true) + "</div>"
           });
@@ -229,7 +229,7 @@
         if (x.p === 2) {
           return u.ventana({ quien: "Ordenador de Laia", seccion: "Aprobaciones", cuerpo:
             '<div class="entre"><strong>Tarta de queso · viernes 13</strong>' + u.chip("Cambio pedido", "alerta") + "</div>" +
-            '<div class="caja anim"><h5>' + u.icono("chat") + "Comentario de Andrés</h5><p>«La tarta de queso entera es a 24 €, no a 22 €.»</p><p class=\"tenue\">Sobre la versión 1 · lunes a las 19:42</p></div>" +
+            '<div class="caja anim"><h5>' + u.icono("chat") + "Comentario de Andrés</h5><p>“La tarta de queso entera es a 24 €, no a 22 €.”</p><p class=\"tenue\">Sobre la versión 1 · lunes a las 19:42</p></div>" +
             '<div class="dos anim anim-2">' +
               "<div>" + pieza(t3, "Tarta de queso · 22 €") + '<p class="peq tenue">Versión 1</p></div>' +
               "<div>" + pieza(t3, "Tarta de queso · 24 €") + '<p class="peq"><strong>Versión 2</strong> · precio corregido</p></div>' +

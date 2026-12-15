@@ -14,7 +14,7 @@
 //
 // Desde Netlify (la web está allí, con Netlify Forms, como Study and Beyond):
 //   POST /api/entrada/web        lo manda netlify/functions/submission-created.mjs,
-//                                firmado con «Authorization: Bearer ENTRADA_SECRETO».
+//                                firmado con “Authorization: Bearer ENTRADA_SECRETO”.
 //                                Crea o completa el contacto y te avisa; la demo
 //                                ya la ha mandado Netlify.
 //
@@ -23,7 +23,7 @@
 //   POST /api/contactos/importar     añade la lista de prospección (sin repetir)
 //   GET/PUT/DELETE /api/contactos/:id
 //   POST /api/contactos/:id/correo   enviar un correo y apuntarlo en el historial
-//                                    (con «cuando», se programa y sale solo a esa hora)
+//                                    (con “cuando”, se programa y sale solo a esa hora)
 //   POST /api/contactos/:id/prueba   mandarte a ti el correo antes de enviarlo
 //   GET  /api/programados · DELETE /api/programados/:pid   correos programados
 //   GET/PUT /api/preferencias        país con el que trabajas (filtra el resumen diario)
@@ -33,7 +33,7 @@
 //   POST /api/acceso/salir · POST /api/acceso/salir-todas
 //
 // Tareas programadas: copia de seguridad en R2 (02:30 UTC) y resumen de
-// «hoy te toca» por correo (06:45 UTC).
+// “hoy te toca” por correo (06:45 UTC).
 // ---------------------------------------------------------------------------
 import { Oficina } from './store.js';
 import * as C from './contactos.js';
@@ -314,7 +314,7 @@ async function api(req, env, store, url, email) {
   return json({ error: 'No encontrado' }, 404);
 }
 
-// Solo en local (DEV=1 y VIES_PRUEBA=1): VIES simulado. Los NIF con «0000» salen no válidos.
+// Solo en local (DEV=1 y VIES_PRUEBA=1): VIES simulado. Los NIF con “0000” salen no válidos.
 const viesSimulado = async (url) => new Response(JSON.stringify(/0000/.test(url)
   ? { isValid: false, userError: 'INVALID' } : { isValid: true, userError: 'VALID', name: 'EMPRESA DE PRUEBA SL', address: 'CALLE MAYOR 1\n28001 MADRID' }));
 
