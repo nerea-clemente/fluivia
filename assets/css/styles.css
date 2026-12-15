@@ -547,7 +547,19 @@ h3 { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
 .main-nav ul a[aria-current="page"] { font-weight: 600; }
 
 /* Cabecera de página interior */
-.page-hero { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 6vw, 80px); background: var(--fluivia-gris-claro); }
+.page-hero {
+  padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 6vw, 80px);
+  background: var(--fluivia-bosque) url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none" stroke-width="1.5"%3E%3Ccircle cx="560" cy="300" r="300" stroke="%23fff" stroke-opacity=".08"/%3E%3Cpath d="M40 460 C180 460 200 300 320 300 S 460 80 600 80 S 700 140 760 110" stroke="%23fff" stroke-opacity=".14"/%3E%3Cpath d="M60 500 C200 500 220 350 340 350 S 480 130 620 130 S 710 190 760 170" stroke="%23fff" stroke-opacity=".14"/%3E%3Cpath d="M20 420 C160 420 180 250 300 250 S 440 30 580 30 S 690 90 760 60" stroke="%2362D68B" stroke-opacity=".55"/%3E%3C/svg%3E') no-repeat right -300px center / auto 115%;
+  color: var(--fluivia-blanco);
+}
+.page-hero h1 { color: var(--fluivia-blanco); }
+.page-hero .lead { color: rgba(255, 255, 255, .8); }
+.page-hero .plan-kicker { color: var(--fluivia-verde-acento); }
+.page-hero .btn-ghost { color: var(--fluivia-blanco); border-color: var(--line-light); }
+.page-hero .btn-ghost:hover { border-color: var(--fluivia-blanco); }
+.page-hero a:not(.btn) { color: var(--fluivia-blanco); }
+.page-hero :focus-visible { outline-color: var(--fluivia-verde-acento); }
+@media (max-width: 760px) { .page-hero { background-size: auto 70%; background-position: right -160px bottom -40px; } }
 .page-hero h1 { max-width: 14em; margin-bottom: 20px; }
 .page-hero .lead { max-width: 40em; }
 
