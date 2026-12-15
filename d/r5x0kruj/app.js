@@ -19,7 +19,10 @@
   var IDIOMA = ["es", "en", "da"].indexOf(window.DEMO_IDIOMA) > -1 ? window.DEMO_IDIOMA : "es";
   var TXT = {
     es: {
-      auto: "Automático", cliente: "Cliente", equipo: "Tu equipo", de: " de ", de5: " de 5",
+      auto: "Automático", cliente: "Cliente", equipo: "Tu equipo",
+      verVista: "Ver como", ambas: "Las dos", ambasLargo: "Las dos a la vez",
+      sinCliente: "En este paso no hay nada que ver desde fuera. Te enseñamos lo que ve el equipo.",
+      sinEquipo: "En este paso el equipo no tiene que hacer nada. Te enseñamos lo que le llega al cliente.", de: " de ", de5: " de 5",
       panel: function (n) { return "Panel de " + n; }, firma: "Firma aquí con el dedo",
       presentacion: "Presentación", casos: "Casos", paraTerminar: "Para terminar", porDonde: "¿Por dónde empezarías?",
       yLoQueUsas: "¿Y lo que ya usas?", tuDecides: "Tú decides, y puede ser distinto en cada parte.",
@@ -44,7 +47,10 @@
       tabs: ["Inicio", "Agenda", "Avisos", "Perfil"], correo: "Correo", hoy: "Hoy", pieNota: "Los nombres, conversaciones y cifras de esta demo son de ejemplo.", enLinea: "en línea", hab: " hab. · ", banos: " baños", ejemploDe: "Ejemplo de", tipoNegocio: "Tipo de negocio del ejemplo", menu: "Menú de la demo", inicioDemo: "Inicio de la demo", partes: "Partes de la demo"
     },
     en: {
-      auto: "Automatic", cliente: "Customer", equipo: "Your team", de: " of ", de5: " of 5",
+      auto: "Automatic", cliente: "Customer", equipo: "Your team",
+      verVista: "View as", ambas: "Both", ambasLargo: "Both side by side",
+      sinCliente: "Nothing happens on the customer's side in this step. Here's what the team sees.",
+      sinEquipo: "The team doesn't need to do anything in this step. Here's what the customer gets.", de: " of ", de5: " of 5",
       panel: function (n) { return n + " dashboard"; }, firma: "Sign here with your finger",
       presentacion: "Overview", casos: "Cases", paraTerminar: "To finish", porDonde: "Where would you start?",
       yLoQueUsas: "What about the tools you already use?", tuDecides: "You decide, and it can be different for each part.",
@@ -69,7 +75,10 @@
       tabs: ["Home", "Diary", "Updates", "Profile"], correo: "Mail", hoy: "Today", pieNota: "The names, conversations and figures in this demo are examples.", enLinea: "online", hab: " bedrooms · ", banos: " bathrooms", ejemploDe: "Example of", tipoNegocio: "Type of business in the example", menu: "Demo menu", inicioDemo: "Start of the demo", partes: "Parts of the demo"
     },
     da: {
-      auto: "Automatisk", cliente: "Kunde", equipo: "Dit team", de: " af ", de5: " af 5",
+      auto: "Automatisk", cliente: "Kunde", equipo: "Dit team",
+      verVista: "Se som", ambas: "Begge", ambasLargo: "Begge side om side",
+      sinCliente: "I dette trin sker der ikke noget hos kunden. Her er, hvad teamet ser.",
+      sinEquipo: "I dette trin skal teamet ikke gøre noget. Her er, hvad kunden får.", de: " af ", de5: " af 5",
       panel: function (n) { return n + " · kontrolpanel"; }, firma: "Skriv under her med fingeren",
       presentacion: "Introduktion", casos: "Cases", paraTerminar: "Til sidst", porDonde: "Hvor ville du starte?",
       yLoQueUsas: "Og det, I allerede bruger?", tuDecides: "Du bestemmer, og det kan være forskelligt fra del til del.",
@@ -95,6 +104,19 @@
     }
   };
   var T = TXT[IDIOMA];
+
+  // Nombre corto del negocio para el selector de vista («Ver como: Alumno · Autoescuela · Las dos»)
+  var NEGOCIO = {
+    es: { academia: "Academia", autoescuela: "Autoescuela", clinica: "Clínica", comercio: "Tienda", consultoria: "Agencia", distribucion: "Distribuidora", gestoria: "Gestoría", inmobiliaria: "Inmobiliaria" },
+    en: { academia: "School", autoescuela: "Driving school", clinica: "Clinic", comercio: "Shop", consultoria: "Agency", distribucion: "Wholesaler", gestoria: "Firm", inmobiliaria: "Agency" },
+    da: { academia: "Skolen", autoescuela: "Køreskolen", clinica: "Klinikken", comercio: "Butikken", consultoria: "Bureauet", distribucion: "Grossisten", gestoria: "Kontoret", inmobiliaria: "Mægleren" }
+  }[IDIOMA];
+
+  /* Qué se ve en cada caso: lo del cliente, lo del negocio o las dos cosas a la vez.
+     Por defecto, lo del cliente (es lo que menos impone); se recuerda la elección. */
+  var MODOS = ["cliente", "equipo", "ambas"];
+  var modo = "cliente";
+  try { if (MODOS.indexOf(localStorage.getItem("fluivia-demo-vista")) > -1) modo = localStorage.getItem("fluivia-demo-vista"); } catch (e) {}
 
   var params = new URLSearchParams(location.search);
   var PERSONAL = {
@@ -223,7 +245,7 @@
       } else {
         cab = '<div class="m-cab m-cab-marca">' + logo(28) + '<div><strong class="marca-fuente">' + esc(S.negocio) + "</strong><span>" + esc(o.titulo || "") + "</span></div></div>";
       }
-      return '<figure class="disp disp-movil">' +
+      return '<figure class="disp disp-movil" data-lado="' + (o.equipo ? "equipo" : "cliente") + '">' +
         "<figcaption>" + icono(o.equipo ? "equipo" : "persona") + esc(o.quien) + "</figcaption>" +
         '<div class="movil"><div class="movil-pantalla">' +
           '<div class="movil-estado"><span>' + esc(o.hora || "9:41") + '</span><span class="movil-isla"></span><span class="movil-bat"></span></div>' +
@@ -240,7 +262,7 @@
       var menu = (S.panel || []).map(function (m) {
         return '<li class="' + (m === o.seccion ? "is-activo" : "") + '">' + esc(m) + "</li>";
       }).join("");
-      return '<figure class="disp disp-ventana">' +
+      return '<figure class="disp disp-ventana" data-lado="equipo">' +
         "<figcaption>" + icono("equipo") + esc(o.quien) + "</figcaption>" +
         '<div class="ventana">' +
           '<div class="v-barra"><i></i><i></i><i></i><span>' + esc(T.panel(S.negocio)) + "</span></div>" +
@@ -379,6 +401,30 @@
   var selector = document.getElementById("sector");
   var menuBtn = document.querySelector(".menu-btn");
 
+  var selVista = document.createElement("div");
+  selVista.className = "vista-sw";
+  selVista.setAttribute("role", "group");
+  selVista.hidden = true;
+  document.querySelector(".topbar").insertBefore(selVista, document.querySelector(".sector-picker"));
+  function pintarSelVista(ruta) {
+    var enCaso = ruta !== "inicio" && ruta !== "empezar";
+    selVista.hidden = !enCaso;
+    document.body.classList.toggle("con-vista-sw", enCaso);
+    if (!enCaso) return;
+    selVista.setAttribute("aria-label", T.verVista);
+    var et = { cliente: [S.cliente || T.cliente, "persona"], equipo: [NEGOCIO[S.id] || T.equipo, "equipo"], ambas: [T.ambas, "piezas"] };
+    selVista.innerHTML = '<span class="vista-sw-txt">' + T.verVista + "</span>" + MODOS.map(function (m) {
+      return '<button type="button" data-vista="' + m + '" aria-pressed="' + (m === modo) + '"' + (m === "ambas" ? ' title="' + esc(T.ambasLargo) + '"' : "") + ">" + icono(et[m][1]) + "<span>" + esc(et[m][0]) + "</span></button>";
+    }).join("");
+  }
+  selVista.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-vista]");
+    if (!b || b.getAttribute("data-vista") === modo) return;
+    modo = b.getAttribute("data-vista");
+    try { localStorage.setItem("fluivia-demo-vista", modo); } catch (err) {}
+    render(false);
+  });
+
   function rutaActual() {
     var h = location.hash.replace("#", "");
     if (h === "empezar") return h;
@@ -496,8 +542,16 @@
     var escena = c.escena(x);
     enFinal = false;
 
+    // Con una sola vista, si en este paso ese lado no tiene pantalla, se enseña la del otro con una nota
+    var cuenta = function (lado) { return escena.split('data-lado="' + lado + '"').length - 1; };
+    var ver = modo, nota = "";
+    if (ver !== "ambas" && !cuenta(ver)) {
+      nota = '<p class="escena-nota">' + icono(ver === "cliente" ? "equipo" : "persona") + (ver === "cliente" ? T.sinCliente : T.sinEquipo) + "</p>";
+      ver = "ambas";
+    }
+    var visibles = ver === "ambas" ? cuenta("cliente") + cuenta("equipo") : cuenta(ver);
     h += '<div class="historia"><div class="historia-pasos">' + pasos + "</div>" +
-      '<div class="escenario">' + escena + "</div></div>";
+      '<div class="escenario ver-' + ver + (visibles === 1 ? " es-solo" : "") + '">' + nota + escena + "</div></div>";
     return h;
   }
 
@@ -558,6 +612,7 @@
   function render(foco) {
     var ruta = rutaActual();
     pintarNav(ruta);
+    pintarSelVista(ruta);
     var html = ruta === "inicio" ? vistaInicio() : ruta === "empezar" ? vistaCierre() : vistaCaso(casoActual());
     if (personalizada && ORIGINAL) html = html.split(esc(ORIGINAL)).join(esc(S.negocio));
     var cont = document.createElement("div");

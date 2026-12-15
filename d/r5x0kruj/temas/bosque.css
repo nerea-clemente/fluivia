@@ -354,3 +354,15 @@ html[lang="da"] .portada-txt::after { content: "Fire cases, trin for trin, på c
   .disp-movil { width: 100%; max-width: 300px; }
   .enviar { padding: 18px; }
 }
+
+/* Selector de vista en la barra oscura */
+.topbar .vista-sw { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .1); }
+.topbar .vista-sw-txt { color: rgba(255, 255, 255, .6); }
+.topbar .vista-sw button { color: rgba(255, 255, 255, .78); }
+.topbar .vista-sw button:hover { color: #fff; }
+.topbar .vista-sw button[aria-pressed="true"] { background: #fff; color: var(--b-900); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.topbar .vista-sw button[aria-pressed="true"] .icon { color: var(--b-500); }
+@media (max-width: 1100px) {
+  .topbar .vista-sw { background: var(--b-900); border-color: rgba(255, 255, 255, .14); }
+}
+
