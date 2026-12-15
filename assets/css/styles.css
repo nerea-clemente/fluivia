@@ -133,6 +133,25 @@ h3 { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .hero-note { margin-top: 28px; font-size: 15px; color: var(--bosque-80); max-width: 30em; }
 
+/* Hero oscuro con curvas: la información que sigue su camino */
+.hero-oscuro { position: relative; background: var(--fluivia-bosque); color: var(--fluivia-blanco); isolation: isolate; }
+.hero-oscuro .hero-grid { position: relative; z-index: 1; }
+.hero-oscuro h1 { color: var(--fluivia-blanco); }
+.hero-oscuro h1 span { color: var(--fluivia-verde-acento); }
+.hero-oscuro .lead { color: rgba(255, 255, 255, .8); }
+.hero-oscuro .hero-note { color: rgba(255, 255, 255, .72); padding-left: 16px; border-left: 2px solid var(--fluivia-verde-acento); }
+.hero-oscuro .btn-ghost { color: var(--fluivia-blanco); border-color: var(--line-light); }
+.hero-oscuro .btn-ghost:hover { border-color: var(--fluivia-blanco); }
+.hero-oscuro .flow { color: var(--fluivia-bosque); }
+.hero-oscuro :focus-visible { outline-color: var(--fluivia-verde-acento); }
+.hero-curvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero-curvas circle, .hero-curvas path { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.hero-curvas circle { stroke: rgba(255, 255, 255, .08); }
+.hero-curvas path.acento { stroke: var(--fluivia-verde-acento); stroke-opacity: .55; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: curva-entra 2.4s var(--ease) .3s forwards; }
+@keyframes curva-entra { to { stroke-dashoffset: 0; } }
+@media (max-width: 760px) { .hero-curvas { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-curvas path.acento { animation: none; stroke-dashoffset: 0; } }
+
 /* Esquema de flujo */
 .flow {
   display: grid; grid-template-columns: minmax(0, .85fr) 56px minmax(0, 1.25fr); align-items: center;

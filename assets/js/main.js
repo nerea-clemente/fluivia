@@ -283,7 +283,7 @@
         t("etEmpresa") + ": " + (data.get("empresa") || "-"),
         t("etCorreo") + ": " + data.get("email"),
         t("etTelefono") + ": " + (data.get("telefono") || "-"),
-        t("etSector") + ": " + (form.elements.sector.value ? form.elements.sector.options[form.elements.sector.selectedIndex].text : "-"),
+        t("etSector") + ": " + (form.elements.sector && form.elements.sector.value ? form.elements.sector.options[form.elements.sector.selectedIndex].text : "-"),
         "",
         data.get("mensaje")
       ].join("\n");

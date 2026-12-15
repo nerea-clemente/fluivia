@@ -29,7 +29,7 @@
 
   <link rel="preload" href="assets/fonts/PlusJakartaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=202612121900">
+  <link rel="stylesheet" href="assets/css/styles.css?v=202612152200">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Fluivia", "url": "https://fluivia.es/", "logo": "https://fluivia.es/assets/img/logo.svg", "image": "https://fluivia.es/assets/img/og-avatar.png", "slogan": "Procesos que fluyen", "description": "Automatización e inteligencia artificial para pequeñas empresas: gestorías, inmobiliarias, clínicas, academias, autoescuelas y distribución.", "areaServed": {"@type": "Country", "name": "Spain"}, "inLanguage": "es", "knowsAbout": ["Automatización de procesos", "Inteligencia artificial para empresas", "Automatización para gestorías", "Automatización para inmobiliarias", "Automatización para clínicas", "Automatización para academias", "Automatización para autoescuelas", "Automatización para distribución"]}</script>
 </head>
 <body>
@@ -63,16 +63,22 @@
 
   <main id="main">
 
-    <section class="hero">
+    <section class="hero hero-oscuro">
+      <svg class="hero-curvas" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
+        <circle cx="1180" cy="330" r="430"/>
+        <path d="M720 700 C860 700 880 540 1000 540 S 1140 120 1300 120 S 1420 200 1520 160"/>
+        <path d="M720 740 C880 740 900 590 1020 590 S 1160 170 1320 170 S 1430 250 1520 220"/>
+        <path class="acento" d="M720 660 C840 660 860 490 980 490 S 1120 60 1280 60 S 1410 150 1520 100"/>
+      </svg>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Automatizamos las tareas que te quitan tiempo</h1>
+          <h1>Automatizamos las tareas que <span>te quitan tiempo</span></h1>
           <p class="lead">Trabajamos con pequeñas empresas que pierden horas contestando lo mismo, cuadrando citas o pidiendo papeles. Vemos contigo qué se repite y lo dejamos funcionando solo, con los programas que ya usas o con alguno nuevo si hace falta. Después nos encargamos del mantenimiento y de los ajustes.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#consulta">Cuéntanos qué te quita tiempo</a>
             <a class="btn btn-ghost" href="demo.html">Ver una demo</a>
           </div>
-          <p class="hero-note">No hace falta que sepas qué herramienta necesitas. Eso lo vemos juntos.</p>
+          <p class="hero-note">No necesitas saber de IA. Tú ya sabes dónde se pierde el tiempo; lo demás lo vemos juntos.</p>
         </div>
 
         <!-- Esquema: llega un mensaje y se ve qué pasa con él -->
@@ -224,37 +230,9 @@
               <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="f-empresa">Empresa</label>
-              <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
               <label for="f-email">Correo electrónico</label>
               <input id="f-email" name="email" type="email" autocomplete="email" required>
             </div>
-            <div class="field">
-              <label for="f-tel">Teléfono <span class="optional">(opcional)</span></label>
-              <input id="f-tel" name="telefono" type="tel" autocomplete="tel">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="f-sector">Sector</label>
-            <select id="f-sector" name="sector">
-              <option value="">Selecciona una opción</option>
-              <option value="gestoria">Gestoría o asesoría</option>
-              <option value="inmobiliaria">Inmobiliaria</option>
-              <option value="distribucion">Distribución</option>
-              <option value="academia">Academia o formación</option>
-              <option value="autoescuela">Autoescuela</option>
-              <option value="clinica">Clínica o centro de salud</option>
-              <option value="consultoria">Consultoría o agencia</option>
-              <option value="comercio">Comercio</option>
-              <option value="entrenador">Entrenador o nutricionista</option>
-              <option value="otro">Otro</option>
-            </select>
           </div>
 
           <div class="field">
@@ -298,6 +276,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612151900" defer></script>
+  <script src="assets/js/main.js?v=202612152200" defer></script>
 </body>
 </html>

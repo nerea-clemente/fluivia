@@ -29,7 +29,7 @@
 
   <link rel="preload" href="../assets/fonts/PlusJakartaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=202612121900">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=202612152200">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Fluivia", "url": "https://fluivia.dk/", "logo": "https://fluivia.dk/assets/img/logo.svg", "image": "https://fluivia.dk/assets/img/og-avatar.png", "slogan": "Processer, der flyder", "description": "Automatisering og kunstig intelligens til små virksomheder: revisor- og bogholderivirksomheder, ejendomsmæglere, klinikker, sprog- og lektiehjælpsskoler samt engros og distribution.", "areaServed": {"@type": "Country", "name": "Denmark"}, "inLanguage": "da", "knowsAbout": ["Procesautomatisering", "Kunstig intelligens til virksomheder", "Automatisering for bogholderier", "Automatisering for ejendomsmæglere", "Automatisering for klinikker", "Automatisering for skoler", "Automatisering for engros og distribution"]}</script>
 </head>
 <body>
@@ -63,16 +63,22 @@
 
   <main id="main">
 
-    <section class="hero">
+    <section class="hero hero-oscuro">
+      <svg class="hero-curvas" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
+        <circle cx="1180" cy="330" r="430"/>
+        <path d="M720 700 C860 700 880 540 1000 540 S 1140 120 1300 120 S 1420 200 1520 160"/>
+        <path d="M720 740 C880 740 900 590 1020 590 S 1160 170 1320 170 S 1430 250 1520 220"/>
+        <path class="acento" d="M720 660 C840 660 860 490 980 490 S 1120 60 1280 60 S 1410 150 1520 100"/>
+      </svg>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Vi automatiserer de opgaver, der tager din tid</h1>
+          <h1>Vi automatiserer de opgaver, der <span>tager din tid</span></h1>
           <p class="lead">Vi arbejder med små virksomheder, der bruger timer på at svare på det samme, få aftaler til at passe eller rykke for papirer. Vi ser sammen med dig på, hvad der gentager sig, og får det til at køre af sig selv, med de programmer, du allerede bruger, eller et nyt, hvis det er nødvendigt. Bagefter tager vi os af vedligeholdelse og justeringer.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#consulta">Fortæl os, hvad der tager din tid</a>
             <a class="btn btn-ghost" href="demo.html">Se en demo</a>
           </div>
-          <p class="hero-note">Du behøver ikke at vide, hvilket værktøj du har brug for. Det finder vi ud af sammen.</p>
+          <p class="hero-note">Du behøver ikke at vide noget om AI. Du ved allerede, hvor tiden går tabt. Resten finder vi ud af sammen.</p>
         </div>
 
         <!-- Esquema: llega un mensaje y se ve qué pasa con él -->
@@ -223,36 +229,9 @@
               <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="f-empresa">Virksomhed</label>
-              <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
               <label for="f-email">Mail</label>
               <input id="f-email" name="email" type="email" autocomplete="email" required>
             </div>
-            <div class="field">
-              <label for="f-tel">Telefon <span class="optional">(valgfrit)</span></label>
-              <input id="f-tel" name="telefono" type="tel" autocomplete="tel">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="f-sector">Branche</label>
-            <select id="f-sector" name="sector">
-              <option value="">Vælg en mulighed</option>
-              <option value="gestoria">Revisor- eller bogholderivirksomhed</option>
-              <option value="inmobiliaria">Ejendomsmægler</option>
-              <option value="distribucion">Engros og distribution</option>
-              <option value="academia">Sprog- eller lektiehjælpsskole, kurser</option>
-              <option value="clinica">Klinik eller sundhedscenter</option>
-              <option value="consultoria">Konsulenthus eller bureau</option>
-              <option value="comercio">Butik</option>
-              <option value="entrenador">Personlig træner eller kostvejleder</option>
-              <option value="otro">Andet</option>
-            </select>
           </div>
 
           <div class="field">
@@ -295,6 +274,6 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=202612151900" defer></script>
+  <script src="../assets/js/main.js?v=202612152200" defer></script>
 </body>
 </html>
