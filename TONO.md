@@ -42,6 +42,19 @@ estar en la web de cualquier empresa de tecnología, se reescribe.
 - Promesas sin base (“ahorra un 80 %”), urgencia y exclamaciones de venta.
 - Rayas largas (—) para encadenar ideas; mejor punto o coma.
 
+## Palabras claras
+
+Escribimos para alguien que lleva un negocio, no para alguien que sabe de tecnología.
+
+- Los servicios se llaman por lo que son: “Reserva de citas online”, “Recogida de
+  documentos”. Nada de nombres-eslogan del tipo “Citas sin llamadas” o “Consultas en orden”.
+- Sin jerga: no “proceso”, “captación”, “lead”, “SEO”, “rebotes”, “desarrollo”
+  ni “panel interno” a secas. Si hace falta la palabra técnica, va al lado de la
+  explicación: “Seguimiento de clientes (CRM)”.
+- Si sale un “lo”, que se sepa qué es. “Lo montamos” no dice nada; “lo dejamos
+  funcionando solo” sí.
+- Mejor “correo” que “email” en español.
+
 ## Comillas
 
 - Siempre comillas altas: “así”. Nunca las angulares (« » ni » «), tampoco en danés

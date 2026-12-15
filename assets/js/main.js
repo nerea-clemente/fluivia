@@ -246,8 +246,8 @@
 
     // Los enlaces “Me interesa” llevan el nombre en español; aquí se traduce.
     var PRODUCTOS = {
-      en: { "Consultas en orden": "Enquiries, sorted", "Citas sin llamadas": "Bookings without calls", "Documentos sin perseguir": "Documents without chasing", "Oficina digital": "Digital office", "Ver una demo": "See a demo" },
-      da: { "Consultas en orden": "Styr på henvendelserne", "Citas sin llamadas": "Booking uden opkald", "Documentos sin perseguir": "Dokumenter uden rykkere", "Oficina digital": "Digitalt kontor", "Ver una demo": "Se en demo" }
+      en: { "Asistente para las consultas": "Enquiries assistant", "Reserva de citas online": "Online booking", "Recogida de documentos": "Document collection", "Consultas en orden": "Enquiries assistant", "Citas sin llamadas": "Online booking", "Documentos sin perseguir": "Document collection", "Oficina digital": "Digital office", "Ver una demo": "See a demo" },
+      da: { "Asistente para las consultas": "Assistent til henvendelser", "Reserva de citas online": "Onlinebooking af tider", "Recogida de documentos": "Indsamling af dokumenter", "Consultas en orden": "Assistent til henvendelser", "Citas sin llamadas": "Onlinebooking af tider", "Documentos sin perseguir": "Indsamling af dokumenter", "Oficina digital": "Digitalt kontor", "Ver una demo": "Se en demo" }
     };
 
     // Si se llega desde “Me interesa”, prepara el mensaje con el producto
