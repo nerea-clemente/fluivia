@@ -107,9 +107,9 @@
 
   // Nombre corto del negocio para el selector de vista (“Ver como: Alumno · Autoescuela · Las dos”)
   var NEGOCIO = {
-    es: { academia: "Academia", autoescuela: "Autoescuela", clinica: "Clínica", comercio: "Tienda", consultoria: "Agencia", distribucion: "Distribuidora", gestoria: "Gestoría", inmobiliaria: "Inmobiliaria" },
-    en: { academia: "School", autoescuela: "Driving school", clinica: "Clinic", comercio: "Shop", consultoria: "Agency", distribucion: "Wholesaler", gestoria: "Firm", inmobiliaria: "Agency" },
-    da: { academia: "Skolen", autoescuela: "Køreskolen", clinica: "Klinikken", comercio: "Butikken", consultoria: "Bureauet", distribucion: "Grossisten", gestoria: "Kontoret", inmobiliaria: "Mægleren" }
+    es: { academia: "Academia", autoescuela: "Autoescuela", clinica: "Clínica", comercio: "Tienda", consultoria: "Agencia", distribucion: "Distribuidora", gestoria: "Gestoría", inmobiliaria: "Inmobiliaria", entrenador: "Entrenador" },
+    en: { academia: "School", autoescuela: "Driving school", clinica: "Clinic", comercio: "Shop", consultoria: "Agency", distribucion: "Wholesaler", gestoria: "Firm", inmobiliaria: "Agency", entrenador: "Trainer" },
+    da: { academia: "Skolen", autoescuela: "Køreskolen", clinica: "Klinikken", comercio: "Butikken", consultoria: "Bureauet", distribucion: "Grossisten", gestoria: "Kontoret", inmobiliaria: "Mægleren", entrenador: "Træneren" }
   }[IDIOMA];
 
   /* Qué se ve en cada caso: lo del cliente, lo del negocio o las dos cosas a la vez.
@@ -372,9 +372,10 @@
     firma: function (hecha) {
       return '<div class="firma' + (hecha ? " is-hecha" : "") + '"><svg viewBox="0 0 220 70" aria-hidden="true"><path d="M10 50c18-30 30-38 36-30s-14 34-4 34 18-34 30-30-6 26 6 26 14-18 22-16 4 14 14 12 18-14 40-10 30 6 46 2"/></svg><span>' + T.firma + '</span></div>';
     },
-    grafico: function (valores, etiquetas, titulo) {
-      var w = 260, h = 90, max = 10, paso = w / (valores.length - 1);
-      var pts = valores.map(function (v, i) { return [Math.round(i * paso), Math.round(h - v / max * (h - 10) - 4)]; });
+    // rango opcional [mín, máx] (por defecto, de 0 a 10)
+    grafico: function (valores, etiquetas, titulo, rango) {
+      var w = 260, h = 90, min = rango ? rango[0] : 0, max = rango ? rango[1] : 10, paso = w / (valores.length - 1);
+      var pts = valores.map(function (v, i) { return [Math.round(i * paso), Math.round(h - (v - min) / (max - min) * (h - 10) - 4)]; });
       var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
       return '<div class="grafico"><span class="grafico-tit">' + esc(titulo) + '</span><svg viewBox="-6 -6 ' + (w + 12) + " " + (h + 12) + '" aria-hidden="true"><path class="g-linea" d="' + d + '"/>' +
         pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4"/>'; }).join("") +

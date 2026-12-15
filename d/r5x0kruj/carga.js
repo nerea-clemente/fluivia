@@ -2,11 +2,11 @@
    Español: sectores/*.js · Inglés: sectores/en/*.js · Danés: sectores/da/*.js */
 (function () {
   "use strict";
-  var V = "5";
+  var V = "6";
   var SECTORES = {
-    es: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio", "autoescuela"],
-    en: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio"],
-    da: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio"]
+    es: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio", "autoescuela", "entrenador"],
+    en: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio", "entrenador"],
+    da: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio", "entrenador"]
   };
   var lang = "es";
   try { lang = (new URLSearchParams(location.search).get("lang") || "es").toLowerCase(); } catch (e) {}
