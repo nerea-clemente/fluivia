@@ -229,19 +229,44 @@
     guardar().then(function () { $("apunte-texto").value = ""; }).catch(function () {});
   });
 
+  // ---- Secuencia de prospección: al mandar un paso, se apunta el siguiente ----
+  // (días después, qué toca). Todos empiezan en el paso 1: aún no ven el problema.
+  var SIGUIENTE = {
+    "primer-contacto": [4, "Paso 2: correo «Cómo lo resuelven otros» (si no ha contestado)"],
+    "linkedin-es": [4, "Paso 2: «Cómo lo resuelven otros», por correo o LinkedIn"],
+    "segundo-contacto": [4, "Paso 3: correo con la demo y la llamada (si ha dicho que sí, ya)"],
+    "tercer-contacto": [5, "Llamar o escribir por LinkedIn si no ha contestado"],
+    "caso-estudio": [5, "Seguimiento del caso real gratis"],
+    "primer-contacto-dk": [4, "Trin 2: «Hvordan andre løser det» (hvis intet svar)"],
+    "linkedin-dk": [4, "Trin 2: «Hvordan andre løser det», på mail eller LinkedIn"],
+    "segundo-contacto-dk": [4, "Mandar la demo si ha dicho que sí; si no, llamar"],
+    "tras-demo": [5, "Llamar para hablar de la demo"]
+  };
+  var dos0 = function (n) { return String(n).padStart(2, "0"); };
+  function apuntarSiguiente(clave, desde) {
+    var sig = SIGUIENTE[clave];
+    if (!sig || etapa === "cliente" || etapa === "perdido") return false;
+    var d = new Date(desde || Date.now()); d.setDate(d.getDate() + sig[0]);
+    form.elements.proxima_fecha.value = d.getFullYear() + "-" + dos0(d.getMonth() + 1) + "-" + dos0(d.getDate());
+    form.elements.proxima_texto.value = sig[1];
+    marcar(true);
+    return true;
+  }
+
   // ---- Enviar un correo ----
   $("enviar-correo").addEventListener("click", function () {
     var asunto = $("correo-asunto").value.trim(), texto = $("correo-texto").value.trim();
     if (!asunto || !texto) { Of.aviso("Falta el asunto o el texto.", true); return; }
     var envio = function () {
       if (!confirm("¿Enviar este correo a " + c.email + "?")) return;
-      var b = $("enviar-correo"); b.disabled = true;
+      var b = $("enviar-correo"), usada = $("plantilla").value; b.disabled = true;
       Of.api("/api/contactos/" + encodeURIComponent(id) + "/correo", { method: "POST", body: { asunto: asunto, texto: texto } }).then(function (g) {
         c = g;
         $("correo-asunto").value = ""; $("correo-texto").value = ""; $("plantilla").value = "";
-        Of.aviso("Correo enviado");
-        if (etapa === "nuevo") { etapa = "contactado"; pintarEtapas(); marcar(true); guardar().catch(function () {}); }
-        else pintarHistorial();
+        var hay = apuntarSiguiente(usada);
+        Of.aviso("Correo enviado" + (hay ? ". Próxima acción: " + form.elements.proxima_texto.value : ""));
+        if (etapa === "nuevo") { etapa = "contactado"; pintarEtapas(); marcar(true); }
+        if (sucio) guardar().catch(function () {}); else pintarHistorial();
       }).catch(function (e) { Of.aviso(e.message, true); }).finally(function () { b.disabled = false; });
     };
     // Antes de enviar, se guarda lo que haya cambiado (el correo usa los datos guardados).
@@ -272,8 +297,10 @@
     if (!cuando || isNaN(cuando) || cuando.getTime() < Date.now() + 60000) { Of.aviso("Elige una hora que sea al menos dentro de un minuto.", true); return; }
     var programa = function () {
       var b = $("programar-correo"); b.disabled = true;
+      var usada = $("plantilla").value;
       Of.api("/api/contactos/" + encodeURIComponent(id) + "/correo", { method: "POST", body: { asunto: asunto, texto: texto, cuando: cuando.toISOString() } }).then(function () {
         $("correo-asunto").value = ""; $("correo-texto").value = ""; $("plantilla").value = "";
+        if (apuntarSiguiente(usada, cuando)) guardar().catch(function () {});
         $("programar").hidden = true; $("abrir-programar").setAttribute("aria-expanded", "false");
         Of.aviso("Programado para el " + Of.momento(cuando.toISOString()));
         cargarProgramados();

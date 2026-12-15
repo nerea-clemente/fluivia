@@ -121,39 +121,49 @@ export function correoRecibido(env, d) {
 // Las de España las firma Nerea (la firma completa, con el WhatsApp, la añade personal()).
 export const PLANTILLAS = {
   'primer-contacto': {
-    nombre: 'Primer correo (España)',
-    asunto: '{asunto_sector}',
-    texto: 'Hola, {nombre}:\n\nSoy Nerea, de Fluivia. Ayudo a {sector_plural} a quitarse de encima las tareas que se repiten cada semana.\n\n{gancho} Eso es justo lo que automatizamos, y sin que [[tengas|tengáis]] que cambiar los programas que ya [[usas|usáis]].\n\n{oferta}\n\nPara que no [[tengas que imaginártelo|tengáis que imaginároslo]], [[te|os]] he preparado una demo con el nombre de {empresa}. Se ve en cinco minutos:\n{demo}\n\nSi [[te|os]] encaja, [[te|os]] lo enseño en una llamada de 20 minutos y [[te|os]] digo qué tendría sentido en [[tu|vuestro]] caso y cuánto costaría. [[Puedes|Podéis]] elegir el hueco aquí:\n{cita}\n\nY si no es el momento, [[dímelo|decídmelo]] y no [[te|os]] vuelvo a escribir.\n\nUn saludo,\nNerea',
+    nombre: '1 · Primer correo: ¿os pasa esto? (España)',
+    asunto: '{asunto_1}',
+    texto: 'Hola, {nombre}:\n\nSoy Nerea, de Fluivia. Trabajo con {sector_plural} y hay algo que me encuentro casi siempre.\n\n{gancho} {coste}\n\n¿[[Te|Os]] pasa también en {empresa}? Con un sí o un no me basta, y así sé si tiene sentido que [[te|os]] cuente cómo lo están resolviendo otros.\n\nY si no es el caso, [[dímelo|decídmelo]] y no [[te|os]] vuelvo a escribir.\n\nUn saludo,\nNerea',
   },
   'segundo-contacto': {
-    nombre: 'Segundo correo, si no contesta (España)',
-    asunto: 'Re: {asunto_sector}',
-    texto: 'Hola, {nombre}:\n\n[[Te|Os]] escribí hace unos días con una demo para {empresa} y no quería que se quedara perdida en la bandeja de entrada.\n\nPor si [[te ayuda a hacerte|os ayuda a haceros]] una idea, en Study and Beyond, una empresa pequeña, montamos el seguimiento de contactos, los recordatorios y los documentos de cada cliente. Ahora el equipo dedica ese tiempo a atender a la gente. Lo [[tienes|tenéis]] contado aquí:\nhttps://fluivia.es/caso-real.html\n\n[[Tu|Vuestra]] demo sigue aquí:\n{demo}\n\n¿[[Te|Os]] viene bien una llamada de 20 minutos esta semana o la que viene?\n{cita}\n\nUn saludo,\nNerea',
+    nombre: '2 · Cómo lo resuelven otros (España)',
+    asunto: 'Re: {asunto_1}',
+    texto: 'Hola, {nombre}:\n\n[[Te|Os]] escribí hace unos días sobre {problema}. [[Te|Os]] cuento cómo lo resuelven otros negocios como el [[tuyo|vuestro]], por si [[te|os]] sirve aunque no trabajemos juntos.\n\n{solucion}\n\nNo hace falta cambiar de programa: se monta encima de lo que ya [[usas|usáis]]. En Study and Beyond, una empresa pequeña, lo hicimos con los documentos y el seguimiento de cada cliente, y lo [[tienes|tenéis]] contado aquí:\nhttps://fluivia.es/caso-real.html\n\nSi [[quieres|queréis]], [[te|os]] preparo una demo con el nombre de {empresa} para que [[veas|veáis]] cómo quedaría. ¿[[Te|Os]] la mando?\n\nUn saludo,\nNerea',
+  },
+  'tercer-contacto': {
+    nombre: '3 · La demo y la llamada (España)',
+    asunto: 'La demo de {empresa}',
+    texto: 'Hola, {nombre}:\n\nComo [[te|os]] contaba, he preparado una demo con el nombre de {empresa}. Se ve en cinco minutos:\n{demo}\n\n{oferta}\n\nSi [[te|os]] encaja, [[te|os]] lo enseño en una llamada de 20 minutos y [[te|os]] digo qué tendría sentido en [[tu|vuestro]] caso, en cuánto tiempo estaría funcionando y cuánto costaría. [[Puedes|Podéis]] elegir el hueco aquí:\n{cita}\n\nY si no es el momento, [[dímelo|decídmelo]] y no [[te|os]] vuelvo a escribir.\n\nUn saludo,\nNerea',
   },
   'caso-estudio': {
     nombre: 'Automatización gratis a cambio de caso real (España)',
-    asunto: 'Una automatización gratis para {empresa}',
-    texto: 'Hola, {nombre}:\n\nSoy Nerea, de Fluivia. Ayudo a {sector_plural} a automatizar las tareas que se repiten cada semana.\n\nEstoy buscando un par de negocios de la zona para trabajar con ellos de cerca estos meses, y he pensado en {empresa}. [[Te propongo montarte|Os propongo montaros]] gratis una automatización para lo que más tiempo [[te|os]] quite. A cambio, [[me dejarías|me dejaríais]] contarlo en la web como caso real, con [[tu|vuestra]] opinión y algunos datos de cómo ha ido.\n\n{gancho} Por ahí podríamos empezar, o por lo que [[tú veas|veáis]] más urgente.\n\nLa puesta en marcha no [[te|os]] cuesta nada. Cuando ya esté funcionando y lo [[estés|estéis]] usando, solo [[pagas|pagáis]] la cuota mensual, que cubre el mantenimiento, las copias de seguridad y los ajustes pequeños. Y si no [[te|os]] convence, lo dejamos ahí.\n\nPara que [[te hagas|os hagáis]] una idea, [[te|os]] he preparado una demo con el nombre de {empresa}:\n{demo}\n\n¿Lo hablamos en una llamada de 20 minutos? [[Puedes|Podéis]] elegir el hueco aquí:\n{cita}\n\nUn saludo,\nNerea',
+    asunto: '¿[[Te|Os]] pasa esto en {empresa}?',
+    texto: 'Hola, {nombre}:\n\nSoy Nerea, de Fluivia. Trabajo con {sector_plural} y hay algo que me encuentro casi siempre.\n\n{gancho} {coste}\n\nEstoy buscando un par de negocios de la zona para trabajar con ellos de cerca estos meses, y he pensado en {empresa}. [[Te propongo montarte|Os propongo montaros]] gratis una automatización para eso, o para lo que más tiempo [[te|os]] quite. A cambio, [[me dejarías|me dejaríais]] contarlo en la web como caso real, con [[tu|vuestra]] opinión y algunos datos de cómo ha ido.\n\nLa puesta en marcha no [[te|os]] cuesta nada. Cuando ya esté funcionando y lo [[estés|estéis]] usando, solo [[pagas|pagáis]] la cuota mensual, que cubre el mantenimiento, las copias de seguridad y los ajustes pequeños. Y si no [[te|os]] convence, lo dejamos ahí.\n\n¿Lo hablamos en una llamada de 20 minutos? [[Puedes|Podéis]] elegir el hueco aquí:\n{cita}\n\nUn saludo,\nNerea',
+  },
+  'linkedin-es': {
+    nombre: '1 · Mensaje de LinkedIn (España)',
+    asunto: 'Primer contacto',
+    texto: 'Hola, {nombre}. Soy Nerea, de Fluivia. Una pregunta rápida: {pregunta} Lo pregunto porque trabajo con {sector_plural} y me lo encuentro casi siempre.',
+  },
+  'primer-contacto-dk': {
+    nombre: '1 · Første mail: kender I det? (Danmark)',
+    asunto: 'Kender I det hos {empresa}?',
+    texto: 'Hej {nombre}\n\nJeg hedder Nerea og driver Fluivia her i Aarhus. Jeg arbejder med {sector_plural_da}, og der er én ting, jeg støder på næsten hver gang.\n\n{scene_da} Det føles sjældent som et problem, fordi det er fem minutter her og der. Men lagt sammen bliver det til timer hver uge.\n\nKender I det også hos {empresa}? Et ja eller et nej er nok, så ved jeg, om det giver mening at fortælle, hvordan andre har løst det.\n\nOg hvis det ikke er relevant, så sig til, så skriver jeg ikke igen.\n\nVenlig hilsen\nNerea\nFluivia',
+  },
+  'segundo-contacto-dk': {
+    nombre: '2 · Hvordan andre løser det (Danmark)',
+    asunto: 'Re: Kender I det hos {empresa}?',
+    texto: 'Hej {nombre}\n\nJeg skrev for nogle dage siden om {problema_da}. Her er, hvordan andre virksomheder som jeres har løst det, hvis I kan bruge det, også selvom vi ikke ender med at arbejde sammen.\n\nDe gentagne opgaver kører af sig selv: svar på de faste spørgsmål, påmindelser og data, der skal flyttes fra ét sted til et andet. En medarbejder kigger kun på det, der er tvivl om, og det bygges oven på de programmer, I allerede bruger.\n\nHvis I vil, laver jeg en demo med {empresa}s navn, så I kan se, hvordan det ville se ud. Skal jeg sende den?\n\nVenlig hilsen\nNerea\nFluivia',
+  },
+  'linkedin-dk': {
+    nombre: '1 · LinkedIn-besked (Danmark)',
+    asunto: 'Første kontakt',
+    texto: 'Hej {nombre}. Jeg hedder Nerea og driver Fluivia i Aarhus. Et hurtigt spørgsmål: {scene_da} Kender I det hos {empresa}?',
   },
   'caso-estudio-dk': {
     nombre: 'Gratis automatisering mod kundecase (Danmark)',
     asunto: 'En gratis automatisering til {empresa}',
-    texto: 'Hej {nombre}\n\nJeg hedder Nerea og driver Fluivia her i Aarhus. Jeg hjælper {sector_plural_da} med at automatisere de opgaver, der gentager sig hver uge.\n\nLige nu leder jeg efter et par lokale virksomheder, som jeg kan arbejde tæt sammen med de næste måneder, og jeg tænkte på {empresa}. Mit forslag er, at jeg gratis sætter en automatisering op til den opgave, der tager mest tid hos jer. Til gengæld må jeg fortælle om det som kundecase på hjemmesiden, med jeres udtalelse og et par tal for, hvordan det er gået.\n\nOpsætningen koster ikke noget. Når det kører, og I bruger det, betaler I kun det månedlige beløb, som dækker vedligeholdelse, backup og små justeringer. Og hvis I ikke er tilfredse, stopper vi bare der.\n\nHar du 20 minutter i næste uge, så vi kan tale om det? Du kan vælge et tidspunkt her:\n{cita}\n\nVenlig hilsen\nNerea\nFluivia',
-  },
-  'linkedin-es': {
-    nombre: 'Mensaje de LinkedIn (España)',
-    asunto: 'Primer contacto',
-    texto: 'Hola, {nombre}. Soy Nerea, de Fluivia. Ayudo a {sector_plural} a automatizar lo que se repite cada semana. {gancho} He preparado una demo de cinco minutos con el nombre de {empresa}. ¿[[Te|Os]] la paso?',
-  },
-  'primer-contacto-dk': {
-    nombre: 'Første mail (Danmark)',
-    asunto: 'En idé til {empresa}',
-    texto: 'Hej {nombre}\n\nJeg skriver, fordi jeg hjælper {sector_plural_da} med at automatisere de opgaver, der gentager sig hver uge: indhente dokumenter, svare på de samme spørgsmål eller flytte data fra ét system til et andet.\n\nHar du 20 minutter i næste uge? Så viser jeg dig, hvordan det kunne se ud hos {empresa}.\n\nOg hvis det ikke er relevant, så sig til, så skriver jeg ikke igen.\n\nVenlig hilsen\nFluivia',
-  },
-  'linkedin-dk': {
-    nombre: 'LinkedIn-besked (Danmark)',
-    asunto: 'Første kontakt',
-    texto: 'Hej {nombre}. Jeg hjælper {sector_plural_da} med at automatisere opgaver, der gentager sig hver uge (dokumenter, henvendelser, bookinger). Må jeg vise dig på 20 minutter, hvordan det kunne se ud hos {empresa}?',
+    texto: 'Hej {nombre}\n\nJeg hedder Nerea og driver Fluivia her i Aarhus. Jeg hjælper {sector_plural_da} med at automatisere de opgaver, der gentager sig hver uge.\n\n{scene_da} Det føles sjældent som et problem, men lagt sammen bliver det til timer hver uge.\n\nLige nu leder jeg efter et par lokale virksomheder, som jeg kan arbejde tæt sammen med de næste måneder, og jeg tænkte på {empresa}. Mit forslag er, at jeg gratis sætter en automatisering op til den opgave, der tager mest tid hos jer. Til gengæld må jeg fortælle om det som kundecase på hjemmesiden, med jeres udtalelse og et par tal for, hvordan det er gået.\n\nOpsætningen koster ikke noget. Når det kører, og I bruger det, betaler I kun det månedlige beløb, som dækker vedligeholdelse, backup og små justeringer. Og hvis I ikke er tilfredse, stopper vi bare der.\n\nHar du 20 minutter i næste uge, så vi kan tale om det? Du kan vælge et tidspunkt her:\n{cita}\n\nVenlig hilsen\nNerea\nFluivia',
   },
   'tras-demo': {
     nombre: 'Después de la demo',
@@ -178,17 +188,77 @@ export const PLANTILLAS = {
 };
 
 // El asunto del primer correo: corto y sobre algo que les pasa de verdad.
+// Todos los contactos nuevos están en el primer nivel de conciencia: todavía no ven
+// el problema. La secuencia sube un nivel en cada correo: 1) ¿os pasa esto?,
+// 2) así lo resuelven otros, 3) la demo y la llamada.
+// El asunto del primer correo: una pregunta sobre el problema, sin la solución.
 const ASUNTO = {
-  gestoria: '¿Y si [[tus|vuestros]] clientes mandaran las facturas sin que se las [[pidas|pidáis]]?',
+  gestoria: '¿Cuántos correos [[mandas|mandáis]] cada trimestre pidiendo facturas?',
   inmobiliaria: '¿Quién contesta en {empresa} a un contacto de Idealista a las 21:30?',
   clinica: '¿Cuántas citas se [[te|os]] quedan vacías cada semana?',
-  academia: 'Así podría ser el campus de {empresa}',
-  idiomas: 'Así podría ser el campus de {empresa}',
-  autoescuela: '¿Y si [[tus|vuestros]] alumnos reservaran las prácticas sin escribir[[te|os]]?',
+  academia: '¿Cuántas horas se van en {empresa} en matrículas y avisos?',
+  idiomas: '¿Cuántas tardes se van en {empresa} corrigiendo simulacros?',
+  autoescuela: '¿Cuántos WhatsApps [[recibes|recibís]] para cambiar una práctica?',
   distribucion: '¿Cuánto tarda {empresa} en pasar los pedidos de WhatsApp?',
-  consultoria: '¿Y si la propuesta saliera el mismo día de la reunión?',
+  consultoria: '¿Cuánto [[tardas|tardáis]] en mandar una propuesta después de la reunión?',
   comercio: '¿Cuántos WhatsApps [[contestas|contestáis]] mientras [[atiendes|atendéis]] el mostrador?',
 };
+
+// Por qué importa, sin cifras inventadas (nivel 1).
+const COSTE = {
+  gestoria: 'Como son cinco minutos aquí y allá, casi nadie lo cuenta como un problema. Pero al final del trimestre suman días que no se dedican a asesorar.',
+  inmobiliaria: 'Casi nadie lo ve como un problema, porque el contacto sigue en la bandeja. Pero el que contesta primero suele quedarse la visita.',
+  clinica: 'Cada llamada parece poca cosa, pero corta la sesión, y un hueco vacío es una hora que ya no se recupera.',
+  academia: 'Como es lo de siempre, casi nadie lo cuenta, pero son horas de secretaría y de profesorado que no van a las clases.',
+  idiomas: 'Como siempre se ha hecho así, casi nadie lo cuenta como un problema, pero son tardes enteras que no van a preparar clases.',
+  autoescuela: 'Cada mensaje parece poca cosa, pero sumados son horas a la semana, y cada hueco que no se vuelve a ocupar es una clase que no se cobra.',
+  distribucion: 'Como es solo un rato cada mañana, casi nadie lo ve como un problema, pero es ahí donde se cuelan los errores en los pedidos.',
+  consultoria: 'Como cada propuesta es distinta, parece normal tardar, pero mientras tanto el cliente se enfría.',
+  comercio: 'Cada pregunta son dos minutos, pero cortan las ventas del mostrador y muchas se quedan sin contestar.',
+};
+
+// El problema en pocas palabras, para retomarlo en el segundo correo.
+const PROBLEMA = {
+  gestoria: 'el tiempo que se va cada trimestre pidiendo facturas', inmobiliaria: 'los contactos de los portales que llegan fuera de horario',
+  clinica: 'las llamadas en mitad de las sesiones y los huecos vacíos', academia: 'las horas que se van en matrículas, avisos y correcciones',
+  idiomas: 'las tardes que se van corrigiendo simulacros', autoescuela: 'los WhatsApps para cuadrar las prácticas',
+  distribucion: 'los pedidos de WhatsApp que se pasan a mano', consultoria: 'el tiempo que tarda en salir una propuesta',
+  comercio: 'las preguntas que llegan mientras se atiende el mostrador',
+};
+
+// Cómo lo resuelven otros negocios (nivel 2: saben que hay solución, todavía sin vender).
+const SOLUCION = {
+  gestoria: 'Las gestorías que mejor lo llevan no persiguen a nadie. Cada cliente recibe su lista de lo que falta y un enlace para subirlo, los recordatorios salen solos y las facturas se leen al llegar. El equipo solo revisa lo que tiene dudas.',
+  inmobiliaria: 'Las agencias que más visitas cierran contestan en un minuto, también de noche. El contacto recibe la ficha del inmueble y un par de preguntas, y al agente le llega por la mañana con la visita propuesta.',
+  clinica: 'Las clínicas con la agenda llena dejan que los pacientes reserven online, les mandan un recordatorio para confirmar y, si alguien cancela, avisan solas a la lista de espera. El teléfono suena mucho menos.',
+  academia: 'Las academias que mejor lo llevan hacen la matrícula online con una prueba de nivel, avisan a las familias por grupo y dejan que los exámenes de práctica se corrijan solos.',
+  idiomas: 'Las academias que mejor lo llevan dejan que los simulacros se corrijan solos. El alumno ve en qué falla en cuanto termina, y el profesor ve en un panel qué tiene que repasar cada grupo.',
+  autoescuela: 'Las autoescuelas que mejor lo llevan dejan que los alumnos reserven las prácticas desde el móvil, con los huecos libres de cada profesor. Si alguien cancela, el hueco se ofrece solo a la lista de espera.',
+  distribucion: 'Las distribuidoras que mejor lo llevan dejan que los pedidos de WhatsApp se lean solos y entren en el programa de gestión con los códigos de producto. Alguien revisa solo lo que no está claro.',
+  consultoria: 'Las agencias que más cierran sacan la propuesta el mismo día de la reunión, a partir de un borrador con lo hablado y sus tarifas, y la persona solo la revisa.',
+  comercio: 'Los comercios que mejor lo llevan contestan solos las preguntas de siempre, con el horario y el stock de verdad, y la persona solo atiende lo que necesita a alguien de la tienda.',
+};
+
+// Lo mismo, en danés (nivel 1 y 2).
+const ESCENA_DA = {
+  gestoria: 'Hvert kvartal går der timer med at bede kunderne om bilag og taste fakturaer ind.',
+  inmobiliaria: 'En køber skriver via portalen kl. 21.30, og når der bliver svaret næste dag, har vedkommende allerede ringet til en anden mægler.',
+  clinica: 'Telefonen ringer midt i behandlingerne, og tider fra afbud bliver stående tomme.',
+  academia: 'Tilmeldinger, beskeder til familierne og rettelser tager timer, der ikke går til undervisningen.',
+  idiomas: 'Rettelse af prøver tager lærernes eftermiddage, og eleven finder først ud af, hvad der går galt, når det er for sent.',
+  autoescuela: 'Køretimerne bliver aftalt over sms, og hver aflysning i sidste øjeblik betyder en bil, der holder stille.',
+  distribucion: 'Hver morgen taster nogen ordrer fra sms og mail ind i hånden.',
+  consultoria: 'Hvert tilbud bliver lavet forfra ud fra det sidste, og nye kunder starter med at jagte adgange.',
+  comercio: 'De samme spørgsmål kommer på Messenger og Instagram, mens der er kunder ved disken.',
+};
+const PROBLEMA_DA = {
+  gestoria: 'tiden, der går med at jagte bilag hvert kvartal', inmobiliaria: 'henvendelser fra portalerne uden for åbningstiden',
+  clinica: 'opkald midt i behandlingerne og tomme tider', academia: 'tiden, der går med tilmeldinger og beskeder',
+  idiomas: 'eftermiddagene, der går med at rette prøver', autoescuela: 'sms\'erne for at få køretimerne til at passe',
+  distribucion: 'ordrer, der tastes ind i hånden', consultoria: 'tiden, før et tilbud bliver sendt',
+  comercio: 'spørgsmålene, der kommer, mens der er kunder ved disken',
+};
+
 
 // La frase del primer correo que muestra que sabemos cómo es su día a día.
 const GANCHO = {
@@ -261,7 +331,14 @@ export function rellenar(t, c, env) {
   const vals = { nombre, empresa: c.empresa || (dk ? 'jer' : 'tu negocio'), sector_plural: s.plural, sector: s.una,
     sector_plural_da: SECTOR_DA_PLURAL[c.sector] || 'små virksomheder', demo: enlaceDemo(env, c.sector, c.empresa, idiomaDe(c)), cita: env.CITA_URL || 'responde a este correo y buscamos un hueco',
     oferta: OFERTA[c.sector] || '',
-    asunto_sector: ASUNTO[c.sector] || 'He preparado una demo para {empresa}',
+    asunto_1: ASUNTO[c.sector] || '¿Cuánto tiempo se va en {empresa} en tareas que se repiten?',
+    // Para meterla en una frase: «Una pregunta rápida: ¿cuántas…?»
+    pregunta: (ASUNTO[c.sector] || '¿Cuánto tiempo se va en {empresa} en tareas que se repiten?').replace(/^¿(.)/, (m, x) => '¿' + x.toLowerCase()),
+    coste: COSTE[c.sector] || 'Como son cinco minutos aquí y allá, casi nadie lo cuenta como un problema, pero sumados son horas cada semana.',
+    problema: PROBLEMA[c.sector] || 'las tareas que se repiten cada semana',
+    solucion: SOLUCION[c.sector] || 'Los negocios que mejor lo llevan automatizan lo que se repite: las preguntas de siempre, los recordatorios y los datos que se pasan de un sitio a otro. La persona solo revisa lo que tiene dudas.',
+    scene_da: ESCENA_DA[c.sector] || 'De samme opgaver gentager sig hver uge: svar på de faste spørgsmål, påmindelser og data, der skal flyttes fra ét sted til et andet.',
+    problema_da: PROBLEMA_DA[c.sector] || 'de opgaver, der gentager sig hver uge',
     gancho: GANCHO[c.sector] || 'Muchas pequeñas empresas pierden horas cada semana contestando lo mismo, pidiendo papeles o pasando datos de un sitio a otro.' };
   // Sin nombre de persona: «Hola:» / «Hej» en vez de «Hola, :».
   // Dos pasadas: algunos valores (el asunto del sector) llevan a su vez {empresa}.

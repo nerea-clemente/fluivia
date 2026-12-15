@@ -55,6 +55,17 @@ estar en la web de cualquier empresa de tecnología, se reescribe.
 - Correo: info@fluivia.es (es), info@fluivia.ai (en), info@fluivia.dk (da).
 - Las demos no llevan precios.
 
+## Correos de prospección: niveles de conciencia
+
+Los contactos nuevos están en el primer nivel: todavía no ven que tienen un problema.
+Por eso no se abre ofreciendo la demo ni la llamada. La secuencia sube un nivel en cada correo:
+
+1. **¿Os pasa esto?** Una escena concreta de su día a día y por qué importa, sin hablar de nosotros. Se pide solo un sí o un no.
+2. **Cómo lo resuelven otros.** Que vean que tiene solución, con el caso real, y se ofrece la demo como pregunta («¿te la mando?»).
+3. **La demo y la llamada.** Ahora sí: la demo con su nombre, lo que montamos y el enlace para reservar.
+
+Los asuntos del primer correo son preguntas sobre el problema, nunca sobre la solución.
+
 ## Demos
 
 - La misma voz, pero más corta: son pantallas de un programa.
