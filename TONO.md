@@ -48,8 +48,9 @@ Escribimos para alguien que lleva un negocio, no para alguien que sabe de tecnol
 
 - Los servicios se llaman por lo que son: “Reserva de citas online”, “Recogida de
   documentos”. Nada de nombres-eslogan del tipo “Citas sin llamadas” o “Consultas en orden”.
-- Sin jerga: no “proceso”, “captación”, “lead”, “SEO”, “rebotes”, “desarrollo”
-  ni “panel interno” a secas. Si hace falta la palabra técnica, va al lado de la
+- Sin jerga: no “proceso”, “captación”, “lead”, “desarrollo” ni “panel interno” a secas.
+  Sí se usan los términos que dan confianza porque un cliente los conoce, como
+  “SEO básico” o “rebotes”. Si hace falta la palabra técnica, va al lado de la
   explicación: “Seguimiento de clientes (CRM)”.
 - Si sale un “lo”, que se sepa qué es. “Lo montamos” no dice nada; “lo dejamos
   funcionando solo” sí.
