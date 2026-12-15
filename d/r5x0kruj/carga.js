@@ -2,7 +2,7 @@
    Español: sectores/*.js · Inglés: sectores/en/*.js · Danés: sectores/da/*.js */
 (function () {
   "use strict";
-  var V = "6";
+  var V = "7";
   var SECTORES = {
     es: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio", "autoescuela", "entrenador"],
     en: ["gestoria", "inmobiliaria", "academia", "clinica", "distribucion", "consultoria", "comercio", "entrenador"],

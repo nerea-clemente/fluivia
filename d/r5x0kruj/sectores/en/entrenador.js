@@ -47,37 +47,44 @@
         };
         var kp = u.kpis([["45", "clients"], ["31", "workouts done this week"]]);
 
+        var feed = function (lista) { return kp + u.actividad(lista); };
         if (x.p === 0) {
           movil = u.movil({ quien: "Sarah’s phone", hora: "18:05", titulo: "Monday · Legs", cuerpo:
-            '<div class="caja caja-suave"><div class="entre"><strong>Week 5 of 8</strong>' + u.chip("4 exercises", "marca") + "</div></div>" +
+            u.semana(["M", "T", "W", "T", "F", "S", "S"], [14, 15, 16, 17, 18, 19, 20], 0, [0, 2, 4]) +
+            u.destacado({ tono: t1, dur: "50 min", kicker: "Today · week 5 of 8", titulo: "Legs and glutes", meta: "4 exercises · 50 min" }) +
             u.video("Squat", "3 × 8 · 42.5 kg", t1) +
             u.video("Romanian deadlift", "3 × 10 · 30 kg", t2) +
-            u.video("Lunges", "3 × 10 per leg · 2 × 8 kg", t3) +
-            u.video("Plank", "3 × 40 seconds", t4) +
             u.btn("Start the workout", true, "ancho")
           });
           cuerpo = kp + hoy(u.chip("Not started", "info"));
         } else if (x.p === 1) {
           movil = u.movil({ quien: "Sarah’s phone", hora: "18:21", titulo: "Squat · 1 of 4", cuerpo:
             u.video("Squat", "Go down until your thighs are parallel to the floor", t1) +
-            u.check([
-              ["Set 1 · 42.5 kg × 8", "ok"],
-              ["Set 2 · 42.5 kg × 8", "ok"],
-              ["Set 3 · 42.5 kg × 7", "ok", "One short of the target", " anim"]
-            ]) +
-            '<p class="tenue">Last week: 40 kg × 8, 8 and 8.</p>' +
+            u.series([
+              ["1", "40 × 8", "42.5", "8", true],
+              ["2", "40 × 8", "42.5", "8", true],
+              ["3", "40 × 8", "42.5", "7", false, " anim"]
+            ], ["Set", "Previous", "Kg", "Reps"]) +
+            '<p class="tenue">' + "Rest before the next exercise: 2 minutes." + "</p>" +
             u.btn("Save the sets", true, "ancho")
           });
-          cuerpo = kp + hoy(u.chip("Training · squats", "pend"));
+          cuerpo = feed([
+            ["Sarah Green", "is training now", "Squat · set 3 of 3 · 42.5 kg", u.chip("Live", "pend"), "now", " is-resaltada anim"],
+            ["Josh Parker", "finished Upper body", "5 of 5 exercises · 48 min", u.chip("Done", "ok"), "17:40"],
+            ["Nora Vaughan", "hasn’t started yet", "Legs · week 7", u.chip("Not started", "info")]
+          ]);
         } else if (x.p === 2) {
           movil = u.movil({ quien: "Sarah’s phone", hora: "18:58", titulo: "Workout done", cuerpo:
-            '<div class="anim">' + u.kpis([["4 of 4", "exercises", "ok"], ["52 min", "duration"]]) + "</div>" +
+            '<div class="anim">' + u.datos([["Exercises", "4 of 4", "All done", "ok"], ["Duration", "52 min"]]) + "</div>" +
             u.escala(10, 8, "How hard was it? (0 to 10)") +
             u.campos([["For Hannah", "My left knee hurt a bit on the last set of squats, on the inside."]]) +
             u.btn("Send to Hannah", true, "ancho")
           });
-          cuerpo = kp + hoy(u.chip("Done", "ok")) +
-            '<div class="caja caja-alerta anim anim-2"><h5>' + u.icono("chat") + "Sarah Green left a comment</h5><p>“My left knee hurt a bit on the last set of squats.”</p></div>";
+          cuerpo = feed([
+            ["Sarah Green", "left you a comment", "“My left knee hurt a bit on the last set of squats.”" + '<span class="fila">' + u.btn("Change her workout", false) + u.btn("Reply", false, "sec") + "</span>", u.chip("Comment", "alerta"), "now", " is-resaltada anim anim-2"],
+            ["Sarah Green", "finished Legs and glutes", "4 of 4 exercises · 52 min", u.chip("Done", "ok"), "18:58"],
+            ["Josh Parker", "finished Upper body", "5 of 5 exercises · 48 min", u.chip("Done", "ok"), "17:40"]
+          ]);
         } else {
           movil = u.movil({ quien: "Sarah’s phone", hora: "20:10", titulo: "Your plan", tab: 1, cuerpo:
             '<div class="caja caja-suave anim"><h5>' + u.icono("persona") + "Hannah has changed Thursday’s workout</h5><p>This week we’ll swap squats for leg press, so your knee gets a break while we work out what it is. Tell me how it feels on Thursday.</p></div>" +

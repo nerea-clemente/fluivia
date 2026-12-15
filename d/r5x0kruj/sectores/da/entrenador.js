@@ -47,37 +47,44 @@
         };
         var kp = u.kpis([["45", "kunder"], ["31", "træninger i denne uge"]]);
 
+        var feed = function (lista) { return kp + u.actividad(lista); };
         if (x.p === 0) {
           movil = u.movil({ quien: "Sofies mobil", hora: "18.05", titulo: "Mandag · Ben", cuerpo:
-            '<div class="caja caja-suave"><div class="entre"><strong>Uge 5 af 8</strong>' + u.chip("4 øvelser", "marca") + "</div></div>" +
+            u.semana(["M", "T", "O", "T", "F", "L", "S"], [14, 15, 16, 17, 18, 19, 20], 0, [0, 2, 4]) +
+            u.destacado({ tono: t1, dur: "50 min", kicker: "I dag · uge 5 af 8", titulo: "Ben og balder", meta: "4 øvelser · 50 min" }) +
             u.video("Squat", "3 × 8 · 42,5 kg", t1) +
             u.video("Rumænsk dødløft", "3 × 10 · 30 kg", t2) +
-            u.video("Udfald", "3 × 10 pr. ben · 2 × 8 kg", t3) +
-            u.video("Planke", "3 × 40 sekunder", t4) +
             u.btn("Start træningen", true, "ancho")
           });
           cuerpo = kp + hoy(u.chip("Ikke startet", "info"));
         } else if (x.p === 1) {
           movil = u.movil({ quien: "Sofies mobil", hora: "18.21", titulo: "Squat · 1 af 4", cuerpo:
             u.video("Squat", "Gå ned, til lårene er parallelle med gulvet", t1) +
-            u.check([
-              ["Sæt 1 · 42,5 kg × 8", "ok"],
-              ["Sæt 2 · 42,5 kg × 8", "ok"],
-              ["Sæt 3 · 42,5 kg × 7", "ok", "En færre end planlagt", " anim"]
-            ]) +
-            '<p class="tenue">Sidste uge: 40 kg × 8, 8 og 8.</p>' +
+            u.series([
+              ["1", "40 × 8", "42,5", "8", true],
+              ["2", "40 × 8", "42,5", "8", true],
+              ["3", "40 × 8", "42,5", "7", false, " anim"]
+            ], ["Sæt", "Sidst", "Kg", "Gent."]) +
+            '<p class="tenue">' + "Pause før næste øvelse: 2 minutter." + "</p>" +
             u.btn("Gem sættene", true, "ancho")
           });
-          cuerpo = kp + hoy(u.chip("Træner · squat", "pend"));
+          cuerpo = feed([
+            ["Sofie Grøn", "træner lige nu", "Squat · sæt 3 af 3 · 42,5 kg", u.chip("Live", "pend"), "nu", " is-resaltada anim"],
+            ["Jonas Holm", "har afsluttet Overkrop", "5 af 5 øvelser · 48 min", u.chip("Færdig", "ok"), "17.40"],
+            ["Nanna Vinther", "er ikke startet endnu", "Ben · uge 7", u.chip("Ikke startet", "info")]
+          ]);
         } else if (x.p === 2) {
           movil = u.movil({ quien: "Sofies mobil", hora: "18.58", titulo: "Træning færdig", cuerpo:
-            '<div class="anim">' + u.kpis([["4 af 4", "øvelser", "ok"], ["52 min", "varighed"]]) + "</div>" +
+            '<div class="anim">' + u.datos([["Øvelser", "4 af 4", "Alt klaret", "ok"], ["Varighed", "52 min"]]) + "</div>" +
             u.escala(10, 8, "Hvor hårdt var det? (0 til 10)") +
             u.campos([["Til Louise", "Mit venstre knæ gjorde lidt ondt i sidste sæt squat, på indersiden."]]) +
             u.btn("Send til Louise", true, "ancho")
           });
-          cuerpo = kp + hoy(u.chip("Færdig", "ok")) +
-            '<div class="caja caja-alerta anim anim-2"><h5>' + u.icono("chat") + "Sofie Grøn har skrevet en kommentar</h5><p>”Mit venstre knæ gjorde lidt ondt i sidste sæt squat.”</p></div>";
+          cuerpo = feed([
+            ["Sofie Grøn", "har skrevet en kommentar", "”Mit venstre knæ gjorde lidt ondt i sidste sæt squat.”" + '<span class="fila">' + u.btn("Ændr hendes træning", false) + u.btn("Svar", false, "sec") + "</span>", u.chip("Kommentar", "alerta"), "nu", " is-resaltada anim anim-2"],
+            ["Sofie Grøn", "har afsluttet Ben og balder", "4 af 4 øvelser · 52 min", u.chip("Færdig", "ok"), "18.58"],
+            ["Jonas Holm", "har afsluttet Overkrop", "5 af 5 øvelser · 48 min", u.chip("Færdig", "ok"), "17.40"]
+          ]);
         } else {
           movil = u.movil({ quien: "Sofies mobil", hora: "20.10", titulo: "Dit program", tab: 1, cuerpo:
             '<div class="caja caja-suave anim"><h5>' + u.icono("persona") + "Louise har ændret torsdagens træning</h5><p>I denne uge skifter vi squat ud med benpres, så knæet får ro, mens vi finder ud af, hvad det er. Fortæl mig på torsdag, hvordan det føles.</p></div>" +

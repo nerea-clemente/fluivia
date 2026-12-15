@@ -44,7 +44,8 @@
         ["Una propuesta concreta", "Qué montaríamos primero, cuánto tardaríamos y si usaríamos tus herramientas o unas nuevas."],
         ["Lo montamos y lo probáis", "Primero lo usa tu equipo. Cuando estáis contentos, lo ven tus clientes."]],
       tituloPara: function (n) { return "Demo para " + n; }, preparada: function (n) { return "Preparada para " + n; },
-      tabs: ["Inicio", "Agenda", "Avisos", "Perfil"], correo: "Correo", hoy: "Hoy", pieNota: "Los nombres, conversaciones y cifras de esta demo son de ejemplo.", enLinea: "en línea", hab: " hab. · ", banos: " baños", ejemploDe: "Ejemplo de", tipoNegocio: "Tipo de negocio del ejemplo", menu: "Menú de la demo", inicioDemo: "Inicio de la demo", partes: "Partes de la demo"
+      tabs: ["Inicio", "Agenda", "Avisos", "Perfil"], buscar: "Buscar",
+      tuMarca: "Con tu logo y tus colores", tuMarcaTxt: "Esta demo te la preparamos con el nombre, el logo y los colores de tu empresa, para que veas lo que verían tus clientes.", tuMarcaBtn: "Pídenosla", correo: "Correo", hoy: "Hoy", pieNota: "Los nombres, conversaciones y cifras de esta demo son de ejemplo.", enLinea: "en línea", hab: " hab. · ", banos: " baños", ejemploDe: "Ejemplo de", tipoNegocio: "Tipo de negocio del ejemplo", menu: "Menú de la demo", inicioDemo: "Inicio de la demo", partes: "Partes de la demo"
     },
     en: {
       auto: "Automatic", cliente: "Customer", equipo: "Your team",
@@ -72,7 +73,8 @@
         ["A concrete proposal", "What we would set up first, how long it would take and whether we'd use your tools or new ones."],
         ["We build it and you try it", "Your team uses it first. When you're happy, your customers see it."]],
       tituloPara: function (n) { return "Demo for " + n; }, preparada: function (n) { return "Prepared for " + n; },
-      tabs: ["Home", "Diary", "Updates", "Profile"], correo: "Mail", hoy: "Today", pieNota: "The names, conversations and figures in this demo are examples.", enLinea: "online", hab: " bedrooms · ", banos: " bathrooms", ejemploDe: "Example of", tipoNegocio: "Type of business in the example", menu: "Demo menu", inicioDemo: "Start of the demo", partes: "Parts of the demo"
+      tabs: ["Home", "Diary", "Updates", "Profile"], buscar: "Search",
+      tuMarca: "With your logo and colours", tuMarcaTxt: "We can prepare this demo with your company’s name, logo and colours, so you see exactly what your customers would see.", tuMarcaBtn: "Ask us for it", correo: "Mail", hoy: "Today", pieNota: "The names, conversations and figures in this demo are examples.", enLinea: "online", hab: " bedrooms · ", banos: " bathrooms", ejemploDe: "Example of", tipoNegocio: "Type of business in the example", menu: "Demo menu", inicioDemo: "Start of the demo", partes: "Parts of the demo"
     },
     da: {
       auto: "Automatisk", cliente: "Kunde", equipo: "Dit team",
@@ -100,7 +102,8 @@
         ["Et konkret forslag", "Hvad vi ville sætte op først, hvor lang tid det ville tage, og om vi ville bruge jeres egne værktøjer eller nye."],
         ["Vi bygger det, og I prøver det", "Først bruger dit team det. Når I er tilfredse, ser jeres kunder det."]],
       tituloPara: function (n) { return "Demo til " + n; }, preparada: function (n) { return "Lavet til " + n; },
-      tabs: ["Hjem", "Kalender", "Beskeder", "Profil"], correo: "Mail", hoy: "I dag", pieNota: "Navne, samtaler og tal i denne demo er eksempler.", enLinea: "online", hab: " vær. · ", banos: " bad", ejemploDe: "Eksempel på", tipoNegocio: "Virksomhedstype i eksemplet", menu: "Demoens menu", inicioDemo: "Demoens start", partes: "Demoens dele"
+      tabs: ["Hjem", "Kalender", "Beskeder", "Profil"], buscar: "Søg",
+      tuMarca: "Med jeres logo og farver", tuMarcaTxt: "Vi kan lave demoen med jeres navn, logo og farver, så du ser præcis det, jeres kunder ville se.", tuMarcaBtn: "Bed os om den", correo: "Mail", hoy: "I dag", pieNota: "Navne, samtaler og tal i denne demo er eksempler.", enLinea: "online", hab: " vær. · ", banos: " bad", ejemploDe: "Eksempel på", tipoNegocio: "Virksomhedstype i eksemplet", menu: "Demoens menu", inicioDemo: "Demoens start", partes: "Demoens dele"
     }
   };
   var T = TXT[IDIOMA];
@@ -163,10 +166,46 @@
     enchufe: "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4",
     piezas: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
     bandera: "M5 21V4M5 4h11l-2 4 2 4H5",
-    abajo: "M6 9l6 6 6-6"
+    abajo: "M6 9l6 6 6-6",
+    pesa: "M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11",
+    cubiertos: "M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 2 1.2 3 3.5 3",
+    bandeja: "M3 13.5 6 5h12l3 8.5V20H3zM3 13.5h5l1.2 2.5h5.6L16 13.5h5",
+    buscar: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
+    campana: "M6 16v-5a6 6 0 0 1 12 0v5l1.8 2H4.2zM10 21h4",
+    tarjeta: "M3 6h18v12H3zM3 10h18M7 15h4",
+    mas: "M12 5v14M5 12h14",
+    grafico: "M4 20V11M10 20V5M16 20v-6M21 20H3",
+    ruta: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"
   };
   function icono(n, clase) {
     return '<svg class="icon' + (clase ? " " + clase : "") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICONOS[n] || "") + '"/></svg>';
+  }
+
+  // Icono para cada sección del menú del panel, según su nombre (en los tres idiomas)
+  var ICONO_MENU = [
+    [/entren|workout|træning/i, "pesa"], [/nutri|kost/i, "cubiertos"], [/revisi|check-in|opfølg/i, "bandeja"],
+    [/alta|nuev|new|nye|matr|enrol|tilmeld|onboard|captac|valuat|salgsvurd/i, "mas"],
+    [/agenda|diary|kalender|visit|viewing|fremvis|cierre|quarter|kvartal/i, "calendario"],
+    [/exám|exam|prøv/i, "bandera"], [/grupo|group|hold/i, "equipo"], [/asist|attend|fremmøde|aprob|approv|godkend/i, "check"],
+    [/teór|theor|histor|record|journal|factur|receipt|bilag|albar|delivery|følgesed|propuest|proposal|tilbud|informe|report|rapport/i, "doc"],
+    [/práct|practic|ruta|route|rute/i, "ruta"], [/reseñ|review|anmeld/i, "estrella"],
+    [/mensaj|message|besked|consult|question|spørg|enquir|henvend/i, "chat"], [/encarg|order|pedido|ordrer|bestil/i, "bandeja"],
+    [/cobro|payment|betal/i, "tarjeta"], [/inmueble|propert|bolig|proveed|supplier|leverand/i, "casa"],
+    [/trat|treatment|forløb|proyect|project|operac|sales|handler/i, "piezas"],
+    [/client|kund|alumn|student|elev|pacient|patient|contact|customer/i, "persona"]
+  ];
+  function iconoMenu(nombre) {
+    for (var i = 0; i < ICONO_MENU.length; i++) if (ICONO_MENU[i][0].test(nombre)) return ICONO_MENU[i][1];
+    return "piezas";
+  }
+
+  // Avatar con las iniciales de una persona (el color sale del nombre)
+  var TONOS_AV = [["#F6B07A", "#E9784B"], ["#4FC3B0", "#1F8A7A"], ["#A99AE0", "#6E5BBE"], ["#F3D27A", "#D9A23A"], ["#EC9DBE", "#C55A88"], ["#7CB8EE", "#3C7DC4"], ["#9AD08A", "#4E9A44"]];
+  function avatar(nombre, clase) {
+    var p = String(nombre).trim().split(/\s+/), ini = (p[0] || "?").charAt(0) + (p[1] ? p[1].charAt(0) : "");
+    var h = 0; for (var i = 0; i < nombre.length; i++) h = (h * 31 + nombre.charCodeAt(i)) >>> 0;
+    var t = TONOS_AV[h % TONOS_AV.length];
+    return '<span class="av' + (clase ? " " + clase : "") + '" style="background:linear-gradient(140deg,' + t[0] + "," + t[1] + ')" aria-hidden="true">' + esc(ini.toUpperCase()) + "</span>";
   }
 
   // Logo del negocio: el del cliente (si hay URL), sus iniciales o el del ejemplo
@@ -248,8 +287,12 @@
       return '<figure class="disp disp-movil" data-lado="' + (o.equipo ? "equipo" : "cliente") + '">' +
         "<figcaption>" + icono(o.equipo ? "equipo" : "persona") + esc(o.quien) + "</figcaption>" +
         '<div class="movil"><div class="movil-pantalla">' +
-          '<div class="movil-estado"><span>' + esc(o.hora || "9:41") + '</span><span class="movil-isla"></span><span class="movil-bat"></span></div>' +
-          cab +
+          (o.app ? "" : '<div class="m-top">') +
+          '<div class="movil-estado"><span>' + esc(o.hora || "9:41") + '</span><span class="movil-isla"></span><span class="movil-iconos" aria-hidden="true">' +
+            '<svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>' +
+            '<svg viewBox="0 0 15 11"><path d="M7.5 10.5 5.2 8.2a3.3 3.3 0 0 1 4.6 0zM2.9 5.9a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM.6 3.6a9.8 9.8 0 0 1 13.8 0L13 5a7.8 7.8 0 0 0-11 0z"/></svg>' +
+            '<span class="movil-bat"></span></span></div>' +
+          cab + (o.app ? "" : "</div>") +
           '<div class="m-cuerpo' + (o.app === "wa" ? " m-wa" : "") + '">' + o.cuerpo + "</div>" +
           (o.app ? "" : '<div class="m-tabs" aria-hidden="true">' + [["casa", T.tabs[0]], ["calendario", T.tabs[1]], ["chat", T.tabs[2]], ["persona", T.tabs[3]]].map(function (t, i) {
             return '<span class="' + (i === (o.tab || 0) ? "is-activo" : "") + '">' + icono(t[0]) + esc(t[1]) + "</span>";
@@ -260,7 +303,7 @@
     // Ventana de escritorio: el panel que usa el equipo del negocio
     ventana: function (o) {
       var menu = (S.panel || []).map(function (m) {
-        return '<li class="' + (m === o.seccion ? "is-activo" : "") + '">' + esc(m) + "</li>";
+        return '<li class="' + (m === o.seccion ? "is-activo" : "") + '">' + icono(iconoMenu(m)) + "<span>" + esc(m) + "</span></li>";
       }).join("");
       return '<figure class="disp disp-ventana" data-lado="equipo">' +
         "<figcaption>" + icono("equipo") + esc(o.quien) + "</figcaption>" +
@@ -268,7 +311,8 @@
           '<div class="v-barra"><i></i><i></i><i></i><span>' + esc(T.panel(S.negocio)) + "</span></div>" +
           '<div class="v-app">' +
             '<aside class="v-menu"><div class="v-menu-marca">' + logo(24) + '<strong class="marca-fuente">' + esc(S.negocio) + "</strong></div><ul>" + menu + "</ul></aside>" +
-            '<div class="v-cont"><h4 class="v-tit marca-fuente">' + esc(o.seccion) + "</h4>" + o.cuerpo + "</div>" +
+            '<div class="v-cont"><div class="v-cab"><h4 class="v-tit marca-fuente">' + esc(o.seccion) + "</h4>" +
+              '<span class="v-buscar">' + icono("buscar") + esc(T.buscar) + '</span><span class="v-campana">' + icono("campana") + "</span></div>" + o.cuerpo + "</div>" +
           "</div>" +
         "</div></figure>";
     },
@@ -372,12 +416,44 @@
     firma: function (hecha) {
       return '<div class="firma' + (hecha ? " is-hecha" : "") + '"><svg viewBox="0 0 220 70" aria-hidden="true"><path d="M10 50c18-30 30-38 36-30s-14 34-4 34 18-34 30-30-6 26 6 26 14-18 22-16 4 14 14 12 18-14 40-10 30 6 46 2"/></svg><span>' + T.firma + '</span></div>';
     },
+    avatar: avatar,
+    // Tarjeta grande de lo que toca hoy, con su “foto” y un botón opcional
+    destacado: function (o) {
+      return '<div class="destacado">' + UI.foto(o.tono, o.dur ? '<span class="dest-dur">' + esc(o.dur) + "</span>" : "", " foto-video") +
+        '<div class="dest-txt"><small>' + esc(o.kicker || "") + "</small><strong>" + esc(o.titulo) + "</strong>" + (o.meta ? "<span>" + esc(o.meta) + "</span>" : "") + (o.boton || "") + "</div></div>";
+    },
+    // Series de un ejercicio: [serie, anterior, kg, reps, hecha]; la que no está hecha se ve como casillas para rellenar
+    series: function (filas, cab) {
+      cab = cab || ["Serie", "Anterior", "Kg", "Reps"];
+      return '<div class="series"><div class="series-cab"><span>' + cab.map(esc).join("</span><span>") + "</span><span></span></div>" + filas.map(function (f) {
+        return '<div class="serie' + (f[4] ? " is-hecha" : " is-ahora") + (f[5] || "") + '"><span>' + esc(f[0]) + "</span><span>" + esc(f[1]) + '</span><b>' + esc(f[2]) + "</b><b>" + esc(f[3]) + '</b><i>' + icono("check") + "</i></div>";
+      }).join("") + "</div>";
+    },
+    // Semana: días ["L","M",…], números, índice de hoy y días hechos
+    semana: function (dias, nums, hoy, hechos) {
+      return '<div class="semana">' + dias.map(function (d, i) {
+        return '<span class="' + (i === hoy ? "is-hoy" : "") + (hechos.indexOf(i) > -1 ? " is-hecho" : "") + '"><small>' + esc(d) + "</small><b>" + esc(nums[i]) + "</b><i></i></span>";
+      }).join("") + "</div>";
+    },
+    // Tarjetas de datos pequeñas dentro del móvil: [etiqueta, valor, nota, tono]
+    datos: function (lista) {
+      return '<div class="datos">' + lista.map(function (d) {
+        return '<div class="dato"><small>' + d[0] + "</small><b>" + d[1] + "</b>" + (d[2] ? '<span class="dato-nota' + (d[3] ? " t-" + d[3] : "") + '">' + d[2] + "</span>" : "") + "</div>";
+      }).join("") + "</div>";
+    },
+    // Lo último que ha pasado (panel): [nombre, qué ha hecho, detalle, chip, hora, clase]
+    actividad: function (lista) {
+      return '<ul class="actividad">' + lista.map(function (a) {
+        return '<li class="act' + (a[5] || "") + '">' + avatar(a[0]) + '<div class="act-txt"><p><strong>' + esc(a[0]) + "</strong> " + a[1] + "</p>" + (a[2] ? "<small>" + a[2] + "</small>" : "") + "</div>" +
+          '<div class="act-meta">' + (a[3] || "") + (a[4] ? "<time>" + esc(a[4]) + "</time>" : "") + "</div></li>";
+      }).join("") + "</ul>";
+    },
     // rango opcional [mín, máx] (por defecto, de 0 a 10)
     grafico: function (valores, etiquetas, titulo, rango) {
       var w = 260, h = 90, min = rango ? rango[0] : 0, max = rango ? rango[1] : 10, paso = w / (valores.length - 1);
       var pts = valores.map(function (v, i) { return [Math.round(i * paso), Math.round(h - (v - min) / (max - min) * (h - 10) - 4)]; });
       var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
-      return '<div class="grafico"><span class="grafico-tit">' + esc(titulo) + '</span><svg viewBox="-6 -6 ' + (w + 12) + " " + (h + 12) + '" aria-hidden="true"><path class="g-linea" d="' + d + '"/>' +
+      return '<div class="grafico"><span class="grafico-tit">' + esc(titulo) + '</span><svg viewBox="-6 -6 ' + (w + 12) + " " + (h + 12) + '" aria-hidden="true"><path class="g-area" d="' + d + " L" + w + " " + h + " L0 " + h + 'Z"/><path class="g-linea" d="' + d + '"/>' +
         pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4"/>'; }).join("") +
         '</svg><div class="grafico-eje">' + etiquetas.map(function (e) { return "<span>" + esc(e) + "</span>"; }).join("") + "</div></div>";
     }
@@ -460,6 +536,14 @@
       "</div></section>";
   }
 
+  // Se puede pedir la demo con la marca propia (crear.html la prepara con ?n=&c=&l=)
+  function bloqueMarca() {
+    var muestras = ["#E4572E", "#2F6FDE", "#1E9E74", "#7B4FD6", "#D9A23A"].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("");
+    var contacto = "../../contacto.html"; // cada idioma tiene su dominio, con su contacto en la raíz
+    return '<section class="bloque-marca"><span class="bm-muestras" aria-hidden="true">' + muestras + "</span><div><h2>" + T.tuMarca + "</h2><p>" + T.tuMarcaTxt + "</p></div>" +
+      '<a class="btn-sec" href="' + contacto + '">' + T.tuMarcaBtn + icono("flecha") + "</a></section>";
+  }
+
   /* ---------- Vistas ---------- */
   function vistaInicio() {
     var h = '<section class="portada">' +
@@ -467,6 +551,7 @@
       '<div class="portada-txt"><p class="portada-tipo">' + (personalizada ? T.demoPara : T.ejemplo + esc(S.tipo)) + '</p><h1 class="marca-fuente">' + esc(S.negocio) + "</h1>" +
       "<p>" + esc(personalizada ? (PERSONAL.lema || S.tipo) : S.lema) + "</p></div>" +
       "</section>";
+    if (!personalizada) h += bloqueMarca();
 
     h += '<section class="bloque"><h2>' + T.pasaHoy + '</h2>' + (personalizada ? "" : '<p class="bloque-intro">' + esc(S.situacion) + "</p>") +
       '<div class="dolores">' +
@@ -484,19 +569,6 @@
     h += bloqueHerramientas();
     h += '<p class="pie-nota">' + T.pieNota + '</p>';
     return h;
-  }
-
-  function pasoHtml(paso, i, p) {
-    var q = QUIEN[paso.quien];
-    var clase = i < p ? "is-hecho" : i === p ? "is-ahora" : "is-luego";
-    var h = '<li class="paso ' + clase + '"><span class="paso-num">' + (i < p ? icono("check") : i + 1) + '</span><div class="paso-txt">' +
-      (i <= p ? '<span class="quien quien-' + paso.quien + '">' + icono(q.icono) + esc(paso.nombre || q.texto) + "</span>" : "") +
-      "<h3>" + esc(paso.t) + "</h3>";
-    if (i === p) {
-      h += "<p>" + paso.d + "</p>" +
-        '<button type="button" class="btn-paso" data-avanzar>' + esc(paso.boton) + icono("flecha") + "</button>";
-    }
-    return h + "</div></li>";
   }
 
   function vistaCaso(c) {
@@ -517,10 +589,15 @@
       h += '<button type="button" class="btn-plegar" data-plegar aria-expanded="' + (!plegado) + '">' + (plegado ? T.verDeQue : T.ocultar) + icono("abajo", plegado ? "" : "gira") + "</button>";
     }
 
-    var pasos = '<ol class="pasos">' + c.pasos.map(function (paso, i) { return pasoHtml(paso, i, p); }).join("") + "</ol>";
-    if (p > 0 && !fin) pasos += '<button type="button" class="btn-atras" data-atras>' + icono("atras") + T.anterior + "</button>";
+    // Los pasos, en fila arriba; debajo, el paso de ahora con su explicación y su botón
+    var pildoras = '<ol class="pildoras">' + c.pasos.map(function (paso, i) {
+      var cl = i < p ? "is-hecho" : i === p ? "is-ahora" : "is-luego";
+      return '<li class="pildora ' + cl + '"><span class="pildora-num">' + (i < p ? icono("check") : i + 1) + "</span><span>" + esc(paso.t) + "</span></li>";
+    }).join("") + "</ol>";
+
+    var actual;
     if (fin) {
-      pasos += '<section class="final"><h3>' + T.asiQueda + '</h3>' +
+      actual = '<section class="final"><h3>' + T.asiQueda + '</h3>' +
         '<div class="final-fila"><span>' + T.antes + '</span><p>' + esc(c.final.antes) + "</p></div>" +
         '<div class="final-fila final-ahora"><span>' + T.ahora + '</span><p>' + esc(c.final.ahora) + "</p></div>" +
         '<div class="final-fila"><span>' + T.montaje + '</span><p><strong>' + esc(c.montaje.plazo) + ".</strong> " + esc(c.montaje.con) + ".</p></div>" +
@@ -529,7 +606,12 @@
           '<button type="button" class="btn-texto" data-reiniciar>' + icono("repetir") + T.verOtra + "</button>" +
         "</div></section>";
     } else {
-      pasos += '<p class="truco">' + T.truco + '</p>';
+      var paso = c.pasos[p], q = QUIEN[paso.quien];
+      actual = '<section class="paso-actual" aria-live="polite"><span class="paso-actual-num">' + (p + 1) + '</span><div class="paso-actual-txt">' +
+        '<span class="quien quien-' + paso.quien + '">' + icono(q.icono) + esc(paso.nombre || q.texto) + "</span>" +
+        "<h3>" + esc(paso.t) + "</h3><p>" + paso.d + "</p></div>" +
+        '<div class="paso-actual-acc">' + (p > 0 ? '<button type="button" class="btn-atras" data-atras aria-label="' + esc(T.anterior) + '" title="' + esc(T.anterior) + '">' + icono("atras") + "</button>" : "") +
+        '<button type="button" class="btn-paso" data-avanzar>' + esc(paso.boton) + icono("flecha") + "</button></div></section>";
     }
 
     enFinal = fin;
@@ -543,16 +625,24 @@
     var escena = c.escena(x);
     enFinal = false;
 
+    // Cada pantalla va a su lado: lo que ve el cliente y lo que ve el negocio, en dos paneles
+    var tmp = document.createElement("div"), lados = { cliente: "", equipo: "" };
+    tmp.innerHTML = escena;
+    Array.prototype.forEach.call(tmp.children, function (el) { lados[el.getAttribute("data-lado") === "cliente" ? "cliente" : "equipo"] += el.outerHTML; });
+    var hay = function (lado) { return !!lados[lado]; };
+
     // Con una sola vista, si en este paso ese lado no tiene pantalla, se enseña la del otro con una nota
-    var cuenta = function (lado) { return escena.split('data-lado="' + lado + '"').length - 1; };
     var ver = modo, nota = "";
-    if (ver !== "ambas" && !cuenta(ver)) {
+    if (ver !== "ambas" && !hay(ver)) {
       nota = '<p class="escena-nota">' + icono(ver === "cliente" ? "equipo" : "persona") + (ver === "cliente" ? T.sinCliente : T.sinEquipo) + "</p>";
       ver = "ambas";
     }
-    var visibles = ver === "ambas" ? cuenta("cliente") + cuenta("equipo") : cuenta(ver);
-    h += '<div class="historia"><div class="historia-pasos">' + pasos + "</div>" +
-      '<div class="escenario ver-' + ver + (visibles === 1 ? " es-solo" : "") + '">' + nota + escena + "</div></div>";
+    var solo = ver !== "ambas" || !(hay("cliente") && hay("equipo"));
+    var escenario = nota + ["cliente", "equipo"].map(function (lado) {
+      return hay(lado) ? '<div class="lado lado-' + lado + '" data-lado="' + lado + '">' + lados[lado] + "</div>" : "";
+    }).join("");
+    h += '<div class="historia">' + pildoras + actual +
+      '<div class="escenario ver-' + ver + (solo ? " es-solo" : "") + '">' + escenario + "</div></div>";
     return h;
   }
 
@@ -622,6 +712,11 @@
     view.replaceChildren(cont);
     vigilarLogos(document);
     contarCifras(cont);
+    // En las tablas del panel, la persona de cada fila lleva su avatar
+    cont.querySelectorAll(".ventana .tabla tbody td:first-child").forEach(function (td) {
+      if (td.children.length || !/^\p{Lu}\p{Ll}+ \p{Lu}\p{Ll}+/u.test(td.textContent.trim())) return;
+      td.innerHTML = '<span class="con-av">' + avatar(td.textContent.trim()) + "<span>" + esc(td.textContent.trim()) + "</span></span>";
+    });
     // Dentro del móvil, que se vea lo último que ha pasado (o el botón que toca pulsar)
     cont.querySelectorAll(".m-cuerpo").forEach(function (el) {
       var pista = el.querySelector(".pista");
@@ -645,7 +740,7 @@
     render(false);
     // En pantallas estrechas, lleva la vista al paso nuevo
     if (window.innerWidth < 1100) {
-      var ahora = view.querySelector(".paso.is-ahora, .final");
+      var ahora = view.querySelector(".paso-actual, .final");
       if (ahora) ahora.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }

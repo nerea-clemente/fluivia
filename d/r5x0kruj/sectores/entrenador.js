@@ -47,37 +47,44 @@
         };
         var kp = u.kpis([["45", "clientes"], ["31", "entrenos hechos esta semana"]]);
 
+        var feed = function (lista) { return kp + u.actividad(lista); };
         if (x.p === 0) {
           movil = u.movil({ quien: "Móvil de Sara", hora: "18:05", titulo: "Lunes · Pierna", cuerpo:
-            '<div class="caja caja-suave"><div class="entre"><strong>Semana 5 de 8</strong>' + u.chip("4 ejercicios", "marca") + "</div></div>" +
+            u.semana(["L", "M", "X", "J", "V", "S", "D"], [14, 15, 16, 17, 18, 19, 20], 0, [0, 2, 4]) +
+            u.destacado({ tono: t1, dur: "50 min", kicker: "Hoy · semana 5 de 8", titulo: "Pierna y glúteo", meta: "4 ejercicios · 50 min" }) +
             u.video("Sentadilla", "3 × 8 · 42,5 kg", t1) +
             u.video("Peso muerto rumano", "3 × 10 · 30 kg", t2) +
-            u.video("Zancadas", "3 × 10 por pierna · 2 × 8 kg", t3) +
-            u.video("Plancha", "3 × 40 segundos", t4) +
             u.btn("Empezar el entreno", true, "ancho")
           });
           cuerpo = kp + hoy(u.chip("Sin empezar", "info"));
         } else if (x.p === 1) {
           movil = u.movil({ quien: "Móvil de Sara", hora: "18:21", titulo: "Sentadilla · 1 de 4", cuerpo:
             u.video("Sentadilla", "Baja hasta que el muslo quede paralelo al suelo", t1) +
-            u.check([
-              ["Serie 1 · 42,5 kg × 8", "ok"],
-              ["Serie 2 · 42,5 kg × 8", "ok"],
-              ["Serie 3 · 42,5 kg × 7", "ok", "Una menos de las que tocaban", " anim"]
-            ]) +
-            '<p class="tenue">La semana pasada: 40 kg × 8, 8 y 8.</p>' +
+            u.series([
+              ["1", "40 × 8", "42,5", "8", true],
+              ["2", "40 × 8", "42,5", "8", true],
+              ["3", "40 × 8", "42,5", "7", false, " anim"]
+            ], ["Serie", "Anterior", "Kg", "Reps"]) +
+            '<p class="tenue">' + "Descanso antes del siguiente ejercicio: 2 minutos." + "</p>" +
             u.btn("Guardar las series", true, "ancho")
           });
-          cuerpo = kp + hoy(u.chip("Entrenando · sentadilla", "pend"));
+          cuerpo = feed([
+            ["Sara Gómez", "está entrenando", "Sentadilla · serie 3 de 3 · 42,5 kg", u.chip("En directo", "pend"), "ahora", " is-resaltada anim"],
+            ["Jorge Pardo", "ha terminado Torso", "5 de 5 ejercicios · 48 min", u.chip("Hecho", "ok"), "17:40"],
+            ["Nuria Vidal", "todavía no ha empezado", "Pierna · semana 7", u.chip("Sin empezar", "info")]
+          ]);
         } else if (x.p === 2) {
           movil = u.movil({ quien: "Móvil de Sara", hora: "18:58", titulo: "Entreno terminado", cuerpo:
-            '<div class="anim">' + u.kpis([["4 de 4", "ejercicios", "ok"], ["52 min", "duración"]]) + "</div>" +
+            '<div class="anim">' + u.datos([["Ejercicios", "4 de 4", "Todo hecho", "ok"], ["Duración", "52 min"]]) + "</div>" +
             u.escala(10, 8, "¿Cómo de duro ha sido? (0 a 10)") +
             u.campos([["Para Lucía", "En la última serie de sentadilla me ha molestado la rodilla izquierda, por la parte de dentro."]]) +
             u.btn("Enviar a Lucía", true, "ancho")
           });
-          cuerpo = kp + hoy(u.chip("Hecho", "ok")) +
-            '<div class="caja caja-alerta anim anim-2"><h5>' + u.icono("chat") + "Sara Gómez ha dejado un comentario</h5><p>“Me ha molestado la rodilla izquierda en la última serie de sentadilla.”</p></div>";
+          cuerpo = feed([
+            ["Sara Gómez", "te ha dejado un comentario", "“Me ha molestado la rodilla izquierda en la última serie de sentadilla.”" + '<span class="fila">' + u.btn("Cambiar su entreno", false) + u.btn("Responder", false, "sec") + "</span>", u.chip("Comentario", "alerta"), "ahora", " is-resaltada anim anim-2"],
+            ["Sara Gómez", "ha terminado Pierna y glúteo", "4 de 4 ejercicios · 52 min", u.chip("Hecho", "ok"), "18:58"],
+            ["Jorge Pardo", "ha terminado Torso", "5 de 5 ejercicios · 48 min", u.chip("Hecho", "ok"), "17:40"]
+          ]);
         } else {
           movil = u.movil({ quien: "Móvil de Sara", hora: "20:10", titulo: "Tu plan", tab: 1, cuerpo:
             '<div class="caja caja-suave anim"><h5>' + u.icono("persona") + "Lucía ha cambiado tu entreno del jueves</h5><p>Cambiamos la sentadilla por prensa esta semana, para no cargar la rodilla mientras vemos qué es. El jueves me cuentas cómo va.</p></div>" +
