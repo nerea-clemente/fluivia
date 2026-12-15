@@ -110,7 +110,7 @@ async function acceso(req, env, store, url) {
 // ---- Formularios de la web -------------------------------------------------------
 const SECTOR_DE_TEXTO = [
   [/autoescuela|auto escuela|autoescola/i, 'autoescuela'], [/gestor|asesor/i, 'gestoria'], [/inmobiliar/i, 'inmobiliaria'], [/cl[ií]nica|salud/i, 'clinica'],
-  [/idioma|ingl[eé]s|language|sprog/i, 'idiomas'], [/academia|formaci/i, 'academia'], [/distribu/i, 'distribucion'], [/consultor|agencia/i, 'consultoria'], [/comercio|tienda/i, 'comercio'],
+  [/idioma|ingl[eé]s|language|sprog/i, 'idiomas'], [/academia|formaci/i, 'academia'], [/distribu/i, 'distribucion'], [/consultor|agencia/i, 'consultoria'], [/comercio|tienda/i, 'comercio'], [/entrena|nutri|trainer|træner|kost|fitness/i, 'entrenador'],
 ];
 const sectorDe = (v) => (C.SECTORES.includes(v) && v ? v : (SECTOR_DE_TEXTO.find(([re]) => re.test(v || '')) || [null, 'otro'])[1]);
 const limpio = (v, max) => String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);

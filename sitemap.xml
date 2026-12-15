@@ -118,4 +118,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluivia.ai/privacidad.html"/>
     <xhtml:link rel="alternate" hreflang="da" href="https://fluivia.dk/privacidad.html"/>
   </url>
+  <url>
+    <loc>https://fluivia.es/automatizacion-entrenadores-nutricionistas.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fluivia.es/automatizacion-entrenadores-nutricionistas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluivia.ai/automatizacion-entrenadores-nutricionistas.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://fluivia.dk/automatizacion-entrenadores-nutricionistas.html"/>
+  </url>
 </urlset>

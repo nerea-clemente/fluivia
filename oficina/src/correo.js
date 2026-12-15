@@ -15,6 +15,7 @@ const SECTOR_TEXTO = {
   consultoria: { una: 'una consultoría o agencia', plural: 'consultorías y agencias' },
   comercio: { una: 'un comercio', plural: 'comercios' },
   autoescuela: { una: 'una autoescuela', plural: 'autoescuelas' },
+  entrenador: { una: 'un entrenador o nutricionista', plural: 'entrenadores y nutricionistas' },
 };
 export const sectorTexto = (s) => SECTOR_TEXTO[s] || { una: 'tu negocio', plural: 'pequeñas empresas' };
 export const tieneDemo = (s) => !!SECTOR_TEXTO[s];
@@ -63,8 +64,8 @@ export function enlaceDemo(env, sector, empresa, idioma = 'es') {
 
 // El correo que recibe quien pide la demo desde la web, en el idioma de la web
 // desde la que la pidió (español, inglés o danés). La demo está en español.
-const SECTOR_EN = { autoescuela: 'a driving school', gestoria: 'an accountancy firm', inmobiliaria: 'an estate agency', clinica: 'a clinic', idiomas: 'a language school', academia: 'a school', distribucion: 'a distribution business', consultoria: 'a consultancy or agency', comercio: 'a shop' };
-const SECTOR_DA = { autoescuela: 'en køreskole', gestoria: 'et bogholderi', inmobiliaria: 'en ejendomsmægler', clinica: 'en klinik', idiomas: 'en sprogskole', academia: 'en skole', distribucion: 'en distributionsvirksomhed', consultoria: 'et konsulenthus eller bureau', comercio: 'en butik' };
+const SECTOR_EN = { autoescuela: 'a driving school', gestoria: 'an accountancy firm', inmobiliaria: 'an estate agency', clinica: 'a clinic', idiomas: 'a language school', academia: 'a school', distribucion: 'a distribution business', consultoria: 'a consultancy or agency', comercio: 'a shop', entrenador: 'a personal trainer or nutritionist' };
+const SECTOR_DA = { autoescuela: 'en køreskole', gestoria: 'et bogholderi', inmobiliaria: 'en ejendomsmægler', clinica: 'en klinik', idiomas: 'en sprogskole', academia: 'en skole', distribucion: 'en distributionsvirksomhed', consultoria: 'et konsulenthus eller bureau', comercio: 'en butik', entrenador: 'en personlig træner eller kostvejleder' };
 
 export function correoDemo(env, d, enlace) {
   const idioma = ['en', 'da'].includes(d.idioma) ? d.idioma : 'es';
@@ -202,6 +203,7 @@ const ASUNTO = {
   distribucion: '¿Cuánto tarda {empresa} en pasar los pedidos de WhatsApp?',
   consultoria: '¿Cuánto [[tardas|tardáis]] en mandar una propuesta después de la reunión?',
   comercio: '¿Cuántos WhatsApps [[contestas|contestáis]] mientras [[atiendes|atendéis]] el mostrador?',
+  entrenador: '¿Cuántos clientes [[te|os]] mandan los pesos por WhatsApp?',
 };
 
 // Por qué importa, sin cifras inventadas (nivel 1).
@@ -215,6 +217,7 @@ const COSTE = {
   distribucion: 'Como es solo un rato cada mañana, casi nadie lo ve como un problema, pero es ahí donde se cuelan los errores en los pedidos.',
   consultoria: 'Como cada propuesta es distinta, parece normal tardar, pero mientras tanto el cliente se enfría.',
   comercio: 'Cada pregunta son dos minutos, pero cortan las ventas del mostrador y muchas se quedan sin contestar.',
+  entrenador: 'Como es solo un mensaje cada vez, casi nadie lo cuenta, pero es ahí donde se pierde quién está avanzando y quién está dejando de entrenar.',
 };
 
 // El problema en pocas palabras, para retomarlo en el segundo correo.
@@ -224,6 +227,7 @@ const PROBLEMA = {
   idiomas: 'las tardes que se van corrigiendo simulacros', autoescuela: 'los WhatsApps para cuadrar las prácticas',
   distribucion: 'los pedidos de WhatsApp que se pasan a mano', consultoria: 'el tiempo que tarda en salir una propuesta',
   comercio: 'las preguntas que llegan mientras se atiende el mostrador',
+  entrenador: 'los planes en PDF y los pesos que llegan por WhatsApp',
 };
 
 // Cómo lo resuelven otros negocios (nivel 2: saben que hay solución, todavía sin vender).
@@ -237,6 +241,7 @@ const SOLUCION = {
   distribucion: 'Las distribuidoras que mejor lo llevan dejan que los pedidos de WhatsApp se lean solos y entren en el programa de gestión con los códigos de producto. Alguien revisa solo lo que no está claro.',
   consultoria: 'Las agencias que más cierran sacan la propuesta el mismo día de la reunión, a partir de un borrador con lo hablado y sus tarifas, y la persona solo la revisa.',
   comercio: 'Los comercios que mejor lo llevan contestan solos las preguntas de siempre, con el horario y el stock de verdad, y la persona solo atiende lo que necesita a alguien de la tienda.',
+  entrenador: 'Los entrenadores y nutricionistas que mejor lo llevan tienen a sus clientes en un portal con su nombre: ahí ven el entreno y el plan de comidas, apuntan los pesos y rellenan la revisión de cada semana. Ellos solo miran quién se ha estancado.',
 };
 
 // Lo mismo, en danés (nivel 1 y 2).
@@ -250,6 +255,7 @@ const ESCENA_DA = {
   distribucion: 'Hver morgen taster nogen ordrer fra sms og mail ind i hånden.',
   consultoria: 'Hvert tilbud bliver lavet forfra ud fra det sidste, og nye kunder starter med at jagte adgange.',
   comercio: 'De samme spørgsmål kommer på Messenger og Instagram, mens der er kunder ved disken.',
+  entrenador: 'Programmerne bliver sendt som PDF, og vægtene kommer på WhatsApp, så det er svært at se, hvem der faktisk følger med.',
 };
 const PROBLEMA_DA = {
   gestoria: 'tiden, der går med at jagte bilag hvert kvartal', inmobiliaria: 'henvendelser fra portalerne uden for åbningstiden',
@@ -257,6 +263,7 @@ const PROBLEMA_DA = {
   idiomas: 'eftermiddagene, der går med at rette prøver', autoescuela: 'sms\'erne for at få køretimerne til at passe',
   distribucion: 'ordrer, der tastes ind i hånden', consultoria: 'tiden, før et tilbud bliver sendt',
   comercio: 'spørgsmålene, der kommer, mens der er kunder ved disken',
+  entrenador: 'PDF-programmerne og vægtene på WhatsApp',
 };
 
 
@@ -271,6 +278,7 @@ const GANCHO = {
   distribucion: 'En muchas distribuidoras, cada mañana alguien pasa a mano los pedidos que llegan por WhatsApp, audios incluidos.',
   consultoria: 'En muchas consultorías y agencias, cada propuesta se rehace copiando la anterior y cada cliente nuevo empieza persiguiendo accesos.',
   comercio: 'En muchos comercios, las mismas preguntas llegan por WhatsApp e Instagram mientras se atiende el mostrador.',
+  entrenador: 'Lo normal es mandar los planes en PDF y recibir los pesos y las fotos de las comidas por WhatsApp, mezclados con todo lo demás.',
 };
 
 // Lo que más vendemos en cada sector, para el primer correo (si no hay, el párrafo no sale).
@@ -322,7 +330,7 @@ export function deFicha(env, c, asunto, texto) {
   return firmaNerea(c) ? personal(env, { asunto, texto }) : { subject: asunto, text: texto, html: html(texto) };
 }
 
-const SECTOR_DA_PLURAL = { autoescuela: 'køreskoler', idiomas: 'sprogskoler', gestoria: 'bogholderier og revisorer', inmobiliaria: 'ejendomsmæglere', clinica: 'klinikker', academia: 'skoler og kursuscentre', distribucion: 'grossister', consultoria: 'konsulenthuse og bureauer', comercio: 'butikker' };
+const SECTOR_DA_PLURAL = { autoescuela: 'køreskoler', idiomas: 'sprogskoler', gestoria: 'bogholderier og revisorer', inmobiliaria: 'ejendomsmæglere', clinica: 'klinikker', academia: 'skoler og kursuscentre', distribucion: 'grossister', consultoria: 'konsulenthuse og bureauer', comercio: 'butikker', entrenador: 'personlige trænere og kostvejledere' };
 
 export function rellenar(t, c, env) {
   const s = sectorTexto(c.sector);

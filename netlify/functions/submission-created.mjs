@@ -33,7 +33,7 @@ const ENV = {
   CITA_URL: process.env.CITA_URL || 'https://calendar.app.google/Xcbh1fATzCRWefia9',
 };
 const OFICINA_URL = (process.env.OFICINA_URL || 'https://fluivia-oficina.info-fluivia.workers.dev').replace(/\/$/, '');
-const SECTORES = ['gestoria', 'inmobiliaria', 'clinica', 'academia', 'distribucion', 'consultoria', 'comercio', 'autoescuela', 'otro'];
+const SECTORES = ['gestoria', 'inmobiliaria', 'clinica', 'academia', 'distribucion', 'consultoria', 'comercio', 'autoescuela', 'entrenador', 'otro'];
 const limpio = (v, n) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
 
 async function enviarAOficina(e) {

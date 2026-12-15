@@ -7,7 +7,7 @@
 // ---------------------------------------------------------------------------
 
 export const ETAPAS = ['nuevo', 'contactado', 'reunion', 'propuesta', 'cliente', 'perdido'];
-export const SECTORES = ['gestoria', 'inmobiliaria', 'clinica', 'academia', 'distribucion', 'consultoria', 'comercio', 'autoescuela', 'idiomas', 'otro', ''];
+export const SECTORES = ['gestoria', 'inmobiliaria', 'clinica', 'academia', 'distribucion', 'consultoria', 'comercio', 'autoescuela', 'entrenador', 'idiomas', 'otro', ''];
 export const ORIGENES = ['web-demo', 'web-contacto', 'prospeccion', 'linkedin', 'recomendacion', 'evento', 'manual', 'otro'];
 export const INTERESES = ['consultas', 'citas', 'documentos', 'a-medida', 'marketing', 'formacion'];
 export const TIPOS = ['nota', 'llamada', 'correo', 'reunion', 'whatsapp', 'linkedin', 'web', 'etapa', 'demo', 'fiscal'];
