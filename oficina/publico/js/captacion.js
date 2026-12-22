@@ -6,7 +6,7 @@
 
   // Las academias de la campaña llevan esta etiqueta (la pone “Importar academias”).
   var ETIQUETA = "Academias inglés";
-  var ZONAS = ["Camp de Morvedre", "Valencia norte", "Valencia ciudad"];
+  var ZONAS = ["Camp de Morvedre", "Plana Baixa", "Valencia norte", "Valencia ciudad", "Horta Oest y Camp de Túria", "Horta Sud"];
   var ENCAJES = [["Encaje alto", "Encaje alto"], ["Encaje medio", "Encaje medio"], ["Encaje bajo", "Encaje bajo"]];
   // Objetivos del plan (estrategia/academias-ingles.md): 50 en la lista y 3 fundadoras.
   var OBJ_LISTA = 50, OBJ_FUNDADORAS = 3;
@@ -59,7 +59,7 @@
     var ac = estado.seccion === "academias";
     $("importar").hidden = !ac;
     $("intro").textContent = ac
-      ? "Academias de inglés que preparan Cambridge, en el Camp de Morvedre y Valencia. Objetivo hasta el 15 de marzo: " + OBJ_LISTA + " en la lista y " + OBJ_FUNDADORAS + " academias fundadoras."
+      ? "Academias de inglés que preparan Cambridge, en el Camp de Morvedre, Valencia y alrededores. Objetivo hasta el 15 de marzo: " + OBJ_LISTA + " en la lista y " + OBJ_FUNDADORAS + " academias fundadoras."
       : "Todos los contactos que ya tenemos, fuera de la campaña de academias. Lo que está en marcha, primero por la próxima acción.";
   }
 
