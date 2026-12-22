@@ -8,6 +8,8 @@ concretas: la lista de prospección va en la Oficina.
 
 - Academias de inglés privadas que preparan los exámenes de Cambridge (B1
   Preliminary, B2 First y C1 Advanced) y, si alguna lo pide, Trinity.
+- Simulacros desde el principio para B1, B2 y C1. La prueba de nivel va de A2
+  a C1.
 - Entre 50 y 300 alumnos, con grupos de niños y adolescentes.
 - Decide la dueña o el dueño, que muchas veces también da clase.
 - Solo en castellano. Ni valenciano ni EOI: si una academia prepara sobre todo
@@ -40,7 +42,7 @@ concretas: la lista de prospección va en la Oficina.
   en el seguimiento.
 - Seguimiento de cada alumno por partes del examen.
 - Prueba de nivel online en la web de la academia: se corrige sola, da el
-  nivel MCER, propone un grupo, ofrece una clase de prueba y la academia recibe
+  nivel MCER (de A2 a C1), propone un grupo, ofrece una clase de prueba y la academia recibe
   el contacto con el nivel hecho.
 - Solo necesita la lista de cada grupo. Funciona en dos semanas.
 
@@ -112,6 +114,8 @@ dejan de corregir Reading y Use of English.”
 
 ## 7. Captación
 
+La lista de academias está en la Oficina, en Captación → Contactos academias.
+
 - Dónde encontrarlas: el buscador de centros preparadores de Cambridge,
   Google Maps y asociaciones de academias de idiomas (por ejemplo, FECEI).
 - Canales: visita en persona, correo personalizado, LinkedIn o Instagram de la
@@ -147,6 +151,4 @@ entrada.
 ## 9. Pendiente de decidir
 
 1. Quién escribe y revisa los simulacros.
-2. Si empezamos solo con B2 First o también con B1 Preliminary y C1 Advanced.
-3. Qué niveles cubre la prueba de nivel (propuesta: de A1 a C1) y si hay una
-   versión para niños pequeños.
+2. Si la prueba de nivel tiene una versión para niños pequeños.

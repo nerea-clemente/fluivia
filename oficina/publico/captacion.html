@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-tema="precision">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Captación · Oficina de Fluivia</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/oficina.css">
+  <link rel="stylesheet" href="/css/temas/precision.css?v=3">
+</head>
+<body>
+  <main class="pagina">
+    <div class="pagina-cab">
+      <div>
+        <h1>Captación</h1>
+        <p id="total"></p>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn-sec" id="importar" hidden>Importar academias</button>
+        <input type="file" id="importar-archivo" accept=".csv,.json,text/csv,application/json" hidden>
+        <a class="btn" href="/ficha.html?nuevo=1">Nuevo contacto</a>
+      </div>
+    </div>
+
+    <div class="secciones" role="tablist" aria-label="Sección">
+      <button type="button" role="tab" data-seccion="backlog" aria-selected="true">Backlog de contactos <span id="n-backlog"></span></button>
+      <button type="button" role="tab" data-seccion="academias" aria-selected="false">Contactos academias <span id="n-academias"></span></button>
+    </div>
+
+    <p class="seccion-intro" id="intro"></p>
+    <div class="kpis" id="kpis" hidden></div>
+
+    <div class="filtros">
+      <label class="sr-only" for="buscar">Buscar</label>
+      <input class="entrada" id="buscar" type="search" placeholder="Buscar por nombre, ciudad, correo o teléfono">
+    </div>
+    <div class="sectores-filtro" id="grupos" role="group" aria-label="Filtro"></div>
+    <div class="pestanas" id="pestanas" role="group" aria-label="Etapa"></div>
+
+    <div id="lista"></div>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script src="/js/captacion.js"></script>
+</body>
+</html>

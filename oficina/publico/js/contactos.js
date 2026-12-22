@@ -105,25 +105,6 @@
   // ---- Importar una lista de empresas (CSV o JSON) para prospectar ----
   // Columnas: empresa, ciudad, pais (ES/DK), sector, web, telefono, email, linkedin,
   // persona, cvr, nota, fuente. Las que ya estén (por correo, web o nombre y ciudad) no se repiten.
-  function leerCsv(texto) {
-    texto = texto.replace(/^\uFEFF/, "");
-    var sep = (texto.split("\n")[0].match(/;/g) || []).length >= (texto.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
-    var filas = [], fila = [], celda = "", dentro = false;
-    for (var i = 0; i < texto.length; i++) {
-      var ch = texto[i];
-      if (dentro) { if (ch === '"') { if (texto[i + 1] === '"') { celda += '"'; i++; } else dentro = false; } else celda += ch; }
-      else if (ch === '"') dentro = true;
-      else if (ch === sep) { fila.push(celda); celda = ""; }
-      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && texto[i + 1] === "\n") i++; fila.push(celda); filas.push(fila); fila = []; celda = ""; }
-      else celda += ch;
-    }
-    if (celda || fila.length) { fila.push(celda); filas.push(fila); }
-    var cab = (filas.shift() || []).map(function (h) { return normal(h).trim().replace(/[^a-z]/g, ""); });
-    var alias = { nombre: "empresa", company: "empresa", city: "ciudad", country: "pais", phone: "telefono", telfono: "telefono", correo: "email", mail: "email", contacto: "persona", notas: "nota", borradorasunto: "borrador_asunto", borradortexto: "borrador_texto" };
-    return filas.filter(function (f) { return f.some(function (x) { return x.trim(); }); }).map(function (f) {
-      var o = {}; cab.forEach(function (h, j) { o[alias[h] || h] = (f[j] || "").trim(); }); return o;
-    });
-  }
   function importar(lista) {
     if (!lista.length) { Of.aviso("El archivo no tiene empresas.", true); return; }
     var porDia = prompt(lista.length + " empresas en el archivo. ¿Cuántas quieres contactar al día? (las repartimos en la próxima acción)", "10");
@@ -139,7 +120,7 @@
     if (!f) return;
     f.text().then(function (t) {
       var lista;
-      try { lista = /\.json$/i.test(f.name) || /^\s*[\[{]/.test(t) ? JSON.parse(t) : leerCsv(t); } catch (e) { Of.aviso("No se ha podido leer el archivo.", true); return; }
+      try { lista = /\.json$/i.test(f.name) || /^\s*[\[{]/.test(t) ? JSON.parse(t) : Of.leerCsv(t); } catch (e) { Of.aviso("No se ha podido leer el archivo.", true); return; }
       if (lista && !Array.isArray(lista)) lista = lista.contactos || [];
       importar(lista || []);
     });

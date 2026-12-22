@@ -114,6 +114,7 @@
       '<nav class="cab-nav" aria-label="Oficina">' +
         '<a href="/"' + (actual === "resumen" ? ' aria-current="page"' : "") + ">Resumen</a>" +
         '<a href="/contactos.html"' + (actual === "contactos" ? ' aria-current="page"' : "") + ">Contactos</a>" +
+        '<a href="/captacion.html"' + (actual === "captacion" ? ' aria-current="page"' : "") + ">Captación</a>" +
       "</nav>" +
       '<div class="vista-cambio cab-pais" role="group" aria-label="País">' +
         [["", "Todos", "Todos"], ["ES", "España", "ES"], ["DK", "Dinamarca", "DK"]].map(function (p) { return '<button type="button" data-pais="' + p[0] + '" aria-pressed="' + (paisActual === p[0]) + '"><span class="largo">' + p[1] + '</span><span class="corto" aria-hidden="true">' + p[2] + "</span></button>"; }).join("") +
@@ -130,9 +131,31 @@
     });
   }
 
+  var normal = function (t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  // Lee un CSV (con “;” o “,”) y devuelve una lista de objetos con las columnas
+  // de la importación (empresa, ciudad, pais, sector, web, telefono, email…).
+  function leerCsv(texto) {
+    texto = texto.replace(/^\uFEFF/, "");
+    var sep = (texto.split("\n")[0].match(/;/g) || []).length >= (texto.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
+    var filas = [], fila = [], celda = "", dentro = false;
+    for (var i = 0; i < texto.length; i++) {
+      var ch = texto[i];
+      if (dentro) { if (ch === '"') { if (texto[i + 1] === '"') { celda += '"'; i++; } else dentro = false; } else celda += ch; }
+      else if (ch === '"') dentro = true;
+      else if (ch === sep) { fila.push(celda); celda = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && texto[i + 1] === "\n") i++; fila.push(celda); filas.push(fila); fila = []; celda = ""; }
+      else celda += ch;
+    }
+    if (celda || fila.length) { fila.push(celda); filas.push(fila); }
+    var cab = (filas.shift() || []).map(function (h) { return normal(h).trim().replace(/[^a-z]/g, ""); });
+    var alias = { nombre: "empresa", company: "empresa", city: "ciudad", country: "pais", phone: "telefono", telfono: "telefono", correo: "email", mail: "email", contacto: "persona", notas: "nota", borradorasunto: "borrador_asunto", borradortexto: "borrador_texto" };
+    return filas.filter(function (f) { return f.some(function (x) { return x.trim(); }); }).map(function (f) {
+      var o = {}; cab.forEach(function (h, j) { o[alias[h] || h] = (f[j] || "").trim(); }); return o;
+    });
+  }
   window.Of = {
     ETAPAS: ETAPAS, SECTORES: SECTORES, ORIGENES: ORIGENES, INTERESES: INTERESES, TIPOS: TIPOS, PAISES: PAISES, fiscalPendiente: fiscalPendiente,
     nombre: nombre, icono: icono, esc: esc, api: api, hoy: hoy, masDias: masDias, dia: dia, momento: momento, euros: euros,
-    proxima: proxima, etapa: etapa, marcas: marcas, pais: pais, enPais: enPais, titulo: titulo, subtitulo: subtitulo, aviso: aviso, cabecera: cabecera
+    proxima: proxima, etapa: etapa, marcas: marcas, pais: pais, enPais: enPais, titulo: titulo, subtitulo: subtitulo, aviso: aviso, cabecera: cabecera, leerCsv: leerCsv, normal: normal
   };
 })();
