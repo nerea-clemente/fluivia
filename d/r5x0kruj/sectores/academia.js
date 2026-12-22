@@ -168,7 +168,7 @@
           ], [extra ? "is-resaltada" : ""]);
         };
         if (x.p === 0) {
-          movil = u.movil({ quien: "Móvil de Laura", hora: "21:50", titulo: "Matrícula 2026–2027", cuerpo:
+          movil = u.movil({ quien: "Móvil de Laura", hora: "21:50", titulo: "Matrícula 2027–2028", cuerpo:
             u.campos([
               ["Alumno", "Hugo García · 12 años"],
               ["Curso en el colegio", "1.º de ESO"],
@@ -305,7 +305,7 @@
           cuerpo += '<div class="caja caja-ia anim"><h5>Para el curso que viene</h5><p>7 familias se van por el horario y 5 de ellas piden el viernes por la tarde. Con un grupo de inglés los viernes a las 17:00 podrías mantenerlas.</p><p>Inglés B1 tendrá 14 alumnos: hace falta abrir un segundo grupo.</p></div>' +
             u.tabla(["Sin respuesta", "Recordatorios", ""], [["Familia Ortiz", "2", u.chip("Se le recuerda el lunes", "info")], ["Familia Sanz", "2", u.chip("Se le recuerda el lunes", "info")]]);
         }
-        return movil + u.ventana({ quien: "Ordenador de Irene", seccion: "Alumnos", cuerpo: '<div class="entre"><strong>Renovaciones 2026–2027</strong>' + u.chip("Plazo: 31 de mayo", "marca") + "</div>" + cuerpo });
+        return movil + u.ventana({ quien: "Ordenador de Irene", seccion: "Alumnos", cuerpo: '<div class="entre"><strong>Renovaciones 2027–2028</strong>' + u.chip("Plazo: 31 de mayo", "marca") + "</div>" + cuerpo });
       }
     }
   ]

@@ -168,7 +168,7 @@
           ], [extra ? "is-resaltada" : ""]);
         };
         if (x.p === 0) {
-          movil = u.movil({ quien: "Lines mobil", hora: "21.50", titulo: "Tilmelding 2026/27", cuerpo:
+          movil = u.movil({ quien: "Lines mobil", hora: "21.50", titulo: "Tilmelding 2027/28", cuerpo:
             u.campos([
               ["Elev", "Viggo Thomsen · 12 år"],
               ["Klasse i skolen", "6. klasse"],
@@ -305,7 +305,7 @@
           cuerpo += '<div class="caja caja-ia anim"><h5>Til næste skoleår</h5><p>7 familier stopper på grund af tidspunktet, og 5 af dem vil gerne have fredag eftermiddag. Med et engelskhold fredag kl. 15.00 kan du sikkert beholde dem.</p><p>Engelsk B1 får 14 elever: der skal oprettes et hold mere.</p></div>' +
             u.tabla(["Mangler svar", "Påmindelser", ""], [["Familien Mortensen", "2", u.chip("Får en påmindelse mandag", "info")], ["Familien Bak", "2", u.chip("Får en påmindelse mandag", "info")]]);
         }
-        return movil + u.ventana({ quien: "Mettes computer", seccion: "Elever", cuerpo: '<div class="entre"><strong>Gentilmelding 2026/27</strong>' + u.chip("Frist: 31. maj", "marca") + "</div>" + cuerpo });
+        return movil + u.ventana({ quien: "Mettes computer", seccion: "Elever", cuerpo: '<div class="entre"><strong>Gentilmelding 2027/28</strong>' + u.chip("Frist: 31. maj", "marca") + "</div>" + cuerpo });
       }
     }
   ]

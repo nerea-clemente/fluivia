@@ -168,7 +168,7 @@
           ], [extra ? "is-resaltada" : ""]);
         };
         if (x.p === 0) {
-          movil = u.movil({ quien: "Laura’s phone", hora: "21:50", titulo: "Enrolment 2026–27", cuerpo:
+          movil = u.movil({ quien: "Laura’s phone", hora: "21:50", titulo: "Enrolment 2027–28", cuerpo:
             u.campos([
               ["Student", "Hugo Bennett · 12"],
               ["School year", "Year 7"],
@@ -305,7 +305,7 @@
           cuerpo += '<div class="caja caja-ia anim"><h5>For next year</h5><p>7 families are leaving because of the timetable, and 5 of them ask for Friday afternoons. An English group on Fridays at 17:00 could keep them.</p><p>English B1 will have 14 students: you’ll need to open a second group.</p></div>' +
             u.tabla(["No reply", "Reminders", ""], [["The Okafor family", "2", u.chip("Reminder on Monday", "info")], ["The Ross family", "2", u.chip("Reminder on Monday", "info")]]);
         }
-        return movil + u.ventana({ quien: "Claire’s computer", seccion: "Students", cuerpo: '<div class="entre"><strong>Re-enrolment 2026–27</strong>' + u.chip("Deadline: 31 May", "marca") + "</div>" + cuerpo });
+        return movil + u.ventana({ quien: "Claire’s computer", seccion: "Students", cuerpo: '<div class="entre"><strong>Re-enrolment 2027–28</strong>' + u.chip("Deadline: 31 May", "marca") + "</div>" + cuerpo });
       }
     }
   ]
