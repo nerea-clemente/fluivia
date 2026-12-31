@@ -56,7 +56,14 @@ concretas: la lista de prospección va en la Oficina.
 
 ### Extras
 
-- Ejercicios propios de la academia, a medida.
+- Contenido a medida, siguiendo el temario de la academia: la academia nos
+  pasa qué ve en cada unidad y curso, y montamos ejercicios interactivos por
+  unidad (no solo simulacros enteros) para ver en qué falla cada alumno y
+  trabajar sin depender solo del libro. También juegos para la pantalla grande
+  de clase con los más pequeños. Los ejercicios son propios: si siguen un libro
+  de editorial, no se copian sus actividades.
+- Web nueva, cuando la de la academia está anticuada: la entrada a la prueba
+  de nivel y a la preinscripción.
 - Asistente de consultas.
 
 ## 4. Por qué nosotros
@@ -81,12 +88,15 @@ dejan de corregir Reading y Use of English.”
 | Portal de la academia completo | 1.990 € | 169 €/mes |
 | Academia fundadora: pack completo (3 plazas) | 790 € | 89 €/mes |
 | Asistente de consultas (extra) | 690 € | 89 €/mes |
-| Ejercicios propios (extra) | Presupuesto cerrado | |
+| Contenido a medida (extra) | Presupuesto cerrado | |
+| Web nueva (extra) | Presupuesto cerrado | |
 
 - La cuota se cobra en 10 meses, de septiembre a junio.
 - Al pasar de la entrada al portal completo se descuenta la puesta en marcha
   ya pagada.
 - Precio fijo hasta 150 alumnos; por encima, presupuesto.
+- Las academias grandes y con prestigio no entran como fundadoras: tarifa
+  normal, con la web y el contenido a medida presupuestados aparte.
 
 ### Academias fundadoras
 
