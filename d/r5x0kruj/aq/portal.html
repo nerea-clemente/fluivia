@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portal AQ | Propuesta de Fluivia</title>
+  <link rel="preload" href="fonts/Fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="aq.css?v=1">
+  <link rel="stylesheet" href="portal.css?v=1">
+</head>
+<body class="p">
+  <div class="propuesta">
+    <div class="contenedor">
+      <strong>Propuesta de <span>Fluivia</span> para AQ Centro de Inglés</strong>
+      <nav aria-label="Propuesta">
+        <a href="index.html">La web</a>
+        <a href="portal.html" aria-current="page">El portal</a>
+        <a href="juego.html">Juego de clase</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="p-app">
+    <aside class="p-lateral">
+      <a class="p-marca" href="index.html"><img src="img/logo-blanco.png" alt="" width="600" height="576"><span>Portal AQ<small>Curso 2027–2028</small></span></a>
+      <p class="p-rol-titulo">Ver el portal como</p>
+      <div class="p-roles" role="tablist" aria-label="Vista">
+        <button type="button" role="tab" data-vista="alumno" aria-selected="true"><b>Alumno</b><span>Lucía, B2 First</span></button>
+        <button type="button" role="tab" data-vista="familia" aria-selected="false"><b>Familia</b><span>Laura, madre de Lucía</span></button>
+        <button type="button" role="tab" data-vista="direccion" aria-selected="false"><b>Dirección</b><span>Piti Gaspar</span></button>
+      </div>
+      <p class="p-nota">Datos de ejemplo. Los nombres de alumnos y familias son inventados.</p>
+    </aside>
+
+    <main class="p-main">
+      <!-- ALUMNO -->
+      <section class="p-vista" id="v-alumno">
+        <header class="p-cab">
+          <div><small>Martes, 9 de marzo</small><h1>Hola, <em>Lucía</em></h1></div>
+          <div class="p-chip">B2 First for Schools | Lunes y miércoles, 19:00</div>
+        </header>
+        <div class="p-rejilla p-rejilla-alumno">
+          <article class="p-card p-ejercicio">
+            <div class="p-card-cab"><div><small>Deberes para el miércoles</small><h2>Unit 6 | Reported speech</h2></div><span class="p-contador" id="ej-contador">0 / 5</span></div>
+            <p class="p-ayuda">Pasa cada frase a estilo indirecto. Se corrige al momento.</p>
+            <ol class="p-preguntas" id="ejercicio"></ol>
+            <div class="p-ej-pie"><button type="button" class="btn btn-rojo" id="ej-comprobar">Comprobar</button><span id="ej-resultado" aria-live="polite"></span></div>
+          </article>
+          <div class="p-col">
+            <article class="p-card">
+              <small>Camino al examen de junio</small>
+              <h2 class="p-gran">Va camino del <em>B2</em></h2>
+              <div class="p-partes">
+                <div><span>Reading</span><i style="--v:82%"></i><b>82</b></div>
+                <div><span>Use of English</span><i class="flojo" style="--v:61%"></i><b>61</b></div>
+                <div><span>Writing</span><i style="--v:74%"></i><b>74</b></div>
+                <div><span>Listening</span><i style="--v:88%"></i><b>88</b></div>
+                <div><span>Speaking</span><i style="--v:79%"></i><b>79</b></div>
+              </div>
+              <p class="p-pista">Para aprobar hace falta 60 en cada parte. Repasa Use of English: <b>word formation</b>.</p>
+            </article>
+            <article class="p-card">
+              <small>Writing</small>
+              <h3>Essay | Should school uniforms be compulsory?</h3>
+              <p class="p-mini">Corregido por Simona | 15 de 20</p>
+              <div class="p-tags"><span>Content 5</span><span>Communicative 4</span><span>Organisation 3</span><span>Language 3</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAMILIA -->
+      <section class="p-vista" id="v-familia" hidden>
+        <header class="p-cab">
+          <div><small>Familia de Lucía Martínez</small><h1>Así va <em>Lucía</em></h1></div>
+          <div class="p-chip">Tutora: Simona Jurcikova</div>
+        </header>
+        <div class="p-rejilla p-rejilla-familia">
+          <article class="p-card p-renovar">
+            <small>Curso 2027–2028</small>
+            <h2>¿Guardamos la plaza de Lucía?</h2>
+            <p>Por sus notas, su profesora recomienda <b>C1 Advanced</b> el curso que viene. Mismo horario: lunes y miércoles, 19:00.</p>
+            <div class="p-renovar-acciones" id="renovar">
+              <button type="button" class="btn btn-blanco" data-r="si">Sí, reservar plaza</button>
+              <button type="button" class="btn p-btn-claro" data-r="hablar">Prefiero hablarlo</button>
+            </div>
+          </article>
+          <article class="p-card">
+            <small>Avisos</small>
+            <ul class="p-avisos">
+              <li><b class="p-punto rojo"></b><div><strong>Examen de práctica del 2º trimestre</strong><span>Jueves 18 de marzo, en horario de clase. Trae lápiz y goma.</span></div></li>
+              <li><b class="p-punto"></b><div><strong>Matrícula del examen de junio</strong><span>Hasta el 2 de abril. Te lo tramitamos desde recepción.</span></div></li>
+              <li><b class="p-punto"></b><div><strong>Verano en Inglaterra</strong><span>Últimas plazas para Stamford School (14–17 años).</span></div></li>
+            </ul>
+          </article>
+          <article class="p-card">
+            <small>Este trimestre</small>
+            <div class="p-cifras">
+              <div><b>96%</b><span>asistencia</span></div>
+              <div><b>14/15</b><span>deberes entregados</span></div>
+              <div><b>78</b><span>media del examen de práctica</span></div>
+            </div>
+            <p class="p-comentario">“Lucía participa mucho en Speaking y ha mejorado su Writing desde enero. Le vendría bien leer en casa en inglés 15 minutos al día.”<small>Simona, 4 de marzo</small></p>
+          </article>
+          <article class="p-card">
+            <small>Exámenes de práctica</small>
+            <div class="p-evolucion" aria-label="Evolución de la nota">
+              <div><i style="--n:.58"></i><span>Oct</span><b>58</b></div>
+              <div><i style="--n:.69"></i><span>Dic</span><b>69</b></div>
+              <div><i class="actual" style="--n:.78"></i><span>Mar</span><b>78</b></div>
+              <div><i class="previsto" style="--n:.84"></i><span>Jun</span><b>84</b></div>
+            </div>
+            <p class="p-mini">Línea de aprobado: 60. Junio es la previsión según su ritmo.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DIRECCIÓN -->
+      <section class="p-vista" id="v-direccion" hidden>
+        <header class="p-cab">
+          <div><small>Dirección</small><h1>Buenos días, <em>Piti</em></h1></div>
+          <div class="p-chip">Examen de práctica del 2º trimestre corregido</div>
+        </header>
+        <div class="p-kpis">
+          <div class="p-card"><small>Alumnos</small><b>312</b><span>27 grupos</span></div>
+          <div class="p-card"><small>Listos para junio</small><b>81%</b><span>de los que se presentan a Cambridge</span></div>
+          <div class="p-card"><small>Plazas reservadas</small><b id="kpi-reservas">168</b><span>de 255 alumnos que siguen</span></div>
+          <div class="p-card"><small>Prueba de nivel online</small><b>23</b><span>este mes, 9 ya matriculados</span></div>
+        </div>
+        <div class="p-rejilla p-rejilla-dir">
+          <article class="p-card">
+            <div class="p-card-cab"><div><small>Grupos que se presentan en junio</small><h2>¿Quién va a aprobar?</h2></div></div>
+            <table class="p-tabla">
+              <thead><tr><th>Grupo</th><th>Alumnos</th><th>Reading</th><th>Use of Eng.</th><th>Writing</th><th>Listening</th><th>Listos</th></tr></thead>
+              <tbody>
+                <tr><td>B1 Preliminary A</td><td>9</td><td class="ok">78</td><td class="ok">71</td><td class="ok">70</td><td class="ok">83</td><td><span class="p-listos" style="--v:89%">8/9</span></td></tr>
+                <tr><td>B1 Preliminary B</td><td>8</td><td class="ok">74</td><td class="ojo">62</td><td class="ok">68</td><td class="ok">80</td><td><span class="p-listos" style="--v:75%">6/8</span></td></tr>
+                <tr><td>B2 First A</td><td>10</td><td class="ok">80</td><td class="ojo">63</td><td class="ok">72</td><td class="ok">85</td><td><span class="p-listos" style="--v:80%">8/10</span></td></tr>
+                <tr><td>B2 First B</td><td>9</td><td class="ok">71</td><td class="mal">55</td><td class="ojo">61</td><td class="ok">77</td><td><span class="p-listos bajo" style="--v:56%">5/9</span></td></tr>
+                <tr><td>C1 Advanced</td><td>7</td><td class="ok">76</td><td class="ok">70</td><td class="ok">74</td><td class="ok">81</td><td><span class="p-listos" style="--v:100%">7/7</span></td></tr>
+              </tbody>
+            </table>
+            <p class="p-pista">B2 First B flojea en Use of English. Sugerencia: dos sesiones de word formation antes del próximo examen de práctica.</p>
+          </article>
+          <div class="p-col">
+            <article class="p-card">
+              <small>Renovaciones 2027–2028</small>
+              <h2 class="p-gran"><span id="pct-reservas">66</span>% <em>ya reservado</em></h2>
+              <div class="p-barra"><i id="barra-reservas" style="width:66%"></i></div>
+              <ul class="p-lista">
+                <li><span>Sin responder</span><b>71</b></li>
+                <li><span>Quieren hablarlo</span><b>16</b></li>
+                <li><span>Dejan la academia</span><b>9</b></li>
+              </ul>
+              <button type="button" class="btn btn-rojo p-ancho" id="recordatorio">Enviar recordatorio a los 71</button>
+            </article>
+            <article class="p-card">
+              <small>Para revisar hoy</small>
+              <ul class="p-avisos">
+                <li><b class="p-punto rojo"></b><div><strong>12 Writings sin corregir</strong><span>B2 First A, entregados el lunes</span></div></li>
+                <li><b class="p-punto"></b><div><strong>3 alumnos sin venir 2 semanas</strong><span>Ya se ha avisado a sus familias</span></div></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="portal.js?v=1"></script>
+</body>
+</html>
