@@ -599,7 +599,7 @@
   DEF.broccoli = 'A green vegetable. It looks like a little tree.'; DEF.strawberry = 'A small red fruit.';
   DEF.ruler = 'You draw straight lines with it.'; DEF.rubber = 'You use it to rub out mistakes.'; DEF.scissors = 'You cut paper with them.';
   DEF.glue = 'You stick paper with it.'; DEF.notebook = 'You write your homework in it.'; DEF.desk = 'You sit at it in class.'; DEF.board = 'The teacher writes on it.';
-  var PIP = { hola: 'pip-hola', explica: 'pip-explica', celebra: 'pip-trofeo', piensa: 'pip-piensa', escucha: 'pip-escucha', lupa: 'pip-lupa', lee: 'pip-lee', salta: 'pip-celebra' };
+  var PIP = { hola: 'pip-hola', explica: 'pip-explica', celebra: 'pip-trofeo', piensa: 'pip-piensa', lupa: 'pip-lupa', lee: 'pip-lee', salta: 'pip-celebra' };
   EXPR.escucha = 'Pip escucha con unos cascos'; EXPR.lupa = 'Pip busca con una lupa'; EXPR.lee = 'Pip lee un libro'; EXPR.salta = 'Pip salta de alegría';
   var ESCENAS = { 'listen-touch': ['listen-touch', '#C9E9F7'], 'memory-match': ['memory-match', '#FEEAC8'], 'word-builder': ['word-builder', '#FEEAC8'],
     'picture-detective': ['picture-detective', '#FBE7D5'], 'odd-one-out': ['odd-one-out', '#E0E7D5'], 'classroom-quiz': ['celebracion', '#FDEED8'] };

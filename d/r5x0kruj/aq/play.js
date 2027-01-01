@@ -138,7 +138,7 @@
     h += '<section class="py-ficha" aria-labelledby="py-tit">' +
       '<div class="py-ficha-arte">' + P.arte(idJuego) + '</div>' +
       '<div class="py-ficha-txt"><p class="py-kicker">AQ Play · ' + esc(J.cat) + '</p><h1 id="py-tit">' + esc(J.n) + '</h1><p class="py-desc">' + esc(J.d) + '</p>' + tags(J) + '</div>' +
-      zorroBocadillo(({ 'listen-touch': 'escucha', 'picture-detective': 'lupa', 'word-builder': 'lee' })[idJuego] || 'explica', ins.en) +
+      zorroBocadillo(({ 'picture-detective': 'lupa', 'word-builder': 'lee' })[idJuego] || 'explica', ins.en) +
       '<div class="py-como"><h2>Cómo se juega</h2><ol>' + ins.es.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
       '</section>';
     h += '<section class="py-config" aria-label="Configuración de la partida">' + (esProfe ? formProfe() : formAlumno()) + '</section>';
