@@ -584,25 +584,35 @@
 
   /* Ilustraciones de AQ Play a partir de las láminas de AQ (play-img/). Sustituyen a los dibujos vectoriales. */
   var IMG = 'play-img/';
-  ['cat', 'dog', 'elephant', 'monkey', 'frog', 'lion', 'sheep', 'owl', 'rabbit', 'bird', 'hedgehog', 'badger',
-    'apple', 'banana', 'sandwich', 'pizza', 'burger', 'milk', 'cheese', 'carrot', 'broccoli', 'strawberry',
-    'bag', 'pencil', 'book', 'ruler', 'rubber', 'scissors', 'glue', 'notebook', 'desk', 'board',
+  ['cat', 'dog', 'frog', 'rabbit', 'bear', 'lion', 'monkey', 'penguin', 'elephant', 'giraffe', 'cow', 'sheep', 'chicken', 'fish', 'butterfly', 'bee',
+    'owl', 'bird', 'hedgehog', 'badger',
+    'apple', 'banana', 'orange', 'sandwich', 'cake', 'milk', 'pizza', 'burger', 'cheese', 'carrot', 'broccoli', 'strawberry',
+    'bag', 'pencil', 'book', 'ruler', 'rubber', 'scissors', 'glue', 'notebook', 'desk', 'board', 'chair', 'table', 'clock',
+    'house', 'bed', 'tree', 'flower', 'balloon', 'star', 'bus',
     'col-red', 'col-yellow', 'col-blue', 'col-green', 'col-purple', 'col-orange', 'col-pink', 'col-brown'
   ].forEach(function (w) { V[w] = function () { return '<image href="' + IMG + w + '.webp" x="0" y="0" width="120" height="120"/>'; }; });
-  TEMAS.animals.w = ['cat', 'dog', 'elephant', 'monkey', 'frog', 'lion', 'sheep', 'owl', 'rabbit', 'bird'];
-  TEMAS.food.w = ['apple', 'banana', 'sandwich', 'pizza', 'burger', 'milk', 'cheese', 'carrot', 'broccoli', 'strawberry'];
-  TEMAS.colours.w = ['col-red', 'col-blue', 'col-yellow', 'col-green', 'col-orange', 'col-purple', 'col-pink', 'col-brown'];
-  TEMAS.classroom.w = ['book', 'pencil', 'bag', 'ruler', 'rubber', 'scissors', 'glue', 'notebook', 'desk', 'board'];
-  DEF.monkey = 'It climbs trees and loves bananas.'; DEF.owl = 'It says “twit-twoo” at night.'; DEF.rabbit = 'It has got long ears.';
-  DEF.bird = 'It can fly and sing.'; DEF.hedgehog = 'It is small and has got spikes.'; DEF.badger = 'It is black and white and lives in the woods.';
-  DEF.sandwich = 'Two pieces of bread with food inside.'; DEF.pizza = 'It is round, with tomato and cheese.'; DEF.burger = 'Meat in a round bread roll.';
-  DEF.broccoli = 'A green vegetable. It looks like a little tree.'; DEF.strawberry = 'A small red fruit.';
-  DEF.ruler = 'You draw straight lines with it.'; DEF.rubber = 'You use it to rub out mistakes.'; DEF.scissors = 'You cut paper with them.';
-  DEF.glue = 'You stick paper with it.'; DEF.notebook = 'You write your homework in it.'; DEF.desk = 'You sit at it in class.'; DEF.board = 'The teacher writes on it.';
-  var PIP = { hola: 'pip-hola', explica: 'pip-explica', celebra: 'pip-trofeo', piensa: 'pip-piensa', lupa: 'pip-lupa', lee: 'pip-lee', salta: 'pip-celebra' };
-  EXPR.escucha = 'Pip escucha con unos cascos'; EXPR.lupa = 'Pip busca con una lupa'; EXPR.lee = 'Pip lee un libro'; EXPR.salta = 'Pip salta de alegría';
-  var ESCENAS = { 'listen-touch': ['listen-touch', '#C9E9F7'], 'memory-match': ['memory-match', '#FEEAC8'], 'word-builder': ['word-builder', '#FEEAC8'],
-    'picture-detective': ['picture-detective', '#FBE7D5'], 'odd-one-out': ['odd-one-out', '#E0E7D5'], 'classroom-quiz': ['celebracion', '#FDEED8'] };
+  var TEMAS_AQ = {
+    colours: { t: 'Colours', u: 'Unit 1', w: ['col-red', 'col-blue', 'col-yellow', 'col-green', 'col-orange', 'col-purple', 'col-pink', 'col-brown'] },
+    classroom: { t: 'My classroom', u: 'Unit 2', w: ['book', 'pencil', 'bag', 'ruler', 'rubber', 'scissors', 'glue', 'notebook', 'desk', 'board', 'chair', 'clock'] },
+    home: { t: 'My house', u: 'Unit 3', w: ['house', 'bed', 'table', 'chair', 'clock', 'tree', 'flower'] },
+    animals: { t: 'Animals', u: 'Unit 5', w: ['cat', 'dog', 'frog', 'rabbit', 'bear', 'lion', 'monkey', 'penguin', 'elephant', 'giraffe', 'cow', 'sheep', 'chicken', 'fish', 'butterfly', 'bee'] },
+    food: { t: 'Food', u: 'Unit 6', w: ['apple', 'banana', 'orange', 'sandwich', 'cake', 'milk', 'pizza', 'burger', 'cheese', 'carrot', 'broccoli', 'strawberry'] }
+  };
+  Object.keys(TEMAS).forEach(function (k) { delete TEMAS[k]; });
+  Object.keys(TEMAS_AQ).forEach(function (k) { TEMAS[k] = TEMAS_AQ[k]; });
+  var DEF_AQ = {
+    rabbit: 'It has got long ears.', bear: 'It is big and brown and loves honey.', monkey: 'It climbs trees and loves bananas.', penguin: 'It is black and white and it can swim.',
+    giraffe: 'It has got a very long neck.', chicken: 'It lays eggs.', fish: 'It lives in water.', butterfly: 'It has got beautiful wings.', bee: 'It makes honey.',
+    owl: 'It says “twit-twoo” at night.', bird: 'It can fly and sing.', hedgehog: 'It is small and has got spikes.', badger: 'It is black and white and lives in the woods.',
+    sandwich: 'Two pieces of bread with food inside.', cake: 'A sweet food for birthdays.', pizza: 'It is round, with tomato and cheese.', burger: 'Meat in a round bread roll.',
+    broccoli: 'A green vegetable. It looks like a little tree.', strawberry: 'A small red fruit.',
+    ruler: 'You draw straight lines with it.', rubber: 'You use it to rub out mistakes.', scissors: 'You cut paper with them.', glue: 'You stick paper with it.',
+    notebook: 'You write your homework in it.', desk: 'You sit at it in class.', board: 'The teacher writes on it.', clock: 'It tells you the time.',
+    house: 'You live in it.', bed: 'You sleep in it.', tree: 'It is tall and green, with leaves.', flower: 'It is in the garden and smells nice.', star: 'You see it in the sky at night.', bus: 'A big red one goes round London.'
+  };
+  Object.keys(DEF_AQ).forEach(function (k) { DEF[k] = DEF_AQ[k]; });
+  var PIP = { hola: 'pip-hola', explica: 'pip-explica', celebra: 'pip-trofeo', piensa: 'pip-piensa', escucha: 'pip-escucha', lupa: 'pip-lupa', lee: 'pip-escribe', escribe: 'pip-escribe', salta: 'pip-salta' };
+  EXPR.escucha = 'Pip escucha con unos cascos'; EXPR.lupa = 'Pip busca con una lupa'; EXPR.lee = 'Pip escribe en un cuaderno'; EXPR.escribe = 'Pip escribe en un cuaderno'; EXPR.salta = 'Pip salta de alegría';
 
   window.AQPI = {
     K: K, C: C, TEMAS: TEMAS, DEF: DEF, JUEGOS: JUEGOS, ESCENA: ESCENA, EXPR: EXPR,
@@ -614,10 +624,7 @@
     zorro: function (expr, etiqueta) { expr = PIP[expr] ? expr : 'hola'; return svg('<image href="' + IMG + PIP[expr] + '.webp" x="0" y="0" width="160" height="160"/>', '0 0 160 160', etiqueta === undefined ? EXPR[expr] : etiqueta, 'pi-zorro pi-zorro-' + expr); },
     escena: function () { return svg(escena(), '0 0 960 600', 'Ilustración de un salón con sofá, mesa, silla, estantería, ventana y varios objetos', 'pi-escena'); },
     arte: function (id) {
-      var j = null; JUEGOS.forEach(function (x) { if (x.id === id) j = x; });
-      var e = ESCENAS[id];
-      if (e) return svg('<rect width="320" height="200" fill="' + e[1] + '"/><image href="' + IMG + 'escena-' + e[0] + '.webp" x="0" y="0" width="320" height="200" preserveAspectRatio="xMidYMax meet"/>', '0 0 320 200', '', 'pi-arte');
-      return svg('<rect width="320" height="200" fill="' + (j ? j.fondo : '#F3EEE6') + '"/><image href="' + IMG + 'juego-' + id + '.webp" x="75" y="15" width="170" height="170"/>', '0 0 320 200', '', 'pi-arte');
+      return svg('<rect width="320" height="200" fill="#FDF2E4"/><image href="' + IMG + 'portada-' + id + '.webp" x="0" y="0" width="320" height="200" preserveAspectRatio="xMidYMid meet"/>', '0 0 320 200', '', 'pi-arte');
     },
     juego: function (id) { for (var i = 0; i < JUEGOS.length; i++) if (JUEGOS[i].id === id) return JUEGOS[i]; return null; },
     iniciar: iniciar

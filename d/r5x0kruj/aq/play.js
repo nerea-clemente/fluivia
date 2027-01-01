@@ -11,7 +11,7 @@
   var conZorro = !(esAlumno && !u.infantil); // Pip no aparece en interfaces de adolescentes
   var FUNCIONAN = ['listen-touch', 'memory-match', 'word-builder', 'picture-detective', 'classroom-quiz'];
   var EQ = [{ c: 'rojo', n: 'Red Team' }, { c: 'azul', n: 'Blue Team' }, { c: 'oro', n: 'Yellow Team' }, { c: 'salvia', n: 'Green Team' }];
-  var UNIDADES = [['Unit 1', 'colours'], ['Unit 2', 'classroom'], ['Unit 3', 'toys'], ['Unit 5', 'animals'], ['Unit 6', 'food']];
+  var UNIDADES = [['Unit 1', 'colours'], ['Unit 2', 'classroom'], ['Unit 3', 'home'], ['Unit 5', 'animals'], ['Unit 6', 'food']];
   var VEL = { lenta: .68, normal: .88, rapida: 1.05 };
   var FRASES = ['Find the', 'Touch the', 'Where is the', 'Show me the'];
   var BIEN = ['Well done!', 'Great job!', 'Brilliant!', 'Fantastic!', 'Super!'];
@@ -77,7 +77,7 @@
       dificultad: 'normal', tiempo: 0, palabras: false, audio: Voz.ok, velocidad: 'normal', modo: esProfe ? 'grupo' : 'individual',
       variante: 'img-img', pistas: { dibujo: true, audio: true, letra: false }, quiz: (AQD.d.playQuizzes && AQD.d.playQuizzes[0] ? AQD.d.playQuizzes[0].id : '')
     };
-    if (idJuego === 'word-builder') { c.tema = 'animals'; c.vocab = ['cat', 'dog', 'frog', 'lion', 'sheep', 'owl', 'bird', 'monkey']; c.preguntas = 6; }
+    if (idJuego === 'word-builder') { c.tema = 'animals'; c.vocab = ['cat', 'dog', 'frog', 'lion', 'sheep', 'cow', 'bear', 'fish']; c.preguntas = 6; }
     if (idJuego === 'memory-match') { c.tema = 'food'; c.unidad = 'Unit 6'; c.vocab = P.TEMAS.food.w.slice(); }
     if (act) {
       c.modo = 'individual'; c.preguntas = act.preguntas || 10; c.rondas = 1;
@@ -138,7 +138,7 @@
     h += '<section class="py-ficha" aria-labelledby="py-tit">' +
       '<div class="py-ficha-arte">' + P.arte(idJuego) + '</div>' +
       '<div class="py-ficha-txt"><p class="py-kicker">AQ Play · ' + esc(J.cat) + '</p><h1 id="py-tit">' + esc(J.n) + '</h1><p class="py-desc">' + esc(J.d) + '</p>' + tags(J) + '</div>' +
-      zorroBocadillo(({ 'picture-detective': 'lupa', 'word-builder': 'lee' })[idJuego] || 'explica', ins.en) +
+      zorroBocadillo(({ 'listen-touch': 'escucha', 'picture-detective': 'lupa', 'word-builder': 'escribe' })[idJuego] || 'explica', ins.en) +
       '<div class="py-como"><h2>Cómo se juega</h2><ol>' + ins.es.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
       '</section>';
     h += '<section class="py-config" aria-label="Configuración de la partida">' + (esProfe ? formProfe() : formAlumno()) + '</section>';
