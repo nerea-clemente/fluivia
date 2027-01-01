@@ -523,3 +523,11 @@ h2 em, .nivel h2 em, .reserva h2 em, .cta-banda h2 em { font-style: normal; colo
 .cta-banda { border-radius: 12px; }
 .programa, .reserva-nota, .form, .mapa, .faq details, .otros-cursos a, .niveles-tabla, .tabla-envoltura, .sobre-anio { border-radius: 12px; }
 @media (max-width: 640px) { .cab .btn { min-height: 40px; padding: 0 14px; font-size: 14px; white-space: nowrap; } }
+
+/* Prueba de nivel: parte de Reading */
+.lectura { margin-top: 20px; padding: 18px 20px; border-radius: 14px; background: var(--papel); border: 1px solid var(--linea); max-height: 300px; overflow: auto; }
+.lectura b { display: block; font-size: 17px; margin-bottom: 6px; }
+.lectura p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--tinta-2); }
+.lectura + h3 { margin-top: 20px; }
+.lectura ~ .opciones { margin-top: 16px; }
+#test { scroll-margin-top: 130px; }
