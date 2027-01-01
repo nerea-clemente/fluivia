@@ -563,3 +563,18 @@ body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
   .py-wb-fichas { flex-wrap: wrap; }
   .py-wb-fichas .py-ficha-l { flex: 0 0 calc((100% - 30px) / 6); max-width: 54px; }
 }
+@media (max-width: 560px) {
+  .py-eqs { gap: 8px; }
+  .py-eq { column-gap: 6px; padding: 6px 8px; }
+  .py-eq-p { font-size: 30px; }
+  .py-eq-n, .py-eq-cinta { font-size: 14px; }
+  .py-eq-turno { font-size: 11px; }
+}
+@media (max-width: 560px) {
+  .py-eq { grid-template-columns: minmax(0, 1fr) auto; }
+  .py-eq > .py-eq-cinta { max-width: 100%; }
+  .py-eq-cinta > span { padding: .22em .8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .py-qz { gap: 8px; }
+  .py-qz-r { min-height: 56px; padding: 8px 12px; }
+  .py-wb-img { width: 120px; }
+}
