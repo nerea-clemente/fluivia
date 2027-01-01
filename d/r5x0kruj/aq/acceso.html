@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Accede a AQ | AQ Portal y AQ Learn</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="comun/tokens.css?v=1">
+  <link rel="stylesheet" href="portal.css?v=2">
+  <style>
+    .acc { min-height: calc(100vh - var(--demo-alto)); display: grid; grid-template-columns: 1fr 1fr; }
+    .acc-foto { background: url(img/fachada.jpg) center/cover; position: relative; }
+    .acc-foto p { position: absolute; left: 32px; bottom: 32px; right: 32px; color: #fff; font: 500 15px/1.5 var(--f-portal); text-shadow: 0 1px 12px rgba(0,0,0,.5); max-width: 420px; }
+    .acc-form { display: flex; flex-direction: column; justify-content: center; padding: 48px; max-width: 460px; width: 100%; margin: 0 auto; gap: 18px; }
+    .acc-form img { width: 56px; }
+    .acc-form h1 { font-size: 24px; }
+    .acc-usuarios { display: grid; gap: 6px; }
+    .acc-usuarios button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 9px 10px; border: 1px solid var(--aq-linea); border-radius: var(--r); background: #fff; }
+    .acc-usuarios button:hover { border-color: var(--aq-oxford); }
+    .acc-usuarios small { display: block; color: var(--aq-gris); font-size: 12px; }
+    .acc-sep { display: flex; align-items: center; gap: 10px; color: var(--aq-gris); font-size: 12px; }
+    .acc-sep::before, .acc-sep::after { content: ""; height: 1px; background: var(--aq-linea); flex: 1; }
+    @media (max-width: 800px) { .acc { grid-template-columns: 1fr; } .acc-foto { display: none; } .acc-form { padding: 28px 20px; } }
+  </style>
+</head>
+<body class="portal">
+  <div class="acc">
+    <div class="acc-form">
+      <img src="img/logo.png" alt="AQ Centro de Inglés" width="56" height="54">
+      <div><h1>Accede a tu cuenta de AQ</h1><p class="gris mt-8">Una sola cuenta para AQ Portal y AQ Learn.</p></div>
+      <form class="pp-pila" style="gap:12px" id="f-acc">
+        <div class="pf"><label for="a-correo">Correo electrónico</label><input id="a-correo" type="email" autocomplete="username" placeholder="nombre@correo.es"></div>
+        <div class="pf"><label for="a-clave">Contraseña</label><input id="a-clave" type="password" autocomplete="current-password"></div>
+        <button class="pb pb-pri pb-gr" type="submit">Entrar</button>
+        <p class="peq gris" id="a-msg" role="status"></p>
+      </form>
+      <div class="acc-sep">Usuarios de ejemplo de la demo</div>
+      <div class="acc-usuarios" id="acc-usuarios"></div>
+    </div>
+    <div class="acc-foto"><p>AQ Centro de Inglés, Sagunto. Generaciones aprendiendo inglés, ahora también en una nueva etapa digital.</p></div>
+  </div>
+  <script src="iconos.js?v=1"></script>
+  <script src="comun/datos.js?v=1"></script>
+  <script src="comun/demo.js?v=1"></script>
+  <script>
+    (function () {
+      var destino = new URLSearchParams(location.search).get('destino') || 'portal';
+      var c = document.getElementById('acc-usuarios');
+      Object.keys(AQD.USUARIOS).forEach(function (id) {
+        var x = AQD.USUARIOS[id]; var b = document.createElement('button'); b.type = 'button';
+        b.innerHTML = '<span class="av">' + (x.foto ? '<img src="' + x.foto + '" alt="">' : x.iniciales) + '</span><span><b>' + x.nombre + '</b><small>' + x.detalle + '</small></span>';
+        b.addEventListener('click', function () { AQD.entrar(id); location.href = destino === 'learn' ? 'learn.html#/inicio' : 'portal.html#/inicio'; });
+        c.appendChild(b);
+      });
+      document.getElementById('f-acc').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('a-msg').textContent = 'En la demo el acceso con contraseña no está activo. Elige uno de los usuarios de ejemplo.'; });
+    })();
+  </script>
+</body>
+</html>

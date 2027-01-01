@@ -491,3 +491,35 @@ button { cursor: pointer; }
 .profe p:not(.profe-cargo) { font-size: 15px; color: var(--tinta-2); margin-top: 8px; }
 @media (max-width: 1080px) { .equipo-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 640px) { .equipo-grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; } .profe h3 { font-size: 19px; } .profe-cargo { font-size: 13px; } .profe img { border-radius: 100px 100px 14px 14px; } }
+
+/* ===== Sistema de diseño del ecosistema AQ (Newsreader + DM Sans, paleta ampliada) ===== */
+:root {
+  --rojo: #C91F25; --rojo-osc: #A3171C; --rojo-suave: #FBEAEA;
+  --tinta: #202020; --tinta-2: #4A4744; --gris: #6F6B67; --linea: #E6E1D8; --papel: #F8F5EF; --azul: #233D60;
+  --serif: "Newsreader", Georgia, serif; --sans: "DM Sans", Arial, sans-serif;
+  --r: 12px; --sombra: 0 14px 36px -20px rgba(32, 32, 32, .3);
+}
+.cab { top: var(--demo-alto); background: rgba(248, 245, 239, .94); }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.012em; }
+/* La cursiva roja se queda solo en el titular principal de cada página */
+h2 em, .nivel h2 em, .reserva h2 em, .cta-banda h2 em { font-style: normal; color: inherit; font-weight: inherit; opacity: 1; }
+.btn { border-radius: 10px; }
+.curso, .bloque { border-radius: 12px; }
+.curso li, .pag-datos span, .grupo-rec .plazas { border-radius: 6px; }
+.peldano { background: var(--tinta); }
+.peldano:nth-child(6) { background: var(--rojo); }
+/* Sin fondos rojos completos ni círculos decorativos */
+.nivel { background: var(--azul); }
+.nivel::before { display: none; }
+.test { border-radius: 12px; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .45); }
+.resultado .nivel-grande { border-radius: 12px; background: var(--azul); width: 120px; height: 120px; }
+.programa-ficha .edad { background: var(--azul); }
+/* Maqueta del móvil del área privada con el aspecto de AQ Portal */
+.mp-cab { background: var(--papel); color: var(--tinta); border-bottom: 1px solid var(--linea); }
+.mp-cab b { font-family: var(--sans); font-weight: 700; font-size: 21px; }
+.mp-tarjeta { border-radius: 10px; }
+.mp-boton { border-radius: 8px; }
+.form-ok b svg { width: 30px; height: 30px; }
+.cta-banda { border-radius: 12px; }
+.programa, .reserva-nota, .form, .mapa, .faq details, .otros-cursos a, .niveles-tabla, .tabla-envoltura, .sobre-anio { border-radius: 12px; }
+@media (max-width: 640px) { .cab .btn { min-height: 40px; padding: 0 14px; font-size: 14px; white-space: nowrap; } }
