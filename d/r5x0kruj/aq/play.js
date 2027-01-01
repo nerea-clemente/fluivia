@@ -853,7 +853,7 @@
   function final(cortada) {
     paraTiempo(); if (G.tAvance) clearTimeout(G.tAvance);
     G.fin = true; var capa = document.getElementById('py-capa'); if (capa) { capa.hidden = true; }
-    var h = '', titulo = '';
+    var h = '', titulo = '', fiesta = true; // confeti solo cuando ha ido todo bien (o hay un equipo ganador)
     if (G.grupal) {
       var orden = G.equipos.slice().sort(function (a, b) { return b.p - a.p; });
       var max = orden[0].p, gan = G.equipos.filter(function (e) { return e.p === max; });
@@ -869,7 +869,7 @@
       if (idJuego === 'memory-match') { titulo = 'You found all the pairs!'; h = '<div class="py-estrellas"><img class="py-medalla" src="' + UI + 'ui-medalla.webp" alt=""></div><p class="py-res-big" lang="en">' + G.pares.length + ' pairs in ' + G.intentos + ' tries</p>'; }
       else {
         var ratio = ac / Math.max(1, tot), est = ratio >= .9 ? 3 : ratio >= .6 ? 2 : 1;
-        titulo = est === 3 ? 'Amazing!' : est === 2 ? 'Well done!' : 'Good try!';
+        titulo = est === 3 ? 'Amazing!' : est === 2 ? 'Well done!' : 'Good try!'; fiesta = est === 3;
         h = '<div class="py-estrellas" role="img" aria-label="' + est + ' de 3 estrellas">' + [0, 1, 2].map(function (k) { return '<img class="' + (k < est ? 'on' : '') + '" src="' + UI + (k < est ? 'ui-estrella-brillo' : 'ui-estrella-vacia') + '.webp" alt="">'; }).join('') + (est === 3 ? '<img class="py-medalla" src="' + UI + 'ui-medalla.webp" alt="">' : '') + '</div>' +
           '<p class="py-res-big" lang="en">You got ' + ac + ' out of ' + tot + '</p>';
       }
@@ -880,13 +880,13 @@
     document.getElementById('py-consigna').innerHTML = ''; document.getElementById('py-marcador').innerHTML = ''; var tb = document.getElementById('py-tiempo'); if (tb) tb.hidden = true;
     document.querySelector('.py-juego').classList.add('py-fin');
     t.innerHTML = '<section class="py-final" aria-labelledby="py-fin-t">' + (conZorro ? '<div class="py-final-pip">' + P.zorro('celebra') + '</div>' : '') +
-      '<div class="py-final-txt"><img class="py-final-deco" src="' + UI + 'ui-confeti.webp" alt=""><p class="py-kicker">' + esc(J.n) + (cortada ? ' · partida terminada antes de tiempo' : '') + '</p><h1 id="py-fin-t" lang="en">' + esc(titulo) + '</h1>' + h +
+      '<div class="py-final-txt">' + (fiesta ? '<img class="py-final-deco" src="' + UI + 'ui-confeti.webp" alt="">' : '') + '<p class="py-kicker">' + esc(J.n) + (cortada ? ' · partida terminada antes de tiempo' : '') + '</p><h1 id="py-fin-t" lang="en">' + esc(titulo) + '</h1>' + h +
       '<div class="py-final-b"><button type="button" class="py-b py-b-pri py-b-gr" data-acc="otra">' + I('rotate-ccw', 20) + 'Volver a jugar</button>' +
       '<button type="button" class="py-b py-b-sec py-b-gr" data-acc="ajustes">' + I('settings', 20) + 'Cambiar ajustes</button>' +
       '<a class="py-b py-b-fant py-b-gr" href="learn.html#/play">' + I('gamepad-2', 20) + 'Otros juegos</a></div></div></section>';
     var tit = document.getElementById('py-fin-t'); tit.setAttribute('tabindex', '-1'); tit.focus({ preventScroll: true });
     vivo(titulo);
-    if (animar()) { confeti(G.grupal ? 220 : 140); }
+    if (fiesta && animar()) { confeti(G.grupal ? 220 : 140); }
   }
   function guardarResultado(ac, tot) {
     var r = { juego: idJuego, alumno: u.alumno, fecha: AQD.hoy(), aciertos: ac, total: tot };

@@ -74,6 +74,34 @@ Escribimos para alguien que lleva un negocio, no para alguien que sabe de tecnol
 - Correo: info@fluivia.es (es), info@fluivia.ai (en), info@fluivia.dk (da).
 - Las demos no llevan precios.
 
+## Correos a clientes: el tono de Nerea
+
+Los correos que mandamos a clientes y posibles clientes (propuestas, demos,
+seguimientos) siguen el tono del correo de la propuesta para AQ, que Nerea
+escribió y dio como modelo. Es más cálido y más completo que la web:
+
+- Saludo por el nombre (“Hola, Piti:”) y, si toca, una frase de cortesía de la
+  época (“¡Feliz año! Espero que hayáis disfrutado de las fiestas.”).
+- Nerea se presenta en primera persona con nombre y apellido y dice en una frase
+  qué hace Fluivia: “Soy Nerea Clemente, de Fluivia, donde desarrollamos páginas
+  web, herramientas digitales y automatizaciones a medida para pequeños y
+  medianos negocios.”
+- Se explica por qué le escribimos a esa empresa en concreto y qué hemos
+  preparado para ella (“en lugar de simplemente contarte lo que podríamos hacer,
+  hemos desarrollado una demo personalizada…”).
+- La propuesta va por partes numeradas con un título corto, y dentro, párrafos
+  o viñetas que cuentan qué hace cada cosa y para quién, con detalle.
+- Se dice qué es de ejemplo y que todo se adapta a su forma de trabajar.
+- Los enlaces van solos en su línea, cada uno con una etiqueta encima.
+- Cierre: pedir su opinión, proponer una reunión online corta (unos 30 minutos)
+  y terminar con una pregunta concreta (“¿Te vendría bien alguna tarde de la
+  semana que viene?”).
+- Despedida con exclamación (“¡Un saludo y feliz año!”) y firma: Nerea
+  Clemente, Fluivia, https://fluivia.es.
+- En los correos sí valen frases más largas y palabras como “plataforma”,
+  “funcionalidades” o “propuesta”. Lo demás de esta guía se mantiene: de tú,
+  sin rayas largas, comillas altas (“Recorrido”) y sin promesas sin base.
+
 ## Correos de prospección: niveles de conciencia
 
 Los contactos nuevos están en el primer nivel: todavía no ven que tienen un problema.

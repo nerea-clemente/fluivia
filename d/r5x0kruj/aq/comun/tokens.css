@@ -97,3 +97,4 @@ html.sin-animaciones *, html.sin-animaciones *::before, html.sin-animaciones *::
 
 /* Marca de "simulado" dentro de los productos */
 .sim { display: inline-flex; align-items: center; gap: 5px; font: 600 11px/1 "Inter", system-ui, sans-serif; letter-spacing: .02em; color: #123F35; background: #E3F2EA; border: 1px dashed #5DAF84; border-radius: 4px; padding: 4px 6px; white-space: nowrap; vertical-align: middle; }
+@media (max-width: 560px) { .fv-demo select { max-width: 132px; text-overflow: ellipsis; } }
