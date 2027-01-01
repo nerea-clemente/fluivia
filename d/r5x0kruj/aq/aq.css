@@ -482,3 +482,12 @@ button { cursor: pointer; }
 .sello { width: 132px; height: 132px; }
 .sello strong { font-size: 38px; }
 .hero h1 { margin-top: 0; }
+
+/* Equipo: cada persona con su foto, nombre y descripción */
+.equipo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 24px; }
+.profe img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 160px 160px 18px 18px; background: #eee; margin-bottom: 18px; }
+.profe h3 { font-size: 24px; }
+.profe-cargo { font-size: 14.5px; font-weight: 600; color: var(--rojo); margin-top: 4px; }
+.profe p:not(.profe-cargo) { font-size: 15px; color: var(--tinta-2); margin-top: 8px; }
+@media (max-width: 1080px) { .equipo-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .equipo-grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; } .profe h3 { font-size: 19px; } .profe-cargo { font-size: 13px; } .profe img { border-radius: 100px 100px 14px 14px; } }
