@@ -531,3 +531,22 @@ body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
 /* En pantallas estrechas la escena no se encoge: se desliza de lado */
 .py-tablero.py-pd-scroll { overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
 .py-tablero.py-pd-scroll .py-pd { flex: none; max-width: none; }
+
+/* Móvil: controles, fichas y final caben en 390 px y dejan sitio abajo */
+@media (max-width: 560px) {
+  .py-cb, .py-cb-ic { width: 42px; min-width: 42px; height: 42px; border-width: 2.5px; }
+  .py-cb svg { width: 18px; height: 18px; }
+  .py-hueco, .py-ficha-l { width: min(15vw, 58px); height: min(17vw, 64px); font-size: min(9vw, 36px); border-radius: 12px; }
+  .py-wb-huecos, .py-wb-fichas { gap: 6px; }
+  .py-estrellas img { width: 56px; }
+  .py-estrellas .py-medalla { width: 64px; margin-left: 4px; }
+  .py-final-deco { width: 110px; }
+  .py-final { padding-bottom: 72px; }
+  .py-tablero { padding-bottom: 56px; }
+}
+@media (max-width: 560px) {
+  .py-fin .py-tablero { align-items: flex-start; overflow-y: auto; }
+  .py-fin .py-final { padding-top: 4px; }
+  .py-fin .py-final-txt h2, .py-fin .py-final h2 { font-size: 44px; }
+}
+@media (max-width: 560px) { .py-fin .py-consigna { display: none; } }
