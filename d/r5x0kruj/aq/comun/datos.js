@@ -1,7 +1,7 @@
 /* Modelo de datos de demostración compartido por AQ Website, AQ Portal, AQ Learn y AQ Play.
    Todos los alumnos y familias son ficticios. Se guarda en localStorage y se puede restablecer. */
 (function () {
-  var CLAVE = 'aq-demo-v2';
+  var CLAVE = 'aq-demo-v3';
   var HOY = '2027-03-09'; // martes
 
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -66,7 +66,7 @@
     for (var j = 0; j < 9; j++) { var m = NOMBRES[8 + j]; alumnos.push({ id: 'mo-' + j, nombre: m, corto: m.split(' ')[0], grupo: 'pri-mo', edad: 8 + (j % 2), familia: 'fam-m' + j, desde: 2022 + (j % 3), iniciales: m.split(' ')[0][0] + m.split(' ')[1][0] }); }
     // Algunos alumnos de otros grupos (para renovaciones, CRM y Cambridge)
     var otros = [['eso-pet', 17], ['eso-pet', 18], ['c1a', 19], ['c1a', 20], ['b2b', 21], ['eso-key', 22], ['pri-fl', 23]];
-    otros.forEach(function (o, k) { var nm = NOMBRES[o[1]]; alumnos.push({ id: 'ot-' + k, nombre: nm, corto: nm.split(' ')[0], grupo: o[0], edad: null, familia: 'fam-o' + k, desde: 2020 + (k % 4), iniciales: nm.split(' ')[0][0] + nm.split(' ')[1][0] }); });
+    otros.forEach(function (o, k) { var nm = NOMBRES[o[1]]; alumnos.push({ id: 'ot-' + k, nombre: nm, corto: nm.split(' ')[0], grupo: o[0], edad: { 'eso-pet': 14, 'c1a': 17, 'b2b': 16, 'eso-key': 13, 'pri-fl': 10 }[o[0]] + (k % 2), familia: 'fam-o' + k, desde: 2020 + (k % 4), iniciales: nm.split(' ')[0][0] + nm.split(' ')[1][0] }); });
 
     var familias = [{ id: 'fam-martinez', tutor: 'Laura Soler', corto: 'Laura', relacion: 'madre', hijos: ['lucia', 'pablo'], telefono: '600 000 000', correo: 'laura.soler@ejemplo.es' }];
     alumnos.forEach(function (a) { if (a.familia !== 'fam-martinez') familias.push({ id: a.familia, tutor: 'Familia de ' + a.corto, corto: 'Familia de ' + a.corto, hijos: [a.id] }); });
@@ -84,6 +84,14 @@
       });
       entregas.push({ id: 'ent-' + e, actividad: 'act-cond', alumno: 'b2a-' + e, resultados: res, respuestas: resp, aciertos: aciertos, total: CONDITIONALS.length, intentos: e % 3 === 0 ? 2 : 1, fecha: e < 4 ? '2027-03-06' : '2027-03-08', minutos: 9 + e });
     }
+
+    /* Entregas de reported speech (actividad cerrada el 2/3): entregó todo el grupo, acierto medio 74 % */
+    [['lucia', 6, '2027-03-01'], ['b2a-0', 7, '2027-02-28'], ['b2a-1', 5, '2027-03-01'], ['b2a-2', 6, '2027-03-02'], ['b2a-3', 6, '2027-02-27'], ['b2a-4', 5, '2027-03-02'], ['b2a-5', 7, '2027-03-01'], ['b2a-6', 6, '2027-02-28'], ['b2a-7', 5, '2027-03-02']].forEach(function (x, k) {
+      var res = {}; for (var q = 1; q <= 8; q++) res['p' + q] = true;
+      var fallan = [[3, 7], [5], [2, 5, 8], [4, 7], [3, 6], [1, 5, 7], [6], [5, 8], [2, 4, 7]][k];
+      fallan.forEach(function (q) { res['p' + q] = false; });
+      entregas.push({ id: 'ent-rep-' + x[0], actividad: 'act-reported', alumno: x[0], resultados: res, aciertos: x[1], total: 8, intentos: 1, fecha: x[2], minutos: 8 + (k % 4) });
+    });
 
     var actividades = [
       { id: 'act-cond', titulo: 'Conditionals Revision', descripcion: 'Zero, first, second, third and mixed conditionals.', grupo: 'b2a', alumnos: null, competencia: 'grammar', tipo: 'Practice', nivel: 'B2', unidad: 'Unit 7', minutos: 12, entrega: '2027-03-11', estado: 'publicada', autor: 'simona', preguntas: CONDITIONALS.length, creada: '2027-03-04', version: 2 },

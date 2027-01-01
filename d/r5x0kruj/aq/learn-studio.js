@@ -403,8 +403,9 @@
   function vistaStudio(el) {
     if (!AQL.esProfesor()) return sinProfesor(el);
     var u = AQD.usuario();
-    var mias = (AQD.d.actividadesPropias || []).filter(function (a) { return a.autor === u.id; });
-    var curso = AQD.d.actividades.filter(function (a) { return a.autor === u.id; });
+    var esDir = (AQD.USUARIOS[u.id] || {}).rol === 'direccion'; // dirección ve las de todo el profesorado
+    var mias = (AQD.d.actividadesPropias || []).filter(function (a) { return esDir ? a.estado !== 'borrador' || a.autor === u.id : a.autor === u.id; });
+    var curso = AQD.d.actividades.filter(function (a) { return esDir || a.autor === u.id; });
     var todas = mias.concat(curso);
     var cuenta = { todas: todas.length, borrador: 0, publicada: 0, cerrada: 0 };
     todas.forEach(function (a) { if (cuenta[a.estado] != null) cuenta[a.estado]++; });

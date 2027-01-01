@@ -36,6 +36,13 @@
   // Incidencias de asistencia del 2.º trimestre anteriores a marzo
   var ASIS_HIST = { lucia: { '2027-01-21': 'retraso', '2027-02-02': 'ausente-j' }, pablo: { '2027-02-16': 'ausente-j' } };
   var INICIO_TRIM = '2027-01-11';
+  // Historial del trimestre: el de Lucía y Pablo está escrito a mano; el resto sale de una semilla por alumno (siempre igual)
+  function histAsis(id, f) {
+    if (ASIS_HIST[id]) return ASIS_HIST[id][f] || 'presente';
+    var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 9973;
+    var x = Math.sin(h * 12.9898 + (+f.replace(/-/g, '')) * 0.0137) * 43758.5453; x = x - Math.floor(x);
+    return x > .955 ? 'ausente-j' : x > .93 ? 'ausente' : x > .89 ? 'retraso' : 'presente';
+  }
   var PARTES = { reading: 'Reading', use: 'Use of English', writing: 'Writing', listening: 'Listening', speaking: 'Speaking' };
   var COLORES_PARTE = { reading: '#2F8A5B', use: '#23508F', writing: '#D4593F', listening: '#7B62C9', speaking: '#1C8C8C' };
   var COMP = { grammar: ['Grammar', 'spell-check'], vocabulary: ['Vocabulary', 'book-a'], listening: ['Listening', 'headphones'], reading: ['Reading', 'book-open'], writing: ['Writing', 'pen-line'], speaking: ['Speaking', 'mic'], pronunciation: ['Pronunciation', 'audio-lines'], use: ['Use of English', 'whole-word'] };
@@ -68,7 +75,7 @@
         var k = dias.indexOf(diaSem(f)); if (k === -1 || FESTIVOS[f]) continue;
         var reg = AQD.d.asistencia[g.id + '|' + f]; var v = reg ? reg[id] : null;
         if (v && typeof v === 'object') v = v.estado;
-        var estado = v ? AQAF.normAsis(v) : f < hoy ? (ASIS_HIST[id] && ASIS_HIST[id][f]) || 'presente' : 'pendiente';
+        var estado = v ? AQAF.normAsis(v) : f < hoy ? histAsis(id, f) : 'pendiente';
         var avF = (AQD.d.avisosAusencia || []).filter(function (x) { return x.alumno === id && x.fecha === f; })[0];
         if (!v && avF && f < hoy) estado = 'ausente-j';
         out.push({ fecha: f, ini: g.horario[k].ini, fin: g.horario[k].fin, estado: estado, registrada: !!v, nota: avF ? 'Ausencia avisada por la familia (' + avF.motivo.toLowerCase() + ')' : '' });
@@ -238,7 +245,7 @@
       return AQP.lineas(series, et, { min: 145, max: 185, alto: 200, referencia: 160, refTexto: '160 · nivel B2', etiqueta: 'Evolución de las puntuaciones orientativas en los simulacros' }) +
         '<div class="mt-8">' + AQP.leyenda(series.map(function (s) { return [s.nombre, s.color]; })) + '</div>';
     },
-    saludo: function () { var h = new Date().getHours(); return h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
+    saludo: function () { var h = parseInt(AQD.ahora(), 10); return h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
   };
   window.AQAF = AQAF;
 
@@ -373,7 +380,7 @@
   var RECURSOS = {
     b2: [
       { c: 'grammar', t: 'Unit 7 · Conditionals (resumen)', f: 'PDF · 2 páginas', u: 'Unit 7' },
-      { c: 'vocabulary', t: 'Unit 7 · Vocabulary list: work and careers', f: 'PDF · 1 página', u: 'Unit 7' },
+      { c: 'vocabulary', t: 'Unit 7 · Vocabulary list: technology and the environment', f: 'PDF · 1 página', u: 'Unit 7' },
       { c: 'listening', t: 'Listening Part 3 · audio de clase', f: 'Audio · 6 min', u: 'Unit 7' },
       { c: 'use', t: 'Word formation: prefijos y sufijos frecuentes', f: 'PDF · 3 páginas', u: 'Unit 7' },
       { c: 'writing', t: 'Cómo escribir un essay en el B2 First', f: 'Guía · PDF', u: 'Cambridge' },

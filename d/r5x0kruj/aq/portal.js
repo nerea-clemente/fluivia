@@ -54,7 +54,7 @@
       { r: 'grupos', t: 'Grupos', i: 'layers' },
       { r: 'horarios', t: 'Horarios y aulas', i: 'calendar-days' },
       { r: 'matriculas', t: 'Matrículas', i: 'user-plus' },
-      { r: 'captacion', t: 'CRM de captación', i: 'inbox' },
+      { r: 'captacion', t: 'Nuevos alumnos (CRM)', i: 'inbox' },
       { r: 'renovaciones', t: 'Renovaciones', i: 'refresh-cw' },
       { g: 'Académico' },
       { r: 'cambridge', t: 'Cambridge', i: 'award' },

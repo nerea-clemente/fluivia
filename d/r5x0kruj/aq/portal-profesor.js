@@ -98,7 +98,9 @@
     });
     ses.sort(function (x, y) { return x.fecha < y.fecha ? 1 : -1; });
     var cuenta = ses.filter(function (x) { return x.estado !== 'ausente-j'; }).length; // las ausencias justificadas no cuentan en contra
-    return { ses: ses, pct: cuenta ? Math.round(ok / cuenta * 100) : ses.length ? 100 : null };
+    // El porcentaje es el mismo que ven la familia y dirección (todo el trimestre, no solo las sesiones de marzo)
+    var tri = window.AQAF && AQD.grupo(a.grupo) && AQD.grupo(a.grupo).horario ? AQAF.asistencia(a.id) : null;
+    return { ses: ses, pct: tri ? tri.pct : cuenta ? Math.round(ok / cuenta * 100) : ses.length ? 100 : null };
   }
   function asistenciaGrupo(gid) { var l = alumnosDe(gid).map(function (a) { return asistenciaDe(a).pct; }); var m = media(l); return m == null ? null : Math.round(m); }
   function notasDe(aid) { return (AQD.d.notas[aid] || []).filter(function (n) { return n.nota != null; }); }

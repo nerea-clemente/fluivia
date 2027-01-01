@@ -85,7 +85,10 @@
   function horasGrupo(g) { return g.horario.reduce(function (s, h) { return s + (min(h.fin) - min(h.ini)) / 60; }, 0); }
   function min(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
 
+  function asistenciaTri(aid) { var a = D.alumno(aid), g = a && D.grupo(a.grupo); return g && g.horario && window.AQAF ? AQAF.asistencia(aid).pct : null; }
   function asistenciaGrupo(gid) {
+    var al = D.alumnosDe(gid).map(function (a) { return asistenciaTri(a.id); }).filter(function (x) { return x != null; });
+    if (al.length) return Math.round(al.reduce(function (s, x) { return s + x; }, 0) / al.length);
     var base = ASIS_BASE[gid] || 90, pres = 0, tot = 0;
     Object.keys(D.d.asistencia).forEach(function (k) {
       if (k.split('|')[0] !== gid) return; var r = D.d.asistencia[k];
@@ -95,7 +98,7 @@
     return Math.round((base * 20 + pres / tot * 100 * Math.min(tot, 20)) / (20 + Math.min(tot, 20)));
   }
   function asistenciaAlumno(aid) {
-    var a = D.alumno(aid); if (!a) return null; var tot = 0, pres = 0;
+    var a = D.alumno(aid); if (!a) return null; var tri = asistenciaTri(aid); if (tri != null) return tri; var tot = 0, pres = 0;
     Object.keys(D.d.asistencia).forEach(function (k) { var r = D.d.asistencia[k]; if (r[aid]) { tot++; if (r[aid] === 'presente' || r[aid] === 'retraso') pres++; } });
     var base = asistenciaGrupo(a.grupo) + ((aid.length * 7) % 5) - 2;
     if (tot) base = Math.round((base * 8 + pres / tot * 100 * tot) / (8 + tot));
@@ -120,7 +123,7 @@
     };
     var R = d.renovaciones, rc = { confirmada: 0, pendiente: 0, info: 0, baja: 0 };
     R.forEach(function (r) { rc[r.estado] = (rc[r.estado] || 0) + 1; });
-    var rec = todosRecibos().filter(function (r) { return r.fecha >= '2027-03-01' && /Mensualidad/.test(r.concepto); });
+    var rec = todosRecibos().filter(function (r) { return r.fecha.slice(0, 7) === '2027-03'; }); // los mismos que el panel de marzo de Facturación
     var recOk = rec.filter(function (r) { return r.estado === 'pagado'; }).length;
     var asis = Math.round(G.reduce(function (s, g) { return s + asistenciaGrupo(g.id) * g.alumnos; }, 0) / G.reduce(function (s, g) { return s + g.alumnos; }, 0));
     var conNota = G.filter(function (g) { return MEDIA[g.id]; });
@@ -279,14 +282,14 @@
     var regHtml = '<div class="pp-filtros"><div class="pp-seg" role="group" aria-label="Filtrar el registro">' + flujosHay.slice(0, 7).map(function (f) { return '<button type="button" data-reg="' + f + '" aria-pressed="' + (F.reg === f) + '">' + (f === 'todos' ? 'Todo' : FLUJOS[f]) + '</button>'; }).join('') + '</div></div>' +
       (regLista.length ? '<ul class="pp-lista di-registro" aria-live="polite">' + regLista.map(lineaRegistro).join('') + '</ul>' : P.vacio('Sin actividad en este flujo', '', 'history'));
     var ultimo = function (flujos) { for (var i = 0; i < d.registro.length; i++) if (flujos.indexOf(d.registro[i].flujo) > -1) return d.registro[i]; return null; };
-    var conex = [['AQ Website', 'CRM de captación', ['captacion', 'alta'], '#/captacion'], ['Profesorado', 'Familias', ['asistencia', 'informes', 'comunicaciones'], '#/comunicaciones'], ['Familias', 'Reserva de plaza', ['renovaciones'], '#/renovaciones'], ['Alumnos', 'AQ Learn', ['aprendizaje', 'examenes'], '#/learn']];
+    var conex = [['AQ Website', 'Nuevos alumnos (CRM)', ['captacion', 'alta'], '#/captacion'], ['Profesorado', 'Familias', ['asistencia', 'informes', 'comunicaciones'], '#/comunicaciones'], ['Familias', 'Reserva de plaza', ['renovaciones'], '#/renovaciones'], ['Alumnos', 'AQ Learn', ['aprendizaje', 'examenes'], '#/learn']];
     var conHtml = '<ul class="di-conex">' + conex.map(function (c) {
       var u = ultimo(c[2]), nHoy = d.registro.filter(function (r) { return c[2].indexOf(r.flujo) > -1 && r.t.indexOf(hoy()) === 0; }).length;
       return '<li><a href="' + c[3] + '"><span class="ruta"><b>' + c[0] + '</b>' + I('arrow-right', 14) + '<b>' + c[1] + '</b></span><span class="n cifra">' + (nHoy ? nHoy + ' hoy' : 'Sin eventos hoy') + '</span><small>' + (u ? esc(u.texto) : 'Todavía sin actividad') + '</small></a></li>';
     }).join('') + '</ul>';
 
     var root = raizVista(el,
-      P.cab('Resumen del centro', D.fecha(hoy(), 'larga') + ' de 2027 · Curso ' + d.curso, '<a class="pb pb-sec" href="#/informes">' + I('file-text', 16) + 'Informes</a><a class="pb pb-pri" href="#/captacion">' + I('inbox', 16) + 'CRM de captación' + (k.nuevosLeads ? ' <span class="di-num">' + k.nuevosLeads + '</span>' : '') + '</a>') +
+      P.cab('Resumen del centro', D.fecha(hoy(), 'larga') + ' de 2027 · Curso ' + d.curso, '<a class="pb pb-sec" href="#/informes">' + I('file-text', 16) + 'Informes</a><a class="pb pb-pri" href="#/captacion">' + I('inbox', 16) + 'Nuevos alumnos (CRM)' + (k.nuevosLeads ? ' <span class="di-num">' + k.nuevosLeads + '</span>' : '') + '</a>') +
       kpis + sec +
       '<div class="pp-rejilla mt-24">' +
         '<div class="c-8">' + P.panel('Evolución de matrículas', evo, { sub: 'Nuevas matrículas acumuladas por mes, comparadas con el curso anterior', accion: '<a href="#/matriculas">Ver matrículas</a>' }) + '</div>' +
@@ -294,9 +297,9 @@
         '<div class="c-6 pp-pila">' + P.panel('Ocupación por grupo', ocupHtml, { sub: 'Alumnos matriculados sobre plazas del grupo', accion: '<a href="#/grupos">Grupos</a>' }) +
           P.panel('Captación por origen', origHtml, { sub: 'Solicitudes de información del curso 2026–2027', accion: '<a href="#/captacion">CRM</a>' }) + '</div>' +
         '<div class="c-6 pp-pila">' + P.panel('Renovaciones 2027–2028', renHtml, { accion: '<a href="#/renovaciones">Gestionar</a>' }) +
-          P.panel('Embudo de captación', embHtml, { sub: 'De la solicitud a la matrícula · conversión ' + k.conversion + ' %' }) +
+          P.panel('De la solicitud a la matrícula', embHtml, { sub: 'De la solicitud a la matrícula · conversión ' + k.conversion + ' %' }) +
           P.panel('Resultados académicos', resHtml, { sub: 'Nota media por etapa (sobre 10)', accion: '<a href="#/informes">Informes</a>' }) + '</div>' +
-        '<div class="c-7">' + P.panel('Actividad del ecosistema', regHtml, { sinPadding: true, sub: 'Lo que ocurre en AQ Website, AQ Portal y AQ Learn, en un solo registro' }) + '</div>' +
+        '<div class="c-7">' + P.panel('Actividad reciente', regHtml, { sinPadding: true, sub: 'Lo que ocurre en AQ Website, AQ Portal y AQ Learn, en un solo registro' }) + '</div>' +
         '<div class="c-5">' + P.panel('Cómo se conectan', conHtml, { sinPadding: true, sub: 'Último evento de cada flujo' }) + '</div>' +
       '</div>');
     root.addEventListener('click', function (e) { var b = e.target.closest('[data-reg]'); if (b) { F.reg = b.getAttribute('data-reg'); repinta(); } });
@@ -504,13 +507,13 @@
     });
     var barras = P.barras(MESES_CURSO.slice(0, 7).map(function (m, i) { return { et: m, v: k.nuevas[i], v2: NUEVAS_ANTERIOR[i] }; }), { alto: 160, colores: ['#233D60', '#C9C3BA'], etiqueta: 'Nuevas matrículas por mes' }) + '<div class="mt-8">' + P.leyenda([['2026–2027', '#233D60'], ['2025–2026', '#C9C3BA']]) + '</div>';
     var bajas = tabla(['Alumno', 'Grupo', 'Fecha', 'Motivo'], BAJAS.slice().reverse().map(function (b) { return '<tr><td>' + esc(b.nombre) + '</td><td>' + esc(gNom(b.grupo)) + '</td><td>' + esc(D.fecha(b.fecha, 'corta')) + '</td><td>' + esc(b.motivo) + '</td></tr>'; }));
-    raizVista(el, P.cab('Matrículas', 'Curso ' + d.curso + ' · las matrículas nuevas llegan desde el CRM de captación', '<a class="pb pb-pri" href="#/captacion">' + I('inbox', 16) + 'Ir al CRM</a>') +
+    raizVista(el, P.cab('Matrículas', 'Curso ' + d.curso + ' · las matrículas nuevas llegan desde la web y el CRM', '<a class="pb pb-pri" href="#/captacion">' + I('inbox', 16) + 'Ir al CRM</a>') +
       P.kpis([{ t: 'Matrículas del curso', v: RENOVADAS_CURSO + k.totNuevas }, { t: 'Renovaciones de 2025–2026', v: RENOVADAS_CURSO }, { t: 'Nuevas', v: k.totNuevas, var: '+' + (k.totNuevas - k.antHastaMar) + ' que el curso pasado', tend: 'sube' }, { t: 'Bajas', v: BAJAS.length, var: fmt(Math.round(BAJAS.length / (RENOVADAS_CURSO + k.totNuevas) * 1000) / 10) + ' % de las matrículas' }, { t: 'Alumnos activos', v: k.activos }]) +
       '<div class="pp-rejilla mt-24"><div class="c-12">' + P.panel('Últimas matrículas', tabla(['Alumno', 'Grupo', 'Nivel', 'Fecha', 'Origen', 'Alta en AQ Portal y AQ Learn'], filas), { sinPadding: true, sub: 'Las altas confirmadas desde el CRM aparecen aquí con sus accesos' }) + '</div>' +
       '<div class="c-5">' + P.panel('Nuevas matrículas por mes', barras) + '</div><div class="c-7">' + P.panel('Bajas del curso', bajas, { sinPadding: true, sub: 'Motivo registrado por recepción' }) + '</div></div>');
   });
 
-  /* ================= CRM de captación ================= */
+  /* ================= Nuevos alumnos (CRM) ================= */
   P.contador('direccion', 'captacion', function () { return D.d.leads.filter(function (l) { return l.estado === 'nuevo'; }).length; });
   var PASOS_CRM = [['Solicitud web', 'AQ Website'], ['CRM', 'Entrada automática'], ['Aviso a recepción', 'Simulado'], ['Contacto', 'Recepción'], ['Prueba de nivel', 'Online o en el centro'], ['Propuesta de grupo', 'Nivel, horario y plazas'], ['Matrícula', 'Alta en Portal y Learn']];
   function esWeb(l) { return /^Web/.test(l.origen || ''); }
@@ -555,7 +558,7 @@
       }));
     }
     var origenes = []; leads.forEach(function (l) { if (origenes.indexOf(l.origen) === -1) origenes.push(l.origen); });
-    var root = raizVista(el, P.cab('CRM de captación', 'Solicitudes de información, pruebas de nivel y preinscripciones de AQ Website, teléfono y recepción', '<button type="button" class="pb pb-sec" data-nueva>' + I('plus', 16) + 'Registrar solicitud</button>') +
+    var root = raizVista(el, P.cab('Nuevos alumnos (CRM)', 'Solicitudes de información, pruebas de nivel y preinscripciones de AQ Website, teléfono y recepción', '<button type="button" class="pb pb-sec" data-nueva>' + I('plus', 16) + 'Registrar solicitud</button>') +
       P.kpis([{ t: 'Sin atender', v: k.nuevosLeads }, { t: 'En seguimiento', v: leads.filter(function (l) { return ['contactado', 'prueba', 'propuesta'].indexOf(l.estado) > -1; }).length }, { t: 'Solicitudes del curso', v: k.embudo.solicitudes }, { t: 'Pruebas de nivel', v: k.embudo.pruebas }, { t: 'Conversión a matrícula', v: k.conversion + ' %' }]) +
       '<div class="di-flujo-env mt-16"><span class="peq gris">Recorrido de una solicitud</span>' + flujo(PASOS_CRM) + '</div>' + banner +
       '<div class="mt-16">' + P.panel('', '<div class="pp-filtros"><div class="pp-seg" role="group" aria-label="Vista"><button type="button" data-v="tablero" aria-pressed="' + (f.vista === 'tablero') + '">' + I('layout-dashboard', 14) + ' Tablero</button><button type="button" data-v="tabla" aria-pressed="' + (f.vista === 'tabla') + '">' + I('list-checks', 14) + ' Tabla</button></div>' +
@@ -839,10 +842,10 @@
     var acts = d.actividades.concat(d.actividadesPropias).filter(function (a) { return a.estado !== 'borrador'; });
     var publicadas = acts.filter(function (a) { return a.estado === 'publicada'; });
     var filas = acts.slice().sort(function (a, b) { return (b.creada || '') < (a.creada || '') ? -1 : 1; }).map(function (a) {
-      var ents = D.entregasDe(a.id), dest = a.alumnos ? a.alumnos.length : D.alumnosDe(a.grupo).length || (D.grupo(a.grupo) || {}).alumnos || 0;
-      var media = ents.length ? Math.round(ents.reduce(function (s, e) { return s + (e.total ? e.aciertos / e.total : 0); }, 0) / ents.length * 100) : a.media;
+      var ents = D.entregasDe(a.id).concat((d.writings || []).filter(function (w) { return w.actividad === a.id; })), dest = a.alumnos ? a.alumnos.length : D.alumnosDe(a.grupo).length || (D.grupo(a.grupo) || {}).alumnos || 0;
+      var conNota = ents.filter(function (e) { return e.total; }); var media = conNota.length ? Math.round(conNota.reduce(function (s, e) { return s + e.aciertos / e.total; }, 0) / conNota.length * 100) : a.media;
       return '<tr><td><span class="neg">' + esc(a.titulo) + '</span><div class="peq gris">' + esc(a.tipo) + ' · ' + esc(a.unidad || '') + '</div></td><td>' + esc(gNom(a.grupo)) + '</td><td>' + esc(pNom(a.autor)) + '</td><td>' + (a.entrega ? esc(D.fecha(a.entrega, 'corta')) : '') + '</td>' +
-        '<td class="di-col-ocup"><div class="fila"><span class="di-mini">' + P.barra(pct(ents.length, dest)) + '</span><span class="cifra">' + ents.length + '/' + dest + '</span></div></td><td class="num">' + (media != null ? media + ' %' : '<span class="gris">Sin datos</span>') + '</td><td>' + (a.estado === 'publicada' ? tag('Publicada', 'ok') : tag('Cerrada', 'neutro')) + '</td></tr>';
+        '<td class="di-col-ocup"><div class="fila"><span class="di-mini">' + P.barra(pct(ents.length, dest)) + '</span><span class="cifra">' + ents.length + '/' + dest + '</span></div></td><td class="num">' + (media != null ? media + ' %' : '<span class="gris">–</span>') + '</td><td>' + (a.estado === 'publicada' ? tag('Publicada', 'ok') : tag('Cerrada', 'neutro')) + '</td></tr>';
     });
     var gruposCon = d.grupos.filter(function (g) { var c = D.conceptosCond(g.id); return Object.keys(c).some(function (k) { return c[k] != null; }); });
     if (!gruposCon.some(function (g) { return g.id === f.grupo; }) && gruposCon[0]) f.grupo = gruposCon[0].id;
@@ -850,7 +853,7 @@
     var conc = Object.keys(cc).filter(function (k) { return cc[k] != null; }).sort(function (a, b) { return cc[a] - cc[b]; });
     var concHtml = conc.length ? hbarras(conc.map(function (c, i) { return { et: D.CONCEPTOS_COND[c], v: cc[c], txt: cc[c] + ' %', clase: i === 0 ? 'debil' : '' }; })) + '<p class="peq gris mt-8">' + I('lightbulb', 13) + ' Concepto más flojo: <b>' + esc(D.CONCEPTOS_COND[conc[0]]) + '</b>. Teacher Studio lo propone como refuerzo para la próxima sesión.</p>' : P.vacio('Sin entregas todavía', '', 'chart-column');
     var uso = d.grupos.map(function (g) { var u = USO_LEARN[g.id] || [0, 0]; return '<tr><td class="neg">' + esc(g.nombre) + '</td><td>' + (u[2] ? '<span class="gris peq">' + esc(u[2]) + '</span>' : '<div class="fila"><span class="di-mini">' + P.barra(u[0]) + '</span><span class="cifra">' + u[0] + ' %</span></div>') + '</td><td class="num">' + (u[1] ? u[1] + ' min' : '') + '</td></tr>'; });
-    var ents = d.entregas.length, activosSem = Math.round(d.grupos.reduce(function (s, g) { return s + (USO_LEARN[g.id] || [0])[0] / 100 * g.alumnos; }, 0));
+    var ents = d.entregas.length + (d.writings || []).length, activosSem = Math.round(d.grupos.reduce(function (s, g) { return s + (USO_LEARN[g.id] || [0])[0] / 100 * g.alumnos; }, 0));
     var root = raizVista(el, P.cab('AQ Learn', 'Uso de la plataforma, actividades del profesorado y conceptos que conviene reforzar', '<a class="pb pb-sec" href="learn.html#/studio">' + I('square-pen', 16) + 'Abrir Teacher Studio' + I('external-link', 13) + '</a>') +
       P.kpis([{ t: 'Alumnos activos esta semana', v: activosSem, var: pct(activosSem, indicadores().activos) + ' % de los alumnos' }, { t: 'Actividades publicadas', v: publicadas.length }, { t: 'Entregas registradas', v: ents }, { t: 'Partidas de AQ Play', v: (d.resultadosPlay || []).length + 46, var: 'Infantil y Primaria, en clase' }, { t: 'Sesiones esta semana', v: SESIONES_SEM[SESIONES_SEM.length - 1], var: '+' + (SESIONES_SEM[7] - SESIONES_SEM[6]) + ' que la anterior', tend: 'sube' }]) +
       '<div class="pp-rejilla mt-24"><div class="c-8">' + P.panel('Actividades y entregas', tabla(['Actividad', 'Grupo', 'Autora', 'Entrega', 'Entregas', ['Acierto medio', 'num'], 'Estado'], filas), { sinPadding: true, sub: 'Las actividades nuevas de Teacher Studio aparecen aquí al publicarse' }) + '</div>' +
@@ -913,7 +916,7 @@
       '<div class="pf"><label for="rr-rep">Repetir cada</label><select id="rr-rep">' + [[7, '7 días'], [14, '14 días'], [0, 'No repetir']].map(function (n) { return '<option value="' + n[0] + '"' + (reg.repetir === n[0] ? ' selected' : '') + '>' + n[1] + '</option>'; }).join('') + '</select></div></div>' +
       '<div class="pf"><label for="rr-canal">Canal</label><select id="rr-canal">' + ['Portal y correo', 'Solo AQ Portal'].map(function (n) { return '<option' + (reg.canal === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div>' +
       '<div class="di-vista-previa"><small>Vista previa</small><p>Hola, te recordamos que el recibo “Mensualidad de marzo” está pendiente. Puedes consultarlo en Recibos y pagos, en AQ Portal. Si ya lo has pagado, no hace falta que hagas nada.</p></div>' +
-      '<button type="button" class="pb pb-sec" data-recall' + (pendTot.length ? '' : ' disabled') + '>' + I('send', 15) + 'Enviar ahora a ' + pendTot.length + ' recibos pendientes</button>' + notaSim('Los cobros, las devoluciones y los envíos no están conectados con el banco ni con el correo en esta demo.') + '</div>';
+      '<button type="button" class="pb pb-sec" data-recall' + (pendTot.length ? '' : ' disabled') + '>' + I('send', 15) + 'Recordar ahora (' + pendTot.length + ' sin cobrar)</button>' + notaSim('Los cobros, las devoluciones y los envíos no están conectados con el banco ni con el correo en esta demo.') + '</div>';
     var root = raizVista(el, P.cab('Facturación', 'Estado de recibos por familia · sin importes en la demo') +
       P.kpis([{ t: 'Recibos de marzo', v: mes.length }, { t: 'Cobrados', v: pct(mesOk, mes.length) + ' %', var: mesOk + ' recibos' }, { t: 'Pendientes', v: items[1].n }, { t: 'Devueltos', v: items[2].n }, { t: 'Domiciliados', v: pct(mes.filter(function (r) { return r.metodo === 'Domiciliación'; }).length, mes.length) + ' %' }]) +
       '<div class="pp-rejilla mt-24"><div class="c-5">' + P.panel('Marzo de 2027', segmentos(items, mes.length) + '<ul class="di-seg-ley">' + items.map(function (x) { return '<li>' + tag(x.t, x.e) + '<b class="cifra">' + x.n + ' · ' + pct(x.n, mes.length) + ' %</b></li>'; }).join('') + '</ul>' + '<p class="peq gris mt-16">Mensualidades emitidas el 1 de marzo. Los recibos devueltos se vuelven a presentar tras avisar a la familia.</p>') + '</div><div class="c-7">' +
@@ -997,7 +1000,7 @@
     var k = indicadores(), d = D.d;
     return [
       { id: 'ocupacion', t: 'Ocupación de grupos y aulas', s: 'Plazas, ocupación y plazas libres por grupo', ic: 'layers', cab: ['Grupo', 'Alumnos', 'Plazas', 'Ocupación'], filas: d.grupos.map(function (g) { return [g.nombre, ocupados(g), g.capacidad, pct(ocupados(g), g.capacidad) + ' %']; }) },
-      { id: 'captacion', t: 'Captación del curso', s: 'Embudo, origen de las solicitudes y conversión', ic: 'inbox', cab: ['Etapa', 'Solicitudes', '% sobre el total'], filas: [['Solicitudes', k.embudo.solicitudes], ['Contactadas', k.embudo.contactadas], ['Prueba de nivel', k.embudo.pruebas], ['Propuesta', k.embudo.propuestas], ['Matrícula', k.embudo.matriculas]].map(function (x) { return [x[0], x[1], pct(x[1], k.embudo.solicitudes) + ' %']; }) },
+      { id: 'captacion', t: 'Solicitudes y matrículas del curso', s: 'De dónde llegan las solicitudes y cuántas acaban en matrícula', ic: 'inbox', cab: ['Etapa', 'Solicitudes', '% sobre el total'], filas: [['Solicitudes', k.embudo.solicitudes], ['Contactadas', k.embudo.contactadas], ['Prueba de nivel', k.embudo.pruebas], ['Propuesta', k.embudo.propuestas], ['Matrícula', k.embudo.matriculas]].map(function (x) { return [x[0], x[1], pct(x[1], k.embudo.solicitudes) + ' %']; }) },
       { id: 'renovaciones', t: 'Renovaciones 2027–2028', s: 'Estado de la reserva por grupo', ic: 'refresh-cw', cab: ['Estado', 'Alumnos'], filas: Object.keys(EST_REN).map(function (e) { return [EST_REN[e][0], k.ren[e] || 0]; }) },
       { id: 'rendimiento', t: 'Rendimiento académico', s: 'Nota media y asistencia por grupo, 2.º trimestre', ic: 'chart-column', cab: ['Grupo', 'Nota media', 'Asistencia'], filas: d.grupos.map(function (g) { return [g.nombre, MEDIA[g.id] ? fmt(MEDIA[g.id]) : 'Cualitativa', asistenciaGrupo(g.id) + ' %']; }) },
       { id: 'cambridge', t: 'Preparación Cambridge', s: 'Puntuaciones orientativas de práctica por grupo', ic: 'award', cab: ['Grupo', 'Media orientativa'], filas: Object.keys(PREP_GRUPOS).map(function (g) { return [gNom(g), PREP_GRUPOS[g].media]; }) },
@@ -1008,12 +1011,13 @@
     var d = D.d, lista = informesDisp();
     var trimestrales = d.grupos.map(function (g) {
       var inf = d.informes.filter(function (i) { var a = D.alumno(i.alumno); return a && a.grupo === g.id && i.trimestre === '2.º trimestre'; });
-      var pub = g.id === 'b2a' ? Math.max(0, g.alumnos - 1) + inf.filter(function (i) { return i.estado === 'publicado'; }).length : g.id === 'pri-mo' ? g.alumnos : Math.round(g.alumnos * ((g.id.length * 13) % 7) / 7);
+      var real = g.profesor === 'simona' || g.profesor === 'ana'; // sus informes se redactan en la demo: se cuentan los de verdad
+      var pub = real ? inf.filter(function (i) { return i.estado === 'publicado'; }).length : Math.round(g.alumnos * ((g.id.length * 13) % 7) / 7);
       pub = Math.min(g.alumnos, pub);
-      return '<tr><td class="neg">' + esc(g.nombre) + '</td><td>' + esc(pNom(g.profesor)) + '</td><td class="di-col-ocup"><div class="fila"><span class="di-mini">' + P.barra(pct(pub, g.alumnos), pub === g.alumnos ? 'ok' : '') + '</span><span class="cifra">' + pub + '/' + g.alumnos + '</span></div></td><td>' + (pub === g.alumnos ? tag('Publicados', 'ok') : tag('En redacción', 'aviso')) + '</td></tr>';
+      return '<tr><td class="neg">' + esc(g.nombre) + '</td><td>' + esc(pNom(g.profesor)) + '</td><td class="di-col-ocup"><div class="fila"><span class="di-mini">' + P.barra(pct(pub, g.alumnos), pub === g.alumnos ? 'ok' : '') + '</span><span class="cifra">' + pub + '/' + g.alumnos + '</span></div></td><td>' + (pub === g.alumnos ? tag('Listos', 'ok') : pub ? tag('En curso', 'aviso') : tag('Por hacer', 'neutro')) + '</td></tr>';
     });
     var gen = d.dir.informesGenerados || [];
-    var root = raizVista(el, P.cab('Informes', 'Informes de gestión generados con los datos del ecosistema') +
+    var root = raizVista(el, P.cab('Informes', 'Informes de gestión con los datos de la web, el Portal, Learn y Play') +
       '<div class="pp-rejilla"><div class="c-7">' + P.panel('Informes de gestión', '<ul class="pp-lista di-informes">' + lista.map(function (x) { return '<li><span class="di-tarea-ic e-neutro">' + I(x.ic, 16) + '</span><div><p class="neg">' + esc(x.t) + '</p><div class="meta">' + esc(x.s) + '</div></div><span class="der"><button type="button" class="pb pb-sec pb-peq" data-inf="' + x.id + '">' + I('eye', 14) + 'Ver</button></span></li>'; }).join('') + '</ul>', { sinPadding: true }) +
         (gen.length ? '<div class="mt-16">' + P.panel('Descargados', '<ul class="pp-lista">' + gen.slice().reverse().map(function (g) { return '<li>' + I('file-check', 16) + '<div><p>' + esc(g.t) + '</p><div class="meta">' + esc(D.relativa(g.fecha)) + '</div></div><span class="der">' + P.sim('PDF simulado') + '</span></li>'; }).join('') + '</ul>', { sinPadding: true }) + '</div>' : '') + '</div>' +
       '<div class="c-5">' + P.panel('Informes trimestrales a familias', tabla(['Grupo', 'Profesora', 'Publicados', 'Estado'], trimestrales), { sinPadding: true, sub: '2.º trimestre · se publican en AQ Portal de cada familia' }) + '</div></div>');
@@ -1036,7 +1040,7 @@
         sw('rg-rec', R.recibos.activo, 'Recordatorio de recibos pendientes', R.recibos.dias + ' días tras el vencimiento, repetido cada ' + (R.recibos.repetir || '–') + ' días. Se configura en Facturación.') +
         sw('rg-ren', R.renovacion.activo, 'Recordatorio de reserva de plaza', 'Cada ' + R.renovacion.cada + ' días a las familias sin respuesta, máximo ' + R.renovacion.maximo + ' recordatorios.') +
         sw('rg-lead', R.leads.activo, 'Aviso a recepción por cada solicitud web', 'Destinataria: ' + R.leads.aviso + '. Objetivo: responder en menos de ' + R.leads.plazo + ' horas.') +
-        sw('rg-sem', R.informeSemanal.activo, 'Resumen semanal para dirección', 'Cada ' + R.informeSemanal.dia + ': matrículas, captación, asistencia y recibos.') +
+        sw('rg-sem', R.informeSemanal.activo, 'Resumen semanal para dirección', 'Cada ' + R.informeSemanal.dia + ': matrículas, solicitudes nuevas, asistencia y recibos.') +
         sw('rg-doc', R.examenes.avisoDocs, 'Recordar documentación de exámenes', 'Hasta el ' + D.fecha(R.examenes.limite) + ', a las familias con documentación pendiente.') +
         '</ul><p class="peq gris mt-8" id="rg-ok" role="status"></p>', { sub: 'Se aplican en AQ Portal y AQ Learn. Los envíos por correo son simulados en la demo.' }) +
         P.panel('Preferencias de la cuenta', '<label class="di-switch"><input type="checkbox" id="aj-anim"' + (d.preferencias.reducirAnimaciones ? ' checked' : '') + '><span><b>Reducir animaciones</b><small>Quita transiciones en AQ Portal, AQ Learn y AQ Play.</small></span></label>') + '</div>' +
