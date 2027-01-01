@@ -10,7 +10,7 @@
 
   function asegurar() {
     if (window.AQPI || cargando) return; cargando = true;
-    var s = document.createElement('script'); s.src = 'play-ilustraciones.js?v=4';
+    var s = document.createElement('script'); s.src = 'play-ilustraciones.js?v=5';
     s.onload = function () {
       if (!document.getElementById('ln-contenido')) return; // el armazón aún no está montado: ya pintará con las ilustraciones
       var base = AQL.ruta().split('/')[0], u = AQD.usuario();

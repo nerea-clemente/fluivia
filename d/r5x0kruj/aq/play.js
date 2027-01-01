@@ -73,7 +73,7 @@
     var pref = null; try { pref = sessionStorage.getItem('aq-play-grupo'); } catch (e) {}
     var gr = gs.filter(function (g) { return g.id === pref; })[0] || gs.filter(function (g) { return g.id === 'pri-mo'; })[0] || gs[0] || null;
     var c = {
-      grupo: gr ? gr.id : '', nivel: gr && /Pre A1|A1|A2/.test(gr.nivel) ? gr.nivel : 'A1', unidad: 'Unit 5', tema: 'animals', vocab: P.TEMAS.animals.w.slice(), propias: '',
+      grupo: gr ? gr.id : '', nivel: gr && /Pre A1|A1|A2/.test(gr.nivel) ? gr.nivel : 'A1', unidad: 'Unit 5', tema: 'animals', escena: 'salon', vocab: P.TEMAS.animals.w.slice(), propias: '',
       preguntas: 8, rondas: 1, equipos: 2, nombres: EQ.map(function (e) { return e.n; }),
       dificultad: 'normal', tiempo: 0, palabras: false, audio: Voz.ok, velocidad: 'normal', modo: esProfe ? 'grupo' : 'individual',
       variante: 'img-img', pistas: { dibujo: true, audio: true, letra: false }, quiz: (AQD.d.playQuizzes && AQD.d.playQuizzes[0] ? AQD.d.playQuizzes[0].id : '')
@@ -165,9 +165,16 @@
       gs.map(function (g) { return '<option value="' + g.id + '"' + (g.id === cfg.grupo ? ' selected' : '') + '>' + esc(g.nombre) + ' · ' + esc(g.etapa) + ' · ' + esc(g.nivel) + '</option>'; }).join('') +
       '<option value=""' + (!cfg.grupo ? ' selected' : '') + '>Sin grupo (prueba)</option></select></div>';
   }
+  function palabrasEscena() { var v = []; P.ESCENA.objetivos.forEach(function (o) { if (v.indexOf(o.w) < 0) v.push(o.w); }); return v.join(', '); }
+  function selectorEscenas() {
+    P.usarEscena(cfg.escena);
+    return '<div class="py-escenas" role="group" aria-label="Escena">' + P.ESCENAS.map(function (e) {
+      return '<button type="button" class="py-esc-b" data-escena="' + e.id + '" aria-pressed="' + (e.id === P.ESCENA.id) + '"><img src="play-img/' + e.img + '.webp" alt=""><b lang="en">' + esc(e.t) + '</b></button>';
+    }).join('') + '</div>';
+  }
   function bloqueTema() {
     if (idJuego === 'picture-detective') {
-      return '<div class="py-campo"><span class="py-et">Escena</span><div class="py-escena-mini">' + P.escena() + '<p><b>' + esc(P.ESCENA.t) + '</b><br>Vocabulario: cat, dog, ball, book, hat, apple, bag, balloon. Preposiciones: on, under, in, next to, behind, in front of.</p></div></div>';
+      return '<div class="py-campo"><span class="py-et">Escena</span>' + selectorEscenas() + '<p class="py-ayuda">' + esc(P.ESCENA.t) + ': ' + P.ESCENA.objetivos.length + ' cosas que buscar (' + esc(palabrasEscena()) + ').</p></div>';
     }
     if (idJuego === 'classroom-quiz') return bloqueQuiz();
     var temas = Object.keys(P.TEMAS);
@@ -240,7 +247,7 @@
         (hecho.length ? '<p class="py-hecho">' + I('circle-check', 16) + 'Ya lo has hecho: ' + hecho[hecho.length - 1].aciertos + ' de ' + hecho[hecho.length - 1].total + '. Puedes repetirlo.</p>' : '') + '</div>';
     } else {
       h += '<div class="py-cfg-cab"><h2>' + (conZorro ? 'Choose a topic' : 'Elige el tema') + '</h2></div>';
-      if (idJuego === 'picture-detective') h += '<div class="py-escena-mini">' + P.escena() + '</div>';
+      if (idJuego === 'picture-detective') h += selectorEscenas();
       else if (idJuego === 'classroom-quiz') h += '<p class="py-ayuda">Classroom Quiz se juega en clase, por equipos.</p>';
       else h += '<div class="py-temas py-temas-g" role="group" aria-label="Tema">' + Object.keys(P.TEMAS).map(function (t) { var x = P.TEMAS[t]; return '<button type="button" class="py-tema" data-tema="' + t + '" aria-pressed="' + (t === cfg.tema) + '">' + P.item(x.w[0] === 'col-red' ? 'col-blue' : x.w[0], '') + '<b>' + esc(x.t) + '</b></button>'; }).join('') + '</div>';
       h += seg('dificultad', cfg.dificultad, [['facil', 'Easy', 'star'], ['normal', 'Normal', 'star'], ['dificil', 'Hard', 'star']], conZorro ? 'Level' : 'Dificultad');
@@ -261,6 +268,7 @@
         if (n === 'modo' || n === 'equipos') refrescaForm();
         return;
       }
+      if (b.dataset.escena) { cfg.escena = b.dataset.escena; P.usarEscena(cfg.escena); Voz.decir(P.ESCENA.t, true); refrescaForm(); return; }
       if (b.dataset.tema) {
         cfg.tema = b.dataset.tema; cfg.vocab = P.TEMAS[cfg.tema].w.slice();
         UNIDADES.forEach(function (x) { if (x[1] === cfg.tema) cfg.unidad = x[0]; });
@@ -505,7 +513,10 @@
   function ajusta() {
     var t = document.getElementById('py-tablero'); if (!t || !G) return;
     var g = t.querySelector('[data-rejilla]'); if (!g) return;
-    if (g.dataset.rejilla === 'escena') { g.style.width = Math.min(t.clientWidth, Math.max(t.clientHeight, 200) * 1.6) + 'px'; return; }
+    if (g.dataset.rejilla === 'escena') {
+      var rz = P.ESCENA.W / P.ESCENA.H, an = Math.min(t.clientWidth, Math.max(t.clientHeight, 160) * rz), corta = an / rz < 200;
+      if (corta) an = 210 * rz;
+      t.classList.toggle('py-pd-scroll', corta); g.style.width = an + 'px'; return; }
     var n = g.children.length, asp = +g.dataset.aspecto || 1, gap = window.innerWidth < 700 ? 10 : Math.round(Math.min(window.innerWidth, window.innerHeight) * .022);
     var W = t.clientWidth, H = t.clientHeight;
     if (window.innerWidth < 700) H = Math.max(360, window.innerHeight * .6);
@@ -709,7 +720,7 @@
 
   /* ===== 4. Picture Detective ===== */
   function prepPD() {
-    var objs = P.ESCENA.objetivos; G.total = cfg.rondas * cfg.preguntas;
+    P.usarEscena(cfg.escena); var objs = P.ESCENA.objetivos; G.total = cfg.rondas * cfg.preguntas;
     var orden = []; while (orden.length < G.total) orden = orden.concat(baraja(objs));
     G.preguntas = orden.slice(0, G.total).map(function (o) { return { o: o, frase: azar(['Find the', 'Where is the', 'Touch the']) }; });
   }
@@ -720,14 +731,14 @@
     var t = document.getElementById('py-tablero');
     if (!t.querySelector('.py-pd')) {
       t.innerHTML = '<div class="py-pd" data-rejilla="escena"><div class="py-pd-in">' + P.escena() + P.ESCENA.objetivos.map(function (o) {
-        var cx = (o.x + o.s * .5) / 960 * 100, cy = (o.y + o.s * .55) / 600 * 100, w = o.s * .82 / 960 * 100, h = o.s * .9 / 600 * 100;
-        return '<button type="button" class="py-zona" data-id="' + o.id + '" style="left:' + (cx - w / 2) + '%;top:' + (cy - h / 2) + '%;width:' + w + '%;height:' + h + '%" aria-label="' + esc(articulo(o.w) + ' ' + o.w + ' ' + o.p) + '"><span class="py-zona-et" lang="en"></span></button>';
+        var z = o.z;
+        return '<button type="button" class="py-zona' + (z[1] < 10 ? (z[1] + z[3] < 80 ? ' et-abajo' : ' et-dentro') : '') + (z[0] + z[2] / 2 < 12 ? ' et-izq' : z[0] + z[2] / 2 > 88 ? ' et-der' : '') + '" data-id="' + o.id + '" style="left:' + z[0] + '%;top:' + z[1] + '%;width:' + z[2] + '%;height:' + z[3] + '%" aria-label="' + esc(articulo(o.w) + ' ' + o.w + ' ' + o.p) + '"><span class="py-zona-et" lang="en"></span></button>';
       }).join('') + '</div></div>';
       // recorrido de teclado en orden de lectura
       var zs = Array.prototype.slice.call(t.querySelectorAll('.py-zona')).sort(function (a, b) { return (parseFloat(a.style.top) - parseFloat(b.style.top)) || (parseFloat(a.style.left) - parseFloat(b.style.left)); });
       var cont = t.querySelector('.py-pd-in'); zs.forEach(function (z) { cont.appendChild(z); });
     }
-    t.querySelectorAll('.py-zona').forEach(function (z) { z.className = 'py-zona'; z.disabled = false; z.querySelector('.py-zona-et').textContent = ''; });
+    t.querySelectorAll('.py-zona').forEach(function (z) { z.classList.remove('bien', 'mal'); z.disabled = false; z.querySelector('.py-zona-et').textContent = ''; });
     ajusta();
     G.solucion = function () { return 'the ' + q.o.w + ' ' + q.o.p; };
     G.revelar = function () { var z = t.querySelector('[data-id="' + q.o.id + '"]'); z.classList.add('bien'); z.querySelector('.py-zona-et').textContent = q.o.w + ' ' + q.o.p; };
