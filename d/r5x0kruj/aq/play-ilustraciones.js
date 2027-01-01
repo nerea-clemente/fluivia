@@ -589,7 +589,7 @@
     'apple', 'banana', 'orange', 'sandwich', 'cake', 'milk', 'pizza', 'burger', 'cheese', 'carrot', 'broccoli', 'strawberry',
     'bag', 'pencil', 'book', 'ruler', 'rubber', 'scissors', 'glue', 'notebook', 'desk', 'board', 'chair', 'table', 'clock',
     'house', 'bed', 'tree', 'flower', 'balloon', 'star', 'bus',
-    'col-red', 'col-yellow', 'col-blue', 'col-green', 'col-purple', 'col-orange', 'col-pink', 'col-brown'
+    'col-red', 'col-yellow', 'col-blue', 'col-green', 'col-purple', 'col-orange', 'col-pink', 'col-brown', 'col-tema'
   ].forEach(function (w) { V[w] = function () { return '<image href="' + IMG + w + '.webp" x="0" y="0" width="120" height="120"/>'; }; });
   var TEMAS_AQ = {
     colours: { t: 'Colours', u: 'Unit 1', w: ['col-red', 'col-blue', 'col-yellow', 'col-green', 'col-orange', 'col-purple', 'col-pink', 'col-brown'] },

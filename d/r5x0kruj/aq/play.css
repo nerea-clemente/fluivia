@@ -550,3 +550,16 @@ body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
   .py-fin .py-final-txt h2, .py-fin .py-final h2 { font-size: 44px; }
 }
 @media (max-width: 560px) { .py-fin .py-consigna { display: none; } }
+@media (max-width: 560px) { .py-config { margin-bottom: 110px; } }
+@media (max-width: 560px) {
+  .py-wb-huecos, .py-wb-fichas { flex-wrap: nowrap; width: 100%; max-width: 100%; }
+  .py-hueco, .py-ficha-l { flex: 1 1 0; min-width: 0; max-width: 58px; width: auto; height: auto; aspect-ratio: .9; font-size: min(8vw, 34px); }
+}
+@media (max-width: 560px) {
+  .py-wb { grid-template-columns: minmax(0, 1fr); min-width: 0; width: 100%; }
+  .py-hueco, .py-ficha-l { box-sizing: border-box; padding: 0; }
+}
+@media (max-width: 560px) {
+  .py-wb-fichas { flex-wrap: wrap; }
+  .py-wb-fichas .py-ficha-l { flex: 0 0 calc((100% - 30px) / 6); max-width: 54px; }
+}
