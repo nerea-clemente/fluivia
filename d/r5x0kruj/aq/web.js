@@ -56,7 +56,7 @@
       if (aciertos[n] >= 1 && aciertos[previo] >= 1 && nivel === previo) nivel = n;
     });
     var g = GRUPOS[nivel];
-    test.innerHTML = '<div class="resultado"><small style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-size:12.5px">Tu nivel aproximado</small>' +
+    test.innerHTML = '<div class="resultado"><small style="font-weight:600;color:var(--gris);font-size:14px">Tu nivel aproximado</small>' +
       '<div class="nivel-grande">' + nivel + "</div><h3>¡Buen trabajo!</h3>" +
       "<p>Has acertado " + (aciertos.A2 + aciertos.B1 + aciertos.B2 + aciertos.C1) + " de " + PREGUNTAS.length + ". Este es el grupo que mejor encaja contigo:</p>" +
       '<div class="grupo-rec"><div><b>' + g[0] + "</b><span>" + g[1] + '</span></div><span class="plazas">' + g[2] + "</span></div>" +

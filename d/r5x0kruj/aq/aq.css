@@ -475,3 +475,66 @@ button { cursor: pointer; }
   .subtitulo { margin-bottom: 30px; }
 }
 @media (max-width: 640px) { .cab-logo small { display: none; } .cab-logo span { font-size: 16px; } }
+
+/* ===== v3: menos adornos ===== */
+:root { --r: 10px; --sombra: 0 18px 40px -26px rgba(23, 21, 20, .35); }
+.kicker { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--rojo); }
+.kicker::before { display: none; }
+h1 em, h2 em { font-style: normal; color: inherit; font-weight: inherit; }
+.cabeza h2, .sobre h2, .verano h2, .portal-intro h2, .reserva h2, .contacto h2, .dos-col h2, .psico h2, .pag-hero h1 { margin-top: 0; }
+.hero h1 { margin-top: 14px; }
+
+/* botones y tarjetas con esquinas sobrias */
+.btn { border-radius: 8px; }
+.cab .btn { border-radius: 8px; }
+.curso, .bloque, .otros-cursos a, .programa, .programa-ficha, .persona, .faq details, .form, .test, .p-card { border-radius: var(--r); }
+.form input, .form select, .form textarea { border-radius: 6px; }
+.opciones button { border-radius: 8px; }
+.grupo-rec { border-radius: 8px; }
+
+/* fotos sin arcos ni collage inclinado */
+.collage .f1 { border-radius: var(--r); }
+.collage .f2 { border-radius: var(--r); border-width: 6px; }
+.pag-hero img { border-radius: var(--r); }
+.sobre-fotos .s1, .sobre-fotos .s2, .verano-fotos img, .contacto img, .contacto .contacto-fotos img, .dos-col img, .mapa, .equipo-fotos img { border-radius: var(--r); }
+.movil-maqueta { transform: none; }
+
+/* sin círculos decorativos */
+.nivel::before { display: none; }
+.resultado .nivel-grande { border-radius: 12px; width: auto; min-width: 132px; height: auto; padding: 18px 26px; }
+
+/* listas: sin checks en círculo */
+.nivel ul, .lista-check { gap: 10px; }
+.nivel li::before, .lista-check li::before { content: ""; width: 14px; height: 2px; border-radius: 0; background: currentColor; opacity: .6; }
+.lista-check li::before { background: var(--rojo); opacity: 1; }
+
+/* credenciales y pasos sin puntos ni números */
+.escalera-base div { display: block; padding-top: 16px; border-top: 2px solid var(--tinta); }
+.bloque { border-top: 3px solid var(--rojo); }
+.curso li { border-radius: 4px; }
+.curso-cta::after { content: none; }
+.curso-cta { text-decoration: underline; text-underline-offset: 4px; }
+
+/* datos de las páginas internas como texto */
+.pag-datos { display: block; font-size: 15px; font-weight: 600; color: var(--gris); margin-top: 22px; }
+
+/* llamada final: banda plana, no tarjeta oscura */
+.cta-banda { background: none; color: var(--tinta); border-radius: 0; padding: 48px 0 0; border-top: 1px solid var(--linea); }
+.cta-banda p { color: var(--gris); }
+.cta-banda .btn-linea { border-color: var(--tinta); color: var(--tinta); }
+
+/* equipo */
+.persona { gap: 4px; }
+.persona small { letter-spacing: 0; }
+
+/* tarjeta de programas de verano */
+.programa-ficha .edad { background: var(--tinta); }
+
+@media (max-width: 640px) {
+  .cta-banda { padding: 36px 0 0; }
+}
+.curso small, .datos small, .otros-cursos small, .niveles-tabla th, .programa-ficha .edad span { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+.curso small, .otros-cursos small { color: var(--gris); }
+.verano-entrada { font-style: normal; font-family: var(--sans); font-size: 19px !important; font-weight: 600; }
+.bloque, .seccion:not(.seccion-blanca) .bloque { background: none; border: 0; border-top: 1px solid var(--tinta); border-radius: 0; padding: 22px 0 0; }
+.cab-logo small { text-transform: none; letter-spacing: 0; font-size: 13px; }
