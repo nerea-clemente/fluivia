@@ -395,3 +395,122 @@ html:fullscreen .py-juego { height: calc(100dvh - 65px); }
 .py-res-eq li { border-left: 0; }
 @media (max-width: 760px) { .py-eq { border-left-width: 3px; } }
 .py-eq.activo { border-left-color: var(--c); }
+
+/* ==========================================================================
+   Interfaz de juego según las láminas de AQ Play: cintas de equipo, marcadores,
+   controles redondos, avisos en píldora, pasos, cartas y botones con canto.
+   ========================================================================== */
+body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
+.py-eq-rojo { --cinta-t: #fff; --cinta-o: #8E1318; } .py-eq-azul { --cinta-t: #fff; --cinta-o: #14253D; }
+.py-eq-oro { --cinta-t: var(--eq-oro-t); --cinta-o: #A57D12; } .py-eq-salvia { --cinta-t: #fff; --cinta-o: #2F5A44; }
+
+/* Cinta con el nombre del equipo */
+.py-eq-cinta { display: inline-block; max-width: 100%; filter: drop-shadow(0 3px 0 var(--cinta-o)); }
+.py-eq-cinta > span { display: block; background: var(--c); color: var(--cinta-t) !important; font-weight: 900; padding: .22em 1.15em; line-height: 1.2;
+  clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%, .55em 50%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: rotate(-1.5deg); }
+
+/* Marcadores */
+.py-eq, .py-eq[class] { border: 3px solid var(--py-borde); border-radius: 24px; background: #fff; opacity: 1; box-shadow: 0 5px 0 var(--py-borde); }
+.py-eq .py-eq-n { font-size: clamp(17px, 2.3vh, 28px); }
+.py-eq-p { color: var(--c); }
+.py-eq-oro .py-eq-p { color: var(--eq-oro-t); }
+.py-eq:not(.activo) { opacity: .72; }
+.py-eq.activo, .py-eq.activo[class] { border-color: var(--c); background: var(--cs); box-shadow: 0 6px 0 var(--c); transform: translateY(-3px); }
+.py-eq-turno img { height: 1.5em; width: auto; }
+.py-eq-turno { margin-top: 6px; }
+
+/* Pasos del progreso */
+.py-pasos { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: clamp(8px, 1.2vh, 14px); }
+.py-pasos .py-ronda { margin: 0; }
+.py-pasos-l { display: flex; align-items: center; }
+.py-pasos-l li { width: clamp(20px, 2.6vh, 30px); height: clamp(20px, 2.6vh, 30px); border-radius: 50%; border: 3px solid var(--py-k); background: var(--py-crema); position: relative; flex: none; }
+.py-pasos-l li + li { margin-left: clamp(10px, 1.6vh, 22px); }
+.py-pasos-l li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: calc(clamp(10px, 1.6vh, 22px) + 6px); height: 3px; background: var(--py-k); transform: translate(-3px, -50%); }
+.py-pasos-l li.hecho { background: var(--aq-rojo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 62% no-repeat; border-color: #8E1318; }
+.py-pasos-l li.actual { box-shadow: 0 0 0 4px rgba(201, 31, 37, .25); border-color: var(--aq-rojo); }
+.py-pasos .py-prog-b { width: min(520px, 80%); }
+.py-prog-b { height: 18px; border: 3px solid var(--py-borde); background: var(--py-crema); }
+.py-prog-b i { background: var(--aq-rojo); }
+.py-prog { border: 3px solid var(--py-borde); border-radius: 24px; box-shadow: 0 4px 0 var(--py-borde); }
+.py-prog-s img, .py-ic-img { height: 32px; width: auto; vertical-align: middle; margin-right: 4px; }
+
+/* Controles redondos */
+.py-cb, .py-cb-ic { width: 52px; min-width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 3px solid var(--py-k); background: var(--py-crema); color: var(--py-k); box-shadow: 0 3px 0 var(--py-borde); }
+.py-cb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.py-cb:hover { background: #fff; border-color: var(--py-k); }
+.py-cb[data-acc="mudo"] { background: var(--py-k); color: #fff; }
+.py-cb[aria-pressed="true"] { background: var(--py-crema); color: var(--py-k); }
+.py-vol input[type="range"] { accent-color: var(--aq-rojo); }
+.py-volver { border-radius: 999px; border: 3px solid var(--py-borde); background: var(--py-crema); }
+
+/* Avisos de acierto, fallo y tiempo */
+.py-fb { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 10px; border-radius: 999px; border: 3px solid; font-weight: 900; }
+.py-fb-ic { width: 32px; height: 32px; border-radius: 50%; flex: none; background-position: center; background-repeat: no-repeat; background-size: 60%; }
+.py-fb-ok { background: #E8F4EA; border-color: #3F8A55; color: #1F5A33; }
+.py-fb-ok .py-fb-ic { background-color: #3F8A55; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.py-fb-mal { background: #FDEBEA; border-color: var(--aq-rojo); color: #8E1318; }
+.py-fb-mal .py-fb-ic { background-color: #fff; border: 3px solid var(--aq-rojo); background-size: 55%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C91F25' stroke-width='3.6' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E"); }
+.py-fb-aviso { background: #FDF4DA; border-color: #E0AE2B; color: #6B4E00; }
+.py-fb img { height: 34px; width: auto; }
+
+/* Tiempo */
+.py-tiempo { position: relative; height: 18px; border: 3px solid var(--py-borde); background: var(--py-crema); margin-left: 44px; overflow: visible; }
+.py-tiempo::before { content: ""; position: absolute; left: -46px; top: 50%; width: 38px; height: 38px; transform: translateY(-50%); background: url("play-img/ui-cronometro.webp") center / contain no-repeat; }
+.py-tiempo i { background: var(--aq-rojo); }
+.py-tiempo.poco i { background: #8E1318; }
+
+/* Botones en píldora con canto */
+.py-b { border-radius: 999px; }
+.py-b-osc { box-shadow: 0 4px 0 #14253D; }
+.py-b-sec { background: var(--py-crema); border: 3px solid var(--py-borde); box-shadow: 0 4px 0 var(--py-borde); color: var(--py-k); }
+.py-b-fant { border-radius: 999px; }
+
+/* Interruptores en verde con check */
+.py-sw input:checked + .py-sw-t { background: #3F8A55; }
+.py-sw input:checked + .py-sw-t::after { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233F8A55' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 62% no-repeat; }
+
+/* Memory: dorso rojo con rombos y la cara de Pip */
+.py-mm-dorso { background-color: var(--aq-rojo); border: 3px solid var(--py-k); box-shadow: 0 6px 0 #8E1318;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 3px, transparent 3px 16px), repeating-linear-gradient(-45deg, rgba(255,255,255,.16) 0 3px, transparent 3px 16px); }
+.py-mm:hover:not(.vista):not(.hecha) .py-mm-dorso { background-color: #B51A20; }
+.py-mm-dorso img { width: 52%; height: auto; background: #fff; border-radius: 50%; padding: 4%; border: 3px solid var(--py-k); }
+
+/* Word Builder: fichas de letras */
+.py-ficha-l { background: var(--py-crema); border: 3px solid var(--py-k); box-shadow: 0 5px 0 var(--py-k); color: var(--py-k); }
+.py-ficha-l:nth-child(3n+1) { transform: rotate(-4deg); } .py-ficha-l:nth-child(3n+2) { transform: rotate(3deg); }
+.py-ficha-l:hover:not(:disabled) { transform: translateY(-3px) rotate(0); }
+.py-hueco { background: #fff; border: 3px solid var(--py-k); }
+.py-hueco.lleno { background: var(--py-crema); box-shadow: 0 5px 0 var(--py-k); }
+
+/* Classroom Quiz: respuestas en píldora */
+.py-qz-r, .py-qz-0, .py-qz-1, .py-qz-2, .py-qz-3 { background: var(--py-crema); border: 3px solid var(--py-borde); border-radius: 999px; box-shadow: 0 5px 0 var(--py-borde); }
+.py-qz-f { display: none; }
+.py-qz-l { width: clamp(40px, 5.6vh, 64px); height: clamp(40px, 5.6vh, 64px); border-radius: 50%; border: 3px solid var(--py-k); background: #fff; display: grid; place-items: center; opacity: 1; flex: none; }
+.py-qz-r:hover:not(:disabled) { border-color: var(--py-k); }
+.py-qz-r.bien { outline: 0; background: #E8F4EA; border-color: #3F8A55; box-shadow: 0 5px 0 #3F8A55; }
+.py-qz-r.bien .py-qz-l { background: #3F8A55; border-color: #3F8A55; color: #fff; }
+.py-qz-r.mal { outline: 0; background: #FDEBEA; border-color: var(--aq-rojo); box-shadow: 0 5px 0 var(--aq-rojo); }
+.py-qz-r.mal .py-qz-l { border-color: var(--aq-rojo); color: var(--aq-rojo); }
+
+/* Cartas ilustradas con el canto de la lámina */
+.py-carta { border-color: var(--py-borde); }
+
+/* Final */
+.py-final-deco { width: clamp(120px, 16vh, 200px); height: auto; margin-bottom: -6px; }
+.py-final-trofeo { width: clamp(90px, 13vh, 150px); height: auto; }
+.py-estrellas { align-items: center; }
+.py-estrellas img { width: clamp(60px, 10vh, 112px); height: auto; }
+.py-estrellas img.on { animation: py-salta .5s ease-out backwards; }
+.py-estrellas img.on:nth-child(2) { animation-delay: .15s; } .py-estrellas img.on:nth-child(3) { animation-delay: .3s; }
+.py-estrellas .py-medalla { width: clamp(70px, 11vh, 120px); margin-left: 10px; }
+.py-rb-n { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.py-rb-n .py-eq-cinta { font-size: clamp(16px, 2.2vh, 24px); min-width: 0; }
+.py-rb-corona { width: clamp(34px, 4.6vh, 52px); height: auto; flex: none; }
+.py-res-eq li { background: #fff; border: 3px solid var(--py-borde); border-radius: 22px; box-shadow: 0 4px 0 var(--py-borde); }
+.py-res-eq b { color: var(--c); }
+.py-eq > .py-eq-cinta { justify-self: start; width: fit-content; }
+.py-eq:not(.activo) { opacity: .9; }
+.py-eq-turno { margin-top: 12px; }
+.py-fb { width: fit-content; max-width: 100%; align-self: center; justify-self: center; margin-left: auto; margin-right: auto; }
+.py-consigna::after { content: ""; order: 1; flex-basis: 100%; height: 0; }
+.py-fb { order: 2; flex: 0 0 auto; }

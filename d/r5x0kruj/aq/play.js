@@ -10,6 +10,7 @@
   var esAlumno = u.rol === 'alumno';
   var conZorro = !(esAlumno && !u.infantil); // Pip no aparece en interfaces de adolescentes
   var FUNCIONAN = ['listen-touch', 'memory-match', 'word-builder', 'picture-detective', 'classroom-quiz'];
+  var UI = 'play-img/';
   var EQ = [{ c: 'rojo', n: 'Red Team' }, { c: 'azul', n: 'Blue Team' }, { c: 'oro', n: 'Yellow Team' }, { c: 'salvia', n: 'Green Team' }];
   var UNIDADES = [['Unit 1', 'colours'], ['Unit 2', 'classroom'], ['Unit 3', 'home'], ['Unit 5', 'animals'], ['Unit 6', 'food']];
   var VEL = { lenta: .68, normal: .88, rapida: 1.05 };
@@ -410,14 +411,24 @@
     if (G.grupal) {
       el.innerHTML = '<ol class="py-eqs" data-n="' + G.equipos.length + '">' + G.equipos.map(function (e, k) {
         var activo = k === G.turno && !G.fin;
-        return '<li class="py-eq py-eq-' + e.c + (activo ? ' activo' : '') + '"' + (activo ? ' aria-current="true"' : '') + '><span class="py-eq-n">' + esc(e.n) + '</span>' +
-          '<span class="py-eq-turno">' + (activo ? I('circle-dot', 16) + 'Your turn' : '') + '</span><b class="py-eq-p" id="py-p-' + k + '">' + e.p + '</b></li>';
-      }).join('') + '</ol><p class="py-ronda">' + rondaTexto() + '</p>';
+        return '<li class="py-eq py-eq-' + e.c + (activo ? ' activo' : '') + '"' + (activo ? ' aria-current="true"' : '') + '><span class="py-eq-cinta"><span class="py-eq-n">' + esc(e.n) + '</span></span>' +
+          '<span class="py-eq-turno">' + (activo ? '<img src="' + UI + (e.c === 'azul' ? 'ui-bandera-azul' : e.c === 'rojo' ? 'ui-bandera-roja' : 'ui-estrella') + '.webp" alt="">Your turn' : '') + '</span><b class="py-eq-p" id="py-p-' + k + '">' + e.p + '</b></li>';
+      }).join('') + '</ol>' + pasos();
     } else {
       var hechas = Math.max(0, G.i + (G.resuelta ? 1 : 0)), tot = G.total || 1;
       el.innerHTML = '<div class="py-prog"><span class="py-prog-t">' + rondaTexto() + '</span><div class="py-prog-b" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + hechas + '" aria-label="Progreso"><i style="width:' + Math.round(hechas / tot * 100) + '%"></i></div>' +
-        '<span class="py-prog-s">' + I('star', 20) + '<b>' + G.aciertos + '</b><span class="sr-only"> aciertos</span></span></div>';
+        '<span class="py-prog-s"><img src="' + UI + 'ui-estrella.webp" alt=""><b>' + G.aciertos + '</b><span class="sr-only"> aciertos</span></span></div>';
     }
+  }
+  /* Progreso en pasos, como en la lámina de AQ Play: hechos en rojo con check y el actual marcado */
+  function pasos() {
+    var n, hechos, actual;
+    if (idJuego === 'memory-match') { n = G.pares.length; hechos = G.encontradas; actual = -1; }
+    else { n = G.total; hechos = Math.max(0, G.i + (G.resuelta ? 1 : 0)); actual = G.resuelta ? -1 : G.i; }
+    var h = '<div class="py-pasos"><p class="py-ronda">' + rondaTexto() + '</p>';
+    if (n <= 16) h += '<ol class="py-pasos-l" aria-hidden="true">' + Array.apply(null, Array(n)).map(function (x, k) { return '<li class="' + (k < hechos ? 'hecho' : k === actual ? 'actual' : '') + '"></li>'; }).join('') + '</ol>';
+    else h += '<div class="py-prog-b" aria-hidden="true"><i style="width:' + Math.round(hechos / n * 100) + '%"></i></div>';
+    return h + '</div>';
   }
   function rondaTexto() {
     if (idJuego === 'memory-match') return G.pares.length + ' pairs · ' + G.encontradas + ' found';
@@ -473,7 +484,7 @@
     var c = document.getElementById('py-consigna'); if (!c) return;
     var f = c.querySelector('.py-fb'); if (!f) { f = document.createElement('p'); f.className = 'py-fb'; c.appendChild(f); }
     f.className = 'py-fb py-fb-' + tipo; f.setAttribute('lang', lang || 'en');
-    f.innerHTML = I(tipo === 'ok' ? 'circle-check' : tipo === 'mal' ? 'circle-x' : 'clock', 22) + '<span>' + esc(texto) + '</span>';
+    f.innerHTML = (tipo === 'aviso' ? '<img src="' + UI + 'ui-cronometro.webp" alt="">' : '<i class="py-fb-ic" aria-hidden="true"></i>') + '<span>' + esc(texto) + '</span>';
     vivo(texto);
   }
   function consigna(texto, conAudio, oculto) {
@@ -581,7 +592,7 @@
     var t = document.getElementById('py-tablero');
     t.innerHTML = '<div class="py-rej py-mem" data-rejilla="mm" data-aspecto=".8">' + G.cartas.map(function (c, k) {
       return '<button type="button" class="py-mm' + (c.vista ? ' vista' : '') + (c.hecha ? ' hecha' : '') + '" data-k="' + k + '" aria-label="' + esc(nombreCarta(c, k)) + '"' + (c.hecha ? ' aria-disabled="true"' : '') + '>' +
-        '<span class="py-mm-in"><span class="py-mm-dorso" aria-hidden="true"><svg viewBox="0 0 60 80"><rect x="6" y="6" width="48" height="68" rx="8" fill="none" stroke="#F3C952" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round"/><path d="M22 46 L26 30 L34 38 Z M38 46 L34 30 L26 38 Z" fill="#F3C952" opacity=".0"/><path d="M19 48 L23 31 L30 38 L37 31 L41 48 Q30 56 19 48 Z" fill="#F3C952"/></svg></span>' +
+        '<span class="py-mm-in"><span class="py-mm-dorso" aria-hidden="true"><img src="' + UI + 'ui-pip-cara.webp" alt=""></span>' +
         '<span class="py-mm-cara">' + caraMM(c) + '</span></span></button>';
     }).join('') + '</div>';
     ajusta();
@@ -776,7 +787,7 @@
     var capa = document.getElementById('py-capa');
     var r = Math.floor((G.i + 1) / cfg.preguntas) + 1;
     capa.innerHTML = '<div class="py-capa-in" role="dialog" aria-modal="true" aria-labelledby="py-capa-t"><p class="py-kicker">Round ' + (r - 1) + ' finished</p><h2 id="py-capa-t" lang="en">Round ' + r + '</h2>' +
-      (G.grupal ? '<ol class="py-res-eq">' + G.equipos.map(function (e) { return '<li class="py-eq-' + e.c + '"><span>' + esc(e.n) + '</span><b>' + e.p + '</b></li>'; }).join('') + '</ol>' : '<p class="py-capa-p">' + G.aciertos + ' stars so far</p>') +
+      (G.grupal ? '<ol class="py-res-eq">' + G.equipos.map(function (e) { return '<li class="py-eq-' + e.c + '"><span class="py-eq-cinta"><span>' + esc(e.n) + '</span></span><b>' + e.p + '</b></li>'; }).join('') + '</ol>' : '<p class="py-capa-p"><img src="' + UI + 'ui-estrella.webp" alt="" class="py-ic-img">' + G.aciertos + ' stars so far</p>') +
       '<button type="button" class="py-b py-b-pri py-b-gr" data-acc="seguir">' + I('play', 20) + 'Start round ' + r + '</button></div>';
     capa.hidden = false; capa.querySelector('button').focus();
     Voz.decir('Round ' + r + '!');
@@ -837,18 +848,18 @@
       var max = orden[0].p, gan = G.equipos.filter(function (e) { return e.p === max; });
       titulo = gan.length > 1 ? 'It’s a draw!' : gan[0].n + ' wins!';
       var tope = Math.max(1, max);
-      h = '<ol class="py-res-barras">' + orden.map(function (e) {
-        return '<li class="py-eq-' + e.c + (e.p === max ? ' gana' : '') + '"><span class="py-rb-n">' + esc(e.n) + (e.p === max ? ' ' + I('trophy', 20) : '') + '</span><span class="py-rb-b"><i style="width:' + Math.max(4, e.p / tope * 100) + '%"></i></span><b>' + e.p + '</b></li>';
+      h = (conZorro ? '' : '<img class="py-final-trofeo" src="' + UI + 'ui-trofeo.webp" alt="">') + '<ol class="py-res-barras">' + orden.map(function (e) {
+        return '<li class="py-eq-' + e.c + (e.p === max ? ' gana' : '') + '"><span class="py-rb-n">' + (e.p === max ? '<img class="py-rb-corona" src="' + UI + 'ui-corona.webp" alt="">' : '') + '<span class="py-eq-cinta"><span>' + esc(e.n) + '</span></span></span><span class="py-rb-b"><i style="width:' + Math.max(4, e.p / tope * 100) + '%"></i></span><b>' + e.p + '</b></li>';
       }).join('') + '</ol>';
       Voz.decir(gan.length > 1 ? 'It’s a draw! Well done, everybody!' : 'Congratulations, ' + gan[0].n + '!');
       if (esProfe) registrarSesion(orden);
     } else {
       var ac = G.aciertos, tot = idJuego === 'memory-match' ? G.pares.length : G.total;
-      if (idJuego === 'memory-match') { titulo = 'You found all the pairs!'; h = '<p class="py-res-big" lang="en">' + G.pares.length + ' pairs in ' + G.intentos + ' tries</p>'; }
+      if (idJuego === 'memory-match') { titulo = 'You found all the pairs!'; h = '<div class="py-estrellas"><img class="py-medalla" src="' + UI + 'ui-medalla.webp" alt=""></div><p class="py-res-big" lang="en">' + G.pares.length + ' pairs in ' + G.intentos + ' tries</p>'; }
       else {
         var ratio = ac / Math.max(1, tot), est = ratio >= .9 ? 3 : ratio >= .6 ? 2 : 1;
         titulo = est === 3 ? 'Amazing!' : est === 2 ? 'Well done!' : 'Good try!';
-        h = '<div class="py-estrellas" role="img" aria-label="' + est + ' de 3 estrellas">' + [0, 1, 2].map(function (k) { return '<svg viewBox="0 0 48 48" class="' + (k < est ? 'on' : '') + '"><path d="M24 4 L30 17 L44 18.5 L33.5 28 L36.5 42 L24 35 L11.5 42 L14.5 28 L4 18.5 L18 17 Z"/></svg>'; }).join('') + '</div>' +
+        h = '<div class="py-estrellas" role="img" aria-label="' + est + ' de 3 estrellas">' + [0, 1, 2].map(function (k) { return '<img class="' + (k < est ? 'on' : '') + '" src="' + UI + (k < est ? 'ui-estrella-brillo' : 'ui-estrella-vacia') + '.webp" alt="">'; }).join('') + (est === 3 ? '<img class="py-medalla" src="' + UI + 'ui-medalla.webp" alt="">' : '') + '</div>' +
           '<p class="py-res-big" lang="en">You got ' + ac + ' out of ' + tot + '</p>';
       }
       Voz.decir(titulo);
@@ -858,7 +869,7 @@
     document.getElementById('py-consigna').innerHTML = ''; document.getElementById('py-marcador').innerHTML = ''; var tb = document.getElementById('py-tiempo'); if (tb) tb.hidden = true;
     document.querySelector('.py-juego').classList.add('py-fin');
     t.innerHTML = '<section class="py-final" aria-labelledby="py-fin-t">' + (conZorro ? '<div class="py-final-pip">' + P.zorro('celebra') + '</div>' : '') +
-      '<div class="py-final-txt"><p class="py-kicker">' + esc(J.n) + (cortada ? ' · partida terminada antes de tiempo' : '') + '</p><h1 id="py-fin-t" lang="en">' + esc(titulo) + '</h1>' + h +
+      '<div class="py-final-txt"><img class="py-final-deco" src="' + UI + 'ui-confeti.webp" alt=""><p class="py-kicker">' + esc(J.n) + (cortada ? ' · partida terminada antes de tiempo' : '') + '</p><h1 id="py-fin-t" lang="en">' + esc(titulo) + '</h1>' + h +
       '<div class="py-final-b"><button type="button" class="py-b py-b-pri py-b-gr" data-acc="otra">' + I('rotate-ccw', 20) + 'Volver a jugar</button>' +
       '<button type="button" class="py-b py-b-sec py-b-gr" data-acc="ajustes">' + I('settings', 20) + 'Cambiar ajustes</button>' +
       '<a class="py-b py-b-fant py-b-gr" href="learn.html#/play">' + I('gamepad-2', 20) + 'Otros juegos</a></div></div></section>';
