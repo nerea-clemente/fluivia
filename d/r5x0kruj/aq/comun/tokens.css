@@ -1,0 +1,99 @@
+/* Sistema de diseño compartido del ecosistema AQ (maqueta privada de Fluivia) */
+@font-face { font-family: "Newsreader"; src: url("../fonts/Newsreader.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/Newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/DMSans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/PlusJakartaSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/PlusJakartaSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/PlusJakartaSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/PlusJakartaSans-Bold.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
+
+:root {
+  /* Marca */
+  --aq-rojo: #C91F25; --aq-rojo-osc: #A3171C; --aq-rojo-suave: #FBEAEA;
+  --aq-tinta: #202020; --aq-tinta-2: #4A4744; --aq-gris: #6F6B67; --aq-gris-2: #9A958F;
+  --aq-marfil: #F8F5EF; --aq-blanco: #FFFFFF;
+  --aq-linea: #E6E1D8; --aq-linea-2: #EFEBE4; --aq-fondo-suave: #FBFAF7;
+  /* Complementarios */
+  --aq-oxford: #233D60; --aq-oxford-suave: #E8EDF4;
+  --aq-oro: #F3C952; --aq-oro-suave: #FDF4DA;
+  --aq-salvia: #8EB7A1; --aq-salvia-suave: #E8F1EC;
+  --aq-cielo: #AFC9E5; --aq-cielo-suave: #EEF4FA;
+  /* Semánticos (siempre con icono o texto, nunca solo color) */
+  --ok: #1E7A4C; --ok-suave: #E4F3EA;
+  --aviso: #8A5A00; --aviso-suave: #FCF1D6;
+  --error: #B42318; --error-suave: #FDECEA;
+  --info: #23508F; --info-suave: #E7EEF8;
+  /* Competencias (AQ Learn) */
+  --c-grammar: #3B6FD8; --c-grammar-s: #E7EEFC;
+  --c-vocabulary: #C99512; --c-vocabulary-s: #FCF3D9;
+  --c-listening: #7B62C9; --c-listening-s: #EFEBFA;
+  --c-reading: #2F8A5B; --c-reading-s: #E3F2EA;
+  --c-writing: #D4593F; --c-writing-s: #FBE9E4;
+  --c-speaking: #1C8C8C; --c-speaking-s: #DDF2F1;
+  --c-pronunciation: #B0487A; --c-pronunciation-s: #F8E6EF;
+  --c-use: #23508F; --c-use-s: #E7EEF8;
+  /* Forma */
+  --r-s: 6px; --r: 8px; --r-m: 10px; --r-l: 12px;
+  --sombra-1: 0 1px 2px rgba(32, 32, 32, .06);
+  --sombra-2: 0 4px 16px -6px rgba(32, 32, 32, .14);
+  --sombra-3: 0 16px 40px -18px rgba(32, 32, 32, .28);
+  --foco: 0 0 0 3px rgba(35, 61, 96, .35);
+  --f-web-serif: "Newsreader", Georgia, serif;
+  --f-web: "DM Sans", system-ui, sans-serif;
+  --f-portal: "Inter", system-ui, sans-serif;
+  --f-learn: "Plus Jakarta Sans", system-ui, sans-serif;
+  --f-play: "Nunito", system-ui, sans-serif;
+  --demo-alto: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+html.sin-animaciones *, html.sin-animaciones *::before, html.sin-animaciones *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ic { flex: none; display: inline-block; vertical-align: -0.2em; }
+:focus-visible { outline: 2px solid var(--aq-oxford); outline-offset: 2px; }
+
+/* ===== Barra de demostración de Fluivia (no es parte de los productos) ===== */
+.fv-demo { position: sticky; top: 0; z-index: 900; height: var(--demo-alto); background: #123F35; color: #fff; font: 500 13px/1 "Inter", system-ui, sans-serif; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid #0C2E26; }
+.fv-demo * { box-sizing: border-box; }
+.fv-demo-marca { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: rgba(255,255,255,.82); }
+.fv-demo-marca b { color: #fff; font-weight: 700; letter-spacing: .01em; }
+.fv-demo-marca .fv-pill { font-size: 11px; font-weight: 700; color: #123F35; background: #62D68B; border-radius: 4px; padding: 3px 6px; letter-spacing: .04em; }
+.fv-demo-prod { display: flex; gap: 2px; margin-left: 8px; }
+.fv-demo-prod a { color: rgba(255,255,255,.72); text-decoration: none; padding: 7px 11px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+.fv-demo-prod a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.fv-demo-prod a[aria-current="true"] { color: #fff; background: rgba(255,255,255,.16); }
+.fv-demo-der { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.fv-demo label { color: rgba(255,255,255,.7); white-space: nowrap; }
+.fv-demo select, .fv-demo button { font: 600 12.5px/1 "Inter", system-ui, sans-serif; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; height: 30px; padding: 0 10px; cursor: pointer; }
+.fv-demo select option { color: #202020; }
+.fv-demo button:hover, .fv-demo select:hover { background: rgba(255,255,255,.18); }
+.fv-demo .fv-menu { position: relative; }
+.fv-demo .fv-panel { position: absolute; right: 0; top: 38px; width: 360px; background: #fff; color: #202020; border-radius: 10px; box-shadow: var(--sombra-3); border: 1px solid var(--aq-linea); padding: 8px; display: none; font-weight: 500; line-height: 1.35; }
+.fv-demo .fv-panel.abierto { display: block; }
+.fv-demo .fv-panel p { font-size: 12px; color: var(--aq-gris); padding: 6px 10px 8px; margin: 0; }
+.fv-demo .fv-panel a { display: flex; gap: 10px; padding: 8px 10px; border-radius: 6px; color: #202020; text-decoration: none; font-size: 13px; }
+.fv-demo .fv-panel a:hover { background: var(--aq-marfil); }
+.fv-demo .fv-panel a span { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #E3F2EA; color: #123F35; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.fv-demo .fv-panel a small { display: block; color: var(--aq-gris); font-size: 11.5px; margin-top: 2px; }
+@media (max-width: 1240px) { .fv-demo { overflow-x: auto; scrollbar-width: none; } .fv-demo-marca .fv-txt { display: none; } .fv-demo .fv-panel { position: fixed; top: calc(var(--demo-alto) + 4px); right: 8px; } }
+@media (max-width: 900px) {
+  .fv-demo { gap: 8px; padding: 0 10px; overflow-x: auto; }
+  .fv-demo-marca .fv-txt, .fv-demo label { display: none; }
+  .fv-demo-prod a { padding: 7px 8px; }
+}
+@media (max-width: 560px) { .fv-demo-prod a .fv-larga { display: none; } .fv-demo .fv-panel { position: fixed; left: 8px; right: 8px; width: auto; top: calc(var(--demo-alto) + 4px); } }
+
+/* Avisos de simulación (toasts) */
+.fv-toasts { position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; flex-direction: column; gap: 8px; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
+.fv-toast { pointer-events: auto; background: #202020; color: #fff; border-radius: 10px; padding: 12px 14px; font: 500 13.5px/1.4 "Inter", system-ui, sans-serif; box-shadow: var(--sombra-3); display: flex; gap: 10px; align-items: flex-start; animation: fv-entra .25s ease-out; }
+.fv-toast .fv-sim { flex: none; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #123F35; background: #62D68B; border-radius: 4px; padding: 3px 6px; margin-top: 1px; }
+.fv-toast.ok .fv-sim { background: #62D68B; }
+@keyframes fv-entra { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Marca de "simulado" dentro de los productos */
+.sim { display: inline-flex; align-items: center; gap: 5px; font: 600 11px/1 "Inter", system-ui, sans-serif; letter-spacing: .02em; color: #123F35; background: #E3F2EA; border: 1px dashed #5DAF84; border-radius: 4px; padding: 4px 6px; white-space: nowrap; vertical-align: middle; }
