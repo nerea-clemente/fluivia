@@ -515,11 +515,11 @@
     var g = t.querySelector('[data-rejilla]'); if (!g) return;
     if (g.dataset.rejilla === 'escena') {
       var rz = P.ESCENA.W / P.ESCENA.H, an = Math.min(t.clientWidth, Math.max(t.clientHeight, 160) * rz), corta = an / rz < 200;
-      if (corta) an = 210 * rz;
+      if (corta) an = Math.min(Math.max(t.clientHeight - 90, 210), 300) * rz;
       t.classList.toggle('py-pd-scroll', corta); g.style.width = an + 'px'; return; }
     var n = g.children.length, asp = +g.dataset.aspecto || 1, gap = window.innerWidth < 700 ? 10 : Math.round(Math.min(window.innerWidth, window.innerHeight) * .022);
     var W = t.clientWidth, H = t.clientHeight;
-    if (window.innerWidth < 700) H = Math.max(360, window.innerHeight * .6);
+    if (window.innerWidth < 700) H = Math.max(240, window.innerHeight - t.getBoundingClientRect().top - 16);
     var m = rejilla(n, W, H, asp, gap);
     g.style.gridTemplateColumns = 'repeat(' + m.c + ', ' + Math.floor(m.lado) + 'px)';
     g.style.gap = gap + 'px';
@@ -741,7 +741,7 @@
     t.querySelectorAll('.py-zona').forEach(function (z) { z.classList.remove('bien', 'mal'); z.disabled = false; z.querySelector('.py-zona-et').textContent = ''; });
     ajusta();
     G.solucion = function () { return 'the ' + q.o.w + ' ' + q.o.p; };
-    G.revelar = function () { var z = t.querySelector('[data-id="' + q.o.id + '"]'); z.classList.add('bien'); z.querySelector('.py-zona-et').textContent = q.o.w + ' ' + q.o.p; };
+    G.revelar = function () { t.querySelectorAll('.py-zona.mal').forEach(function (x) { x.classList.remove('mal'); x.querySelector('.py-zona-et').textContent = ''; }); var z = t.querySelector('[data-id="' + q.o.id + '"]'); z.classList.add('bien'); z.querySelector('.py-zona-et').textContent = q.o.w + ' ' + q.o.p; };
     G.audio = function () { Voz.decir(textoPD(q)); };
     setTimeout(function () { if (G && G.preguntas[G.i] === q && !G.pausa) G.audio(); }, 380);
     t.onclick = function (e) {
@@ -751,7 +751,7 @@
         paraTiempo(); puntua(G.fallosQ === 0); G.revelar(); celebraCarta(z);
         var bien = azar(BIEN); feedback('ok', bien + ' The ' + o.w + ' ' + o.p + '.'); Voz.decir(bien + ' The ' + o.w + ' is ' + o.p + '.'); avanza(2300);
       } else {
-        G.fallosQ++; z.classList.remove('mal'); void z.offsetWidth; z.classList.add('mal'); z.querySelector('.py-zona-et').textContent = o.w + ' ' + o.p;
+        G.fallosQ++; t.querySelectorAll('.py-zona.mal').forEach(function (x) { x.classList.remove('mal'); x.querySelector('.py-zona-et').textContent = ''; }); void z.offsetWidth; z.classList.add('mal'); z.querySelector('.py-zona-et').textContent = o.w + ' ' + o.p;
         var txt = 'That’s the ' + o.w + ' ' + o.p + '. Try again!';
         feedback('mal', txt); Voz.decir(txt);
         setTimeout(function () { if (z.classList.contains('mal')) { z.classList.remove('mal'); z.querySelector('.py-zona-et').textContent = ''; } }, 2200);
@@ -857,7 +857,7 @@
     if (G.grupal) {
       var orden = G.equipos.slice().sort(function (a, b) { return b.p - a.p; });
       var max = orden[0].p, gan = G.equipos.filter(function (e) { return e.p === max; });
-      titulo = gan.length > 1 ? 'It’s a draw!' : gan[0].n + ' wins!';
+      titulo = gan.length > 1 ? 'It’s a draw!' : gan[0].n + ' wins!'; fiesta = gan.length === 1 && max > 0;
       var tope = Math.max(1, max);
       h = (conZorro ? '' : '<img class="py-final-trofeo" src="' + UI + 'ui-trofeo.webp" alt="">') + '<ol class="py-res-barras">' + orden.map(function (e) {
         return '<li class="py-eq-' + e.c + (e.p === max ? ' gana' : '') + '"><span class="py-rb-n">' + (e.p === max ? '<img class="py-rb-corona" src="' + UI + 'ui-corona.webp" alt="">' : '') + '<span class="py-eq-cinta"><span>' + esc(e.n) + '</span></span></span><span class="py-rb-b"><i style="width:' + Math.max(4, e.p / tope * 100) + '%"></i></span><b>' + e.p + '</b></li>';
@@ -879,7 +879,7 @@
     var t = document.getElementById('py-tablero'); if (t) t.onclick = null;
     document.getElementById('py-consigna').innerHTML = ''; document.getElementById('py-marcador').innerHTML = ''; var tb = document.getElementById('py-tiempo'); if (tb) tb.hidden = true;
     document.querySelector('.py-juego').classList.add('py-fin');
-    t.innerHTML = '<section class="py-final" aria-labelledby="py-fin-t">' + (conZorro ? '<div class="py-final-pip">' + P.zorro('celebra') + '</div>' : '') +
+    t.innerHTML = '<section class="py-final" aria-labelledby="py-fin-t">' + (conZorro ? '<div class="py-final-pip">' + P.zorro(fiesta ? 'celebra' : 'hola') + '</div>' : '') +
       '<div class="py-final-txt">' + (fiesta ? '<img class="py-final-deco" src="' + UI + 'ui-confeti.webp" alt="">' : '') + '<p class="py-kicker">' + esc(J.n) + (cortada ? ' · partida terminada antes de tiempo' : '') + '</p><h1 id="py-fin-t" lang="en">' + esc(titulo) + '</h1>' + h +
       '<div class="py-final-b"><button type="button" class="py-b py-b-pri py-b-gr" data-acc="otra">' + I('rotate-ccw', 20) + 'Volver a jugar</button>' +
       '<button type="button" class="py-b py-b-sec py-b-gr" data-acc="ajustes">' + I('settings', 20) + 'Cambiar ajustes</button>' +
