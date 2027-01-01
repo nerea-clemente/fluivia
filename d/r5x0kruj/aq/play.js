@@ -77,7 +77,7 @@
       dificultad: 'normal', tiempo: 0, palabras: false, audio: Voz.ok, velocidad: 'normal', modo: esProfe ? 'grupo' : 'individual',
       variante: 'img-img', pistas: { dibujo: true, audio: true, letra: false }, quiz: (AQD.d.playQuizzes && AQD.d.playQuizzes[0] ? AQD.d.playQuizzes[0].id : '')
     };
-    if (idJuego === 'word-builder') { c.tema = 'animals'; c.vocab = ['cat', 'dog', 'cow', 'duck', 'pig', 'frog', 'lion', 'horse']; c.preguntas = 6; }
+    if (idJuego === 'word-builder') { c.tema = 'animals'; c.vocab = ['cat', 'dog', 'frog', 'lion', 'sheep', 'owl', 'bird', 'monkey']; c.preguntas = 6; }
     if (idJuego === 'memory-match') { c.tema = 'food'; c.unidad = 'Unit 6'; c.vocab = P.TEMAS.food.w.slice(); }
     if (act) {
       c.modo = 'individual'; c.preguntas = act.preguntas || 10; c.rondas = 1;
@@ -138,7 +138,7 @@
     h += '<section class="py-ficha" aria-labelledby="py-tit">' +
       '<div class="py-ficha-arte">' + P.arte(idJuego) + '</div>' +
       '<div class="py-ficha-txt"><p class="py-kicker">AQ Play · ' + esc(J.cat) + '</p><h1 id="py-tit">' + esc(J.n) + '</h1><p class="py-desc">' + esc(J.d) + '</p>' + tags(J) + '</div>' +
-      zorroBocadillo('explica', ins.en) +
+      zorroBocadillo(({ 'listen-touch': 'escucha', 'picture-detective': 'lupa', 'word-builder': 'lee' })[idJuego] || 'explica', ins.en) +
       '<div class="py-como"><h2>Cómo se juega</h2><ol>' + ins.es.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
       '</section>';
     h += '<section class="py-config" aria-label="Configuración de la partida">' + (esProfe ? formProfe() : formAlumno()) + '</section>';
@@ -595,7 +595,9 @@
       G.intentos++; G.bloqueado = true;
       var a1 = G.cartas[G.abiertas[0]], a2 = G.cartas[G.abiertas[1]];
       if (a1.par === a2.par) {
+        var partida = G;
         setTimeout(function () {
+          if (G !== partida) return;
           a1.hecha = a2.hecha = true; G.encontradas++; puntua(true);
           G.abiertas.forEach(function (i) { var x = t.querySelector('[data-k="' + i + '"]'); x.classList.add('hecha'); x.setAttribute('aria-label', nombreCarta(G.cartas[i], i)); x.setAttribute('aria-disabled', 'true'); });
           celebraCarta(t.querySelector('[data-k="' + G.abiertas[1] + '"]'));
@@ -605,7 +607,9 @@
         }, 650);
       } else {
         feedback('mal', 'Not a pair. ' + (G.grupal ? 'Next team!' : 'Try again!'));
+        var partida2 = G;
         setTimeout(function () {
+          if (G !== partida2) return;
           G.abiertas.forEach(function (i) { G.cartas[i].vista = false; var x = t.querySelector('[data-k="' + i + '"]'); x.classList.remove('vista'); x.setAttribute('aria-label', nombreCarta(G.cartas[i], i)); });
           G.abiertas = []; G.bloqueado = false;
           if (G.grupal) { G.turno = (G.turno + 1) % G.equipos.length; marcador(); document.querySelector('.py-frase').textContent = G.equipos[G.turno].n + ', find a pair!'; }
