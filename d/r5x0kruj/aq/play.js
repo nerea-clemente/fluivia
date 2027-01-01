@@ -497,7 +497,7 @@
     if (g.dataset.rejilla === 'escena') { g.style.width = Math.min(t.clientWidth, Math.max(t.clientHeight, 200) * 1.6) + 'px'; return; }
     var n = g.children.length, asp = +g.dataset.aspecto || 1, gap = window.innerWidth < 700 ? 10 : Math.round(Math.min(window.innerWidth, window.innerHeight) * .022);
     var W = t.clientWidth, H = t.clientHeight;
-    if (window.innerWidth < 700) H = Math.max(H, 380);
+    if (window.innerWidth < 700) H = Math.max(360, window.innerHeight * .6);
     var m = rejilla(n, W, H, asp, gap);
     g.style.gridTemplateColumns = 'repeat(' + m.c + ', ' + Math.floor(m.lado) + 'px)';
     g.style.gap = gap + 'px';

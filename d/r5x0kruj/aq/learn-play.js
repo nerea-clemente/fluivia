@@ -12,6 +12,7 @@
     if (window.AQPI || cargando) return; cargando = true;
     var s = document.createElement('script'); s.src = 'play-ilustraciones.js?v=1';
     s.onload = function () {
+      if (!document.getElementById('ln-contenido')) return; // el armazón aún no está montado: ya pintará con las ilustraciones
       var base = AQL.ruta().split('/')[0], u = AQD.usuario();
       if (base === 'play' || (base === 'inicio' && u.infantil)) AQL.render();
     };
@@ -191,6 +192,7 @@
     if (!window.AQPI) { el.innerHTML = '<div class="lp-cargando" role="status">Cargando AQ Play…</div>'; asegurar(); return; }
     AQPI.iniciar();
     document.title = 'AQ Play · AQ Learn';
-    if (AQL.esProfesor()) vistaProfe(el, ctx.u); else vistaAlumno(el, ctx.u);
+    var u = ctx.u || AQD.usuario();
+    if (AQL.esProfesor()) vistaProfe(el, u); else vistaAlumno(el, u);
   });
 })();

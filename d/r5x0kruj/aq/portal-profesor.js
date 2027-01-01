@@ -69,7 +69,7 @@
   function fObj(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function suma(f, n) { var x = fObj(f); x.setDate(x.getDate() + n); return AQD.iso(x); }
   function uid(p) { return p + '-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4); }
-  function num(n, dec) { return n == null ? '—' : (dec ? n.toFixed(dec) : String(n)).replace('.', ','); }
+  function num(n, dec) { return n == null ? '–' : (dec ? n.toFixed(dec) : String(n)).replace('.', ','); }
   function media(l) { l = l.filter(function (x) { return x != null; }); return l.length ? l.reduce(function (a, b) { return a + b; }, 0) / l.length : null; }
   function alumnosDe(gid) { return AQD.alumnosDe(gid); }
   function nombreProf(id) { var p = AQD.profesor(id); return p ? p.nombre : 'AQ Centro de Inglés'; }
@@ -164,7 +164,7 @@
     var filasAct = acts.map(function (a) {
       var g = AQD.grupo(a.grupo), n = AQD.entregasDe(a.id).length, tot = g ? alumnosDe(g.id).length : 0;
       var est = a.estado === 'borrador' ? P.tag('Borrador', 'neutro') : a.estado === 'programada' ? P.tag('Programada', 'info') : P.tag('Publicada', 'ok');
-      return '<tr><td><b class="neg">' + esc(tituloAct(a)) + '</b><div class="gris peq">' + esc(a.tipo || '') + (a.unidad ? ' · ' + esc(a.unidad) : '') + '</div></td><td>' + esc(g ? g.nombre : '') + '</td><td>' + (a.entrega ? esc(AQD.fecha(a.entrega, 'corta')) : '—') + '</td><td class="num">' + (a.tipo === 'Writing' ? AQD.d.writings.filter(function (w) { return w.actividad === a.id; }).length : n) + '/' + tot + '</td><td>' + est + '</td></tr>';
+      return '<tr><td><b class="neg">' + esc(tituloAct(a)) + '</b><div class="gris peq">' + esc(a.tipo || '') + (a.unidad ? ' · ' + esc(a.unidad) : '') + '</div></td><td>' + esc(g ? g.nombre : '') + '</td><td>' + (a.entrega ? esc(AQD.fecha(a.entrega, 'corta')) : '–') + '</td><td class="num">' + (a.tipo === 'Writing' ? AQD.d.writings.filter(function (w) { return w.actividad === a.id; }).length : n) + '/' + tot + '</td><td>' + est + '</td></tr>';
     });
 
     var lateral =
@@ -174,7 +174,7 @@
 
     el.innerHTML = P.cab('Hola, ' + esc(u.corto), esc(AQD.fecha(hoy(), 'larga')) + ' · ' + (hoyS.length === 1 ? '1 clase hoy' : hoyS.length + ' clases hoy') + ' · ' + pend.length + ' writings por corregir',
       '<a class="pb pb-pri" href="#/asistencia">' + I('user-check', 16) + 'Pasar lista</a><a class="pb pb-sec" href="learn.html#/studio/nueva">' + I('plus', 16) + 'Crear actividad</a><a class="pb pb-sec" href="learn.html#/play">' + I('gamepad-2', 16) + 'Abrir AQ Play</a><a class="pb pb-sec" href="#/comunicaciones/nueva">' + I('send', 16) + 'Escribir a familias</a>') +
-      P.kpis([{ t: 'Clases hoy', v: hoyS.length }, { t: 'Alumnos en tus grupos', v: totalAl, var: gs.length + ' grupos' }, { t: 'Writings por corregir', v: pend.length }, { t: 'Entregas nuevas', v: nuevas.length, var: 'últimas 48 h' }, { t: 'Asistencia media', v: (media(gs.map(function (g) { return asistenciaGrupo(g.id); })) != null ? Math.round(media(gs.map(function (g) { return asistenciaGrupo(g.id); }))) + ' %' : '—'), var: 'marzo' }]) +
+      P.kpis([{ t: 'Clases hoy', v: hoyS.length }, { t: 'Alumnos en tus grupos', v: totalAl, var: gs.length + ' grupos' }, { t: 'Writings por corregir', v: pend.length }, { t: 'Entregas nuevas', v: nuevas.length, var: 'últimas 48 h' }, { t: 'Asistencia media', v: (media(gs.map(function (g) { return asistenciaGrupo(g.id); })) != null ? Math.round(media(gs.map(function (g) { return asistenciaGrupo(g.id); }))) + ' %' : '–'), var: 'marzo' }]) +
       '<div class="pp-rejilla mt-24"><div class="c-8 pp-pila">' +
       P.panel('Clases de hoy', clases, { sinPadding: true, sub: esc(AQD.fecha(hoy(), 'larga')) }) +
       P.panel('Entregas recientes', avisoLucia + (filasEnt.length ? tabla(['Alumno', 'Actividad', ['Resultado', 'num'], 'Fecha', 'Estado', ''], filasEnt) : P.vacio('Sin entregas todavía', 'Cuando tus alumnos completen actividades de AQ Learn aparecerán aquí.', 'inbox')), { sinPadding: true, sub: 'Actividades de AQ Learn corregidas automáticamente', accion: '<a href="#/rendimiento">Rendimiento</a>' }) +
@@ -194,8 +194,8 @@
     var filas = gs.map(function (g) {
       var pc = AQD.proximaClase(g.id), n = alumnosDe(g.id).length, as = asistenciaGrupo(g.id);
       return '<tr><td><a class="nombre pr-sin" href="#/grupos/' + g.id + '"><span class="pr-nivel">' + esc(g.nivel) + '</span>' + esc(g.nombre) + '</a><div class="gris peq" style="margin-left:46px">' + esc(g.etapa) + ' · ' + esc(g.edad) + '</div></td>' +
-        '<td class="pr-wrap">' + esc(AQD.horarioTexto(g)) + '<div class="gris peq">' + esc(g.aula) + '</div></td><td class="num">' + n + '/' + g.capacidad + '</td><td class="num">' + (as == null ? '—' : as + ' %') + '</td><td class="pr-wrap">' + esc(g.examen || 'Sin examen') + '</td>' +
-        '<td>' + (pc ? esc(pc.fecha === hoy() ? 'Hoy, ' + pc.ini : AQD.fecha(pc.fecha, 'dia') + ', ' + pc.ini) : '—') + '</td><td class="num"><a class="pa-icono pr-ir" href="#/grupos/' + g.id + '" aria-label="Ver ' + esc(g.nombre) + '">' + I('chevron-right', 16) + '</a></td></tr>';
+        '<td class="pr-wrap">' + esc(AQD.horarioTexto(g)) + '<div class="gris peq">' + esc(g.aula) + '</div></td><td class="num">' + n + '/' + g.capacidad + '</td><td class="num">' + (as == null ? '–' : as + ' %') + '</td><td class="pr-wrap">' + esc(g.examen || 'Sin examen') + '</td>' +
+        '<td>' + (pc ? esc(pc.fecha === hoy() ? 'Hoy, ' + pc.ini : AQD.fecha(pc.fecha, 'dia') + ', ' + pc.ini) : '–') + '</td><td class="num"><a class="pa-icono pr-ir" href="#/grupos/' + g.id + '" aria-label="Ver ' + esc(g.nombre) + '">' + I('chevron-right', 16) + '</a></td></tr>';
     });
     el.innerHTML = P.cab('Mis grupos', 'Curso ' + AQD.d.curso + ' · ' + gs.length + ' grupos asignados') +
       P.panel('', tabla(['Grupo', 'Horario y aula', ['Alumnos', 'num'], ['Asistencia', 'num'], 'Examen objetivo', 'Próxima clase', ''], filas), { sinPadding: true }) +
@@ -221,10 +221,10 @@
     var filas = als.map(function (a) {
       var as = asistenciaDe(a), m = mediaNotas(a.id), e = cond ? AQD.entregaDe('act-cond', a.id) : null, pr = prepDe(a.id);
       var alerta = (as.pct != null && as.pct < 80) || (m != null && m < 6);
-      return '<tr><td><a class="nombre pr-sin" href="#/grupos/' + gid + '/alumno/' + a.id + '">' + P.avatar(a, 'av-peq') + esc(a.nombre) + '</a></td><td class="num">' + (a.edad || '—') + '</td>' +
-        '<td class="num">' + (as.pct == null ? '—' : as.pct + ' %') + '</td><td class="num">' + num(m, 1) + '</td>' +
+      return '<tr><td><a class="nombre pr-sin" href="#/grupos/' + gid + '/alumno/' + a.id + '">' + P.avatar(a, 'av-peq') + esc(a.nombre) + '</a></td><td class="num">' + (a.edad || '–') + '</td>' +
+        '<td class="num">' + (as.pct == null ? '–' : as.pct + ' %') + '</td><td class="num">' + num(m, 1) + '</td>' +
         (cond ? '<td>' + (e ? '<b>' + e.aciertos + '/' + e.total + '</b>' : P.tag('Pendiente', 'aviso')) + '</td>' : '') +
-        (g.examen && AQD.d.prepCambridge.length && gid === 'b2a' ? '<td class="num">' + (pr ? mediaPartes(pr.partes) : '—') + '</td>' : '') +
+        (g.examen && AQD.d.prepCambridge.length && gid === 'b2a' ? '<td class="num">' + (pr ? mediaPartes(pr.partes) : '–') + '</td>' : '') +
         '<td>' + (alerta ? P.tag('Seguimiento', 'aviso') : P.tag('Al día', 'ok')) + '</td><td class="num"><a class="pa-icono pr-ir" href="#/grupos/' + gid + '/alumno/' + a.id + '" aria-label="Ficha de ' + esc(a.corto) + '">' + I('chevron-right', 16) + '</a></td></tr>';
     });
     var cab = ['Alumno', ['Edad', 'num'], ['Asistencia', 'num'], ['Media 2.º trim.', 'num']];
@@ -232,12 +232,12 @@
     var filasAct = acts.map(function (a) {
       var n = a.tipo === 'Writing' ? AQD.d.writings.filter(function (w) { return w.actividad === a.id; }).length : AQD.entregasDe(a.id).length;
       var m = media(AQD.entregasDe(a.id).map(pctEnt));
-      return '<tr><td><b class="neg">' + esc(tituloAct(a)) + '</b><div class="gris peq">' + esc(a.tipo || '') + '</div></td><td>' + (a.entrega ? esc(AQD.fecha(a.entrega, 'corta')) : '—') + '</td><td class="num">' + (!n && a.media != null ? '<span class="gris">—</span>' : n + '/' + als.length) + '</td><td class="num">' + (a.media != null ? a.media + ' %' : m != null ? Math.round(m) + ' %' : '—') + '</td><td>' + (a.estado === 'cerrada' ? P.tag('Cerrada', 'neutro') : P.tag('Abierta', 'ok')) + '</td></tr>';
+      return '<tr><td><b class="neg">' + esc(tituloAct(a)) + '</b><div class="gris peq">' + esc(a.tipo || '') + '</div></td><td>' + (a.entrega ? esc(AQD.fecha(a.entrega, 'corta')) : '–') + '</td><td class="num">' + (!n && a.media != null ? '<span class="gris">–</span>' : n + '/' + als.length) + '</td><td class="num">' + (a.media != null ? a.media + ' %' : m != null ? Math.round(m) + ' %' : '–') + '</td><td>' + (a.estado === 'cerrada' ? P.tag('Cerrada', 'neutro') : P.tag('Abierta', 'ok')) + '</td></tr>';
     });
     el.innerHTML = volver('#/grupos', 'Mis grupos') +
       P.cab(esc(g.nombre), esc(AQD.horarioTexto(g)) + ' · ' + esc(g.aula) + ' · ' + esc(g.examen || 'Sin examen oficial'),
         '<a class="pb pb-pri" href="#/asistencia/' + gid + '">' + I('user-check', 16) + 'Pasar lista</a><a class="pb pb-sec" href="#/comunicaciones/nueva/' + gid + '">' + I('send', 16) + 'Escribir al grupo</a><a class="pb pb-sec" href="#/rendimiento/' + gid + '">' + I('chart-column', 16) + 'Rendimiento</a>') +
-      P.kpis([{ t: 'Alumnos', v: als.length + '/' + g.capacidad }, { t: 'Asistencia', v: asistenciaGrupo(gid) == null ? '—' : asistenciaGrupo(gid) + ' %' }, { t: 'Media del trimestre', v: num(media(als.map(function (a) { return mediaNotas(a.id); })), 1) }, { t: 'Próxima clase', v: pc ? (pc.fecha === hoy() ? 'Hoy ' + pc.ini : AQD.fecha(pc.fecha, 'dia') + ' ' + pc.ini) : '—' }]) +
+      P.kpis([{ t: 'Alumnos', v: als.length + '/' + g.capacidad }, { t: 'Asistencia', v: asistenciaGrupo(gid) == null ? '–' : asistenciaGrupo(gid) + ' %' }, { t: 'Media del trimestre', v: num(media(als.map(function (a) { return mediaNotas(a.id); })), 1) }, { t: 'Próxima clase', v: pc ? (pc.fecha === hoy() ? 'Hoy ' + pc.ini : AQD.fecha(pc.fecha, 'dia') + ' ' + pc.ini) : '–' }]) +
       '<div class="mt-24"></div>' +
       P.panel('Alumnos', als.length ? tabla(cab, filas) : P.vacio('Sin alumnos', 'Este grupo no tiene alumnos matriculados.', 'users'), { sinPadding: true, sub: 'Pulsa en un alumno para ver su ficha' }) +
       '<div class="mt-24"></div>' +
@@ -256,9 +256,9 @@
     var hist = coms.concat(priv).sort(function (x, y) { return x.f < y.f ? 1 : -1; });
     var inf = AQD.d.informes.filter(function (i) { return i.alumno === aid; });
 
-    var datos = '<dl class="pr-dl"><div><dt>Grupo</dt><dd>' + esc(g.nombre) + ' · ' + esc(g.nivel) + '</dd></div><div><dt>Edad</dt><dd>' + (a.edad ? a.edad + ' años' : '—') + '</dd></div><div><dt>En AQ desde</dt><dd>' + a.desde + '</dd></div><div><dt>Examen objetivo</dt><dd>' + esc(g.examen || '—') + '</dd></div>' +
-      '<div><dt>Familia</dt><dd>' + esc(f ? f.tutor : '—') + (f && f.relacion ? ' (' + esc(f.relacion) + ')' : '') + '</dd></div><div><dt>Contacto</dt><dd>' + (f && f.telefono ? esc(f.telefono) + ' · ' : '') + 'Mensajes por AQ Portal</dd></div></dl>';
-    var asis = '<div class="fila-e"><div><b class="pr-cifra">' + (as.pct == null ? '—' : as.pct + ' %') + '</b><span class="gris peq"> de asistencia · ' + as.ses.length + ' sesiones registradas</span></div></div>' +
+    var datos = '<dl class="pr-dl"><div><dt>Grupo</dt><dd>' + esc(g.nombre) + ' · ' + esc(g.nivel) + '</dd></div><div><dt>Edad</dt><dd>' + (a.edad ? a.edad + ' años' : '–') + '</dd></div><div><dt>En AQ desde</dt><dd>' + a.desde + '</dd></div><div><dt>Examen objetivo</dt><dd>' + esc(g.examen || '–') + '</dd></div>' +
+      '<div><dt>Familia</dt><dd>' + esc(f ? f.tutor : '–') + (f && f.relacion ? ' (' + esc(f.relacion) + ')' : '') + '</dd></div><div><dt>Contacto</dt><dd>' + (f && f.telefono ? esc(f.telefono) + ' · ' : '') + 'Mensajes por AQ Portal</dd></div></dl>';
+    var asis = '<div class="fila-e"><div><b class="pr-cifra">' + (as.pct == null ? '–' : as.pct + ' %') + '</b><span class="gris peq"> de asistencia · ' + as.ses.length + ' sesiones registradas</span></div></div>' +
       (as.ses.length ? '<ul class="pp-lista pr-compacta mt-8">' + as.ses.slice(0, 6).map(function (s) { return '<li><span>' + esc(AQD.fecha(s.fecha, 'larga')) + '</span><span class="der">' + tagAs(s.estado) + '</span></li>'; }).join('') + '</ul>' : '<p class="gris peq mt-8">Sin sesiones registradas.</p>');
     var nts = notas.length ? tabla(['Evaluación', 'Fecha', ['Nota', 'num']], notas.map(function (n) { return '<tr><td>' + esc(n.nombre) + '</td><td>' + esc(AQD.fecha(n.fecha, 'corta')) + '</td><td class="num"><b>' + num(n.nota, 1) + '</b></td></tr>'; }).concat(['<tr class="pr-total"><td colspan="2">Media del trimestre</td><td class="num"><b>' + num(m, 1) + '</b></td></tr>'])) : P.vacio('Sin calificaciones', '', 'list-checks');
     var actH = acts.length ? tabla(['Actividad', 'Tipo', 'Resultado'], acts.map(function (x) {
@@ -266,7 +266,7 @@
       var r = e ? '<b>' + e.aciertos + '/' + e.total + '</b> <span class="gris">' + esc(AQD.relativa(e.fecha || hoy())) + '</span>' : w ? (w.estado === 'corregido' ? P.tag('Corregido · ' + w.total + '/20', 'ok') : P.tag('Entregado, por corregir', 'info')) : x.estado === 'cerrada' ? P.tag('Cerrada', 'neutro') : P.tag('Pendiente', 'aviso');
       return '<tr><td>' + esc(tituloAct(x)) + '</td><td>' + esc(x.tipo || '') + '</td><td>' + r + '</td></tr>';
     })) : P.vacio('Sin actividades asignadas', '', 'book-open');
-    var simH = sims.length ? tabla(['Fecha'].concat(Object.keys(PARTES).map(function (k) { return [PARTES[k], 'num']; })).concat([['Global', 'num']]), sims.map(function (s) { return '<tr><td>' + esc(AQD.fecha(s.fecha, 'corta')) + '</td>' + Object.keys(PARTES).map(function (k) { return '<td class="num">' + (s.partes[k] || '—') + '</td>'; }).join('') + '<td class="num"><b>' + mediaPartes(s.partes) + '</b></td></tr>'; }))
+    var simH = sims.length ? tabla(['Fecha'].concat(Object.keys(PARTES).map(function (k) { return [PARTES[k], 'num']; })).concat([['Global', 'num']]), sims.map(function (s) { return '<tr><td>' + esc(AQD.fecha(s.fecha, 'corta')) + '</td>' + Object.keys(PARTES).map(function (k) { return '<td class="num">' + (s.partes[k] || '–') + '</td>'; }).join('') + '<td class="num"><b>' + mediaPartes(s.partes) + '</b></td></tr>'; }))
       : pr ? tabla(Object.keys(PARTES).map(function (k) { return [PARTES[k], 'num']; }).concat([['Global', 'num']]), ['<tr>' + Object.keys(PARTES).map(function (k) { return '<td class="num">' + pr.partes[k] + '</td>'; }).join('') + '<td class="num"><b>' + mediaPartes(pr.partes) + '</b></td></tr>']) : P.vacio('Sin simulacros', 'Todavía no ha hecho simulacros en AQ Learn.', 'award');
     var histH = (hist.length || incs.length) ? '<ul class="pp-lista">' + incs.map(function (i) { return '<li style="align-items:flex-start">' + I('triangle-alert', 16) + '<div><b class="neg">Incidencia: ' + esc(i.tipo) + '</b><p class="peq">' + esc(i.texto) + '</p><div class="meta pr-meta">' + esc(AQD.fecha(i.fecha, 'corta')) + (i.estado === 'abierta' ? P.tag('Abierta', 'aviso') : P.tag('Cerrada', 'neutro')) + '</div></div></li>'; }).join('') +
       hist.map(function (h) { return '<li style="align-items:flex-start">' + I(h.fam ? 'message-square' : 'lock', 16) + '<div><b class="neg">' + esc(h.tit) + '</b><p class="peq">' + esc(h.t) + '</p><div class="meta pr-meta">' + esc(AQD.fecha(h.f, 'corta')) + ' · ' + esc(nombreProf(h.de)) + (h.fam ? (h.leida ? P.tag('Leído por la familia', 'ok') : P.tag('Compartido con la familia', 'info')) : P.tag('Solo profesorado', 'neutro')) + '</div></div></li>'; }).join('') + '</ul>' : P.vacio('Sin comentarios', '', 'message-square');
@@ -274,7 +274,7 @@
     el.innerHTML = volver('#/grupos/' + gid, g.nombre) +
       '<header class="pp-cab"><div class="fila">' + P.avatar(a, 'av-gr') + '<div><h1>' + esc(a.nombre) + '</h1><p>' + esc(g.nombre) + ' · ' + (a.edad ? a.edad + ' años · ' : '') + 'en AQ desde ' + a.desde + '</p></div></div><div class="acciones">' +
       '<button type="button" class="pb pb-pri" data-acc="comentario">' + I('message-square', 16) + 'Añadir comentario</button><button type="button" class="pb pb-sec" data-acc="incidencia">' + I('triangle-alert', 16) + 'Registrar incidencia</button><a class="pb pb-sec" href="#/informes/' + aid + '">' + I('file-text', 16) + 'Informe trimestral</a></div></header>' +
-      P.kpis([{ t: 'Asistencia', v: as.pct == null ? '—' : as.pct + ' %' }, { t: 'Media del trimestre', v: num(m, 1) }, { t: 'Actividades entregadas', v: acts.filter(function (x) { return AQD.entregaDe(x.id, aid) || AQD.d.writings.some(function (w) { return w.actividad === x.id && w.alumno === aid; }); }).length + '/' + acts.length }, { t: 'Informe 2.º trimestre', v: (function () { var i = inf.filter(function (x) { return x.trimestre === '2.º trimestre'; })[0]; return i ? (i.estado === 'publicado' ? 'Publicado' : 'Borrador') : 'Sin empezar'; })() }]) +
+      P.kpis([{ t: 'Asistencia', v: as.pct == null ? '–' : as.pct + ' %' }, { t: 'Media del trimestre', v: num(m, 1) }, { t: 'Actividades entregadas', v: acts.filter(function (x) { return AQD.entregaDe(x.id, aid) || AQD.d.writings.some(function (w) { return w.actividad === x.id && w.alumno === aid; }); }).length + '/' + acts.length }, { t: 'Informe 2.º trimestre', v: (function () { var i = inf.filter(function (x) { return x.trimestre === '2.º trimestre'; })[0]; return i ? (i.estado === 'publicado' ? 'Publicado' : 'Borrador') : 'Sin empezar'; })() }]) +
       '<div class="pp-rejilla mt-24"><div class="c-7 pp-pila">' +
       P.panel('Calificaciones', nts, { sinPadding: true, accion: '<a href="#/calificaciones/' + gid + '">Editar</a>' }) +
       P.panel('Actividades de AQ Learn', actH, { sinPadding: true }) +
@@ -731,7 +731,7 @@
     if (!borrI[aid]) borrI[aid] = { t: i ? i.texto || '' : '', d: i && i.destrezas ? JSON.parse(JSON.stringify(i.destrezas)) : {}, asistido: i && i.asistido };
     var st = borrI[aid];
     var anterior = AQD.d.informes.filter(function (x) { return x.alumno === aid && x.trimestre !== TRIM && x.estado === 'publicado'; })[0];
-    var datos = '<dl class="pr-dl pr-dl-1"><div><dt>Asistencia</dt><dd>' + (as.pct == null ? '—' : as.pct + ' % · ' + as.ses.length + ' sesiones') + '</dd></div><div><dt>Media del trimestre</dt><dd>' + num(m, 1) + ' · ' + notasDe(aid).length + ' pruebas</dd></div>' +
+    var datos = '<dl class="pr-dl pr-dl-1"><div><dt>Asistencia</dt><dd>' + (as.pct == null ? '–' : as.pct + ' % · ' + as.ses.length + ' sesiones') + '</dd></div><div><dt>Media del trimestre</dt><dd>' + num(m, 1) + ' · ' + notasDe(aid).length + ' pruebas</dd></div>' +
       (sims.length ? '<div><dt>Simulacros (orientativo)</dt><dd>' + sims.map(function (s) { return mediaPartes(s.partes); }).join(' → ') + '</dd></div>' : pr ? '<div><dt>Práctica Cambridge</dt><dd>' + mediaPartes(pr.partes) + ' (orientativo)</dd></div>' : '') +
       (AQD.entregaDe('act-cond', aid) ? '<div><dt>Conditionals Revision</dt><dd>' + AQD.entregaDe('act-cond', aid).aciertos + '/10</dd></div>' : '') +
       '<div><dt>Comentarios compartidos</dt><dd>' + AQD.d.comunicaciones.filter(function (c) { return c.alumno === aid && c.tipo === 'comentario'; }).length + '</dd></div></dl>' +
@@ -794,13 +794,13 @@
       var ents = AQD.entregasDe(a.id).filter(function (e) { var x = AQD.alumno(e.alumno); return x && x.grupo === gid; });
       var m = a.media != null ? a.media : ents.length ? Math.round(media(ents.map(pctEnt))) : null;
       var n = a.tipo === 'Writing' ? AQD.d.writings.filter(function (w) { return w.actividad === a.id; }).length : ents.length;
-      return '<tr><td><b class="neg">' + esc(tituloAct(a)) + '</b><div class="gris peq">' + esc(a.tipo || '') + (a.unidad ? ' · ' + esc(a.unidad) : '') + '</div></td><td class="num">' + (!n && a.media != null ? '<span class="gris">—</span>' : n + '/' + als.length) + '</td><td style="min-width:140px">' + (m != null ? '<div class="fila">' + P.barra(m, m < 60 ? 'rojo' : m < 75 ? 'aviso' : 'ok') + '<span class="cifra neg">' + m + ' %</span></div>' : '<span class="gris">—</span>') + '</td><td>' + (a.estado === 'cerrada' ? P.tag('Cerrada', 'neutro') : P.tag('Abierta', 'ok')) + '</td></tr>';
+      return '<tr><td><b class="neg">' + esc(tituloAct(a)) + '</b><div class="gris peq">' + esc(a.tipo || '') + (a.unidad ? ' · ' + esc(a.unidad) : '') + '</div></td><td class="num">' + (!n && a.media != null ? '<span class="gris">–</span>' : n + '/' + als.length) + '</td><td style="min-width:140px">' + (m != null ? '<div class="fila">' + P.barra(m, m < 60 ? 'rojo' : m < 75 ? 'aviso' : 'ok') + '<span class="cifra neg">' + m + ' %</span></div>' : '<span class="gris">–</span>') + '</td><td>' + (a.estado === 'cerrada' ? P.tag('Cerrada', 'neutro') : P.tag('Abierta', 'ok')) + '</td></tr>';
     });
     var filasAl = als.map(function (a) {
       var e = tieneCond ? AQD.entregaDe('act-cond', a.id) : null, as = asistenciaDe(a).pct, m = mediaNotas(a.id), pr = prepDe(a.id);
       var fl = e ? AQD.CONDITIONALS.filter(function (q) { return !e.resultados[q.id]; }).map(function (q) { return q.concepto; }) : [];
       var peor = fl.length ? AQD.CONCEPTOS_COND[fl.sort(function (x, y) { return fl.filter(function (z) { return z === y; }).length - fl.filter(function (z) { return z === x; }).length; })[0]] : null;
-      return '<tr><td><a class="nombre pr-sin" href="#/grupos/' + gid + '/alumno/' + a.id + '">' + P.avatar(a, 'av-peq') + esc(a.nombre) + '</a></td>' + (tieneCond ? '<td class="num">' + (e ? pctEnt(e) + ' %' : '<span class="gris">Sin entregar</span>') + '</td><td>' + (peor ? esc(peor) : e ? '<span class="gris">Sin fallos</span>' : '—') + '</td>' : '') + '<td class="num">' + num(m, 1) + '</td><td class="num">' + (as == null ? '—' : as + ' %') + '</td>' + (gid === 'b2a' ? '<td class="num">' + (pr ? mediaPartes(pr.partes) : '—') + '</td>' : '') + '</tr>';
+      return '<tr><td><a class="nombre pr-sin" href="#/grupos/' + gid + '/alumno/' + a.id + '">' + P.avatar(a, 'av-peq') + esc(a.nombre) + '</a></td>' + (tieneCond ? '<td class="num">' + (e ? pctEnt(e) + ' %' : '<span class="gris">Sin entregar</span>') + '</td><td>' + (peor ? esc(peor) : e ? '<span class="gris">Sin fallos</span>' : '–') + '</td>' : '') + '<td class="num">' + num(m, 1) + '</td><td class="num">' + (as == null ? '–' : as + ' %') + '</td>' + (gid === 'b2a' ? '<td class="num">' + (pr ? mediaPartes(pr.partes) : '–') + '</td>' : '') + '</tr>';
     });
     var cabAl = ['Alumno'].concat(tieneCond ? [['Conditionals', 'num'], 'Repasar'] : []).concat([['Media', 'num'], ['Asistencia', 'num']]).concat(gid === 'b2a' ? [['Cambridge', 'num']] : []);
 
@@ -817,7 +817,7 @@
 
     var mediaAct = media(acts.map(function (a) { var ents = AQD.entregasDe(a.id).filter(function (e) { var x = AQD.alumno(e.alumno); return x && x.grupo === gid; }); return a.media != null ? a.media : ents.length ? media(ents.map(pctEnt)) : null; }));
     el.innerHTML = P.cab('Rendimiento', 'Resultados de AQ Learn, calificaciones y asistencia de cada grupo') + selectorGrupo('rendimiento', gid) + '<div class="mt-16"></div>' +
-      P.kpis([{ t: 'Media en actividades', v: mediaAct == null ? '—' : Math.round(mediaAct) + ' %' }, tieneCond ? { t: 'Entregas de Conditionals', v: entCond.length + '/' + als.length } : { t: 'Actividades asignadas', v: acts.length }, { t: 'Media del trimestre', v: num(media(als.map(function (a) { return mediaNotas(a.id); })), 1) }, { t: 'Asistencia', v: asistenciaGrupo(gid) == null ? '—' : asistenciaGrupo(gid) + ' %' }]) +
+      P.kpis([{ t: 'Media en actividades', v: mediaAct == null ? '–' : Math.round(mediaAct) + ' %' }, tieneCond ? { t: 'Entregas de Conditionals', v: entCond.length + '/' + als.length } : { t: 'Actividades asignadas', v: acts.length }, { t: 'Media del trimestre', v: num(media(als.map(function (a) { return mediaNotas(a.id); })), 1) }, { t: 'Asistencia', v: asistenciaGrupo(gid) == null ? '–' : asistenciaGrupo(gid) + ' %' }]) +
       '<div class="pp-rejilla mt-24"><div class="c-5">' + P.panel('Conceptos a repasar', concH, { sub: tieneCond ? 'Conditionals Revision · % de acierto por concepto' : esc(g.nombre) }) + '</div>' +
       '<div class="c-7 pp-pila">' + P.panel('Resultados por actividad', acts.length ? tabla(['Actividad', ['Entregas', 'num'], 'Media', 'Estado'], filasAct) : P.vacio('Sin actividades', '', 'book-open'), { sinPadding: true }) +
       P.panel('Por alumno', tabla(cabAl, filasAl), { sinPadding: true, sub: 'Rendimiento individual' }) + '</div></div>' + exam;
@@ -875,7 +875,7 @@
     var vis = filtroInc === 'todas' ? l : l.filter(function (i) { return i.estado === filtroInc; });
     var filas = vis.map(function (i) {
       var a = AQD.alumno(i.alumno), g = AQD.grupo(i.grupo), avis = AQD.d.comunicaciones.some(function (c) { return c.alumno === i.alumno && ((i.sesion && c.sesion === i.sesion) || (c.tipo === 'incidencia' && c.fecha === i.fecha)); });
-      return '<tr><td>' + esc(AQD.fecha(i.fecha, 'corta')) + '</td><td>' + (a ? '<a class="nombre pr-sin" href="#/grupos/' + a.grupo + '/alumno/' + a.id + '">' + P.avatar(a, 'av-peq') + esc(a.nombre) + '</a>' : '—') + '<div class="gris peq" style="margin-left:36px">' + esc(g ? g.nombre : '') + '</div></td><td><b class="neg">' + esc(i.tipo.charAt(0).toUpperCase() + i.tipo.slice(1)) + '</b><div class="gris peq">' + esc(i.texto) + '</div></td>' +
+      return '<tr><td>' + esc(AQD.fecha(i.fecha, 'corta')) + '</td><td>' + (a ? '<a class="nombre pr-sin" href="#/grupos/' + a.grupo + '/alumno/' + a.id + '">' + P.avatar(a, 'av-peq') + esc(a.nombre) + '</a>' : '–') + '<div class="gris peq" style="margin-left:36px">' + esc(g ? g.nombre : '') + '</div></td><td><b class="neg">' + esc(i.tipo.charAt(0).toUpperCase() + i.tipo.slice(1)) + '</b><div class="gris peq">' + esc(i.texto) + '</div></td>' +
         '<td>' + (avis ? P.tag('Familia avisada', 'info') : '<span class="gris peq">Sin aviso</span>') + '</td><td>' + (i.estado === 'abierta' ? P.tag('Abierta', 'aviso') : P.tag('Cerrada', 'neutro')) + '</td><td class="num">' + (i.estado === 'abierta' ? '<button type="button" class="pb pb-sec pb-peq" data-cerrar="' + i.id + '">Cerrar</button>' : '') + '</td></tr>';
     });
     el.innerHTML = P.cab('Incidencias', 'Ausencias, retrasos y otras incidencias de tus grupos', '<button type="button" class="pb pb-pri" data-acc="nueva">' + I('plus', 16) + 'Registrar incidencia</button>') +

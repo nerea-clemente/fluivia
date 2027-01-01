@@ -201,7 +201,8 @@ body.py-hablando .py-oir::after { content: ""; position: absolute; inset: -8px; 
 .py-frase-peq { font-size: clamp(20px, 3.4vh, 42px); }
 .py-frase-qz { font-size: clamp(24px, 4.4vh, 54px); max-width: 28ch; }
 .py-oculto { color: var(--aq-gris); }
-.py-fb { flex-basis: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 900; font-size: clamp(17px, 2.5vh, 30px); margin-top: -4px; }
+.py-fb { flex-basis: 100%; display: block; text-align: center; font-weight: 900; font-size: clamp(17px, 2.5vh, 30px); margin-top: -4px; }
+.py-fb .ic { vertical-align: -.2em; margin-right: 8px; }
 .py-fb-ok { color: var(--ok); } .py-fb-mal { color: var(--error); } .py-fb-aviso { color: var(--aviso); }
 .py-tiempo { flex: none; height: 12px; border-radius: 999px; background: #EFE7DA; overflow: hidden; max-width: 900px; width: 100%; margin: 0 auto; }
 .py-tiempo[hidden] { display: none; }
@@ -378,7 +379,8 @@ html:fullscreen .py-juego { height: calc(100dvh - 65px); }
   .py-wb-pista { grid-row: auto; }
   .py-wb-img { width: 150px; }
   .py-qz { grid-template-columns: 1fr; }
-  .py-final { flex-direction: column; text-align: center; }
+  .py-final { flex-direction: column; text-align: center; gap: 8px; }
+  .py-final-pip { width: 150px; }
   .py-final-txt { align-items: center; }
   .py-res-barras { width: 100%; }
   .py-res-barras li { grid-template-columns: 1fr auto; }
