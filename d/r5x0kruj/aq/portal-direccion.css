@@ -267,3 +267,14 @@ html.sin-animaciones .di-pulso { animation: none; }
 .di-tabla td .nombre, .di-tabla td .di-enlace.nombre { white-space: nowrap; }
 .di-mini-linea { margin: 0 auto; }
 .di-tabla td:first-child .neg { display: inline-block; min-width: 0; }
+.di [hidden], .pd .di-err[hidden] { display: none !important; }
+.di-err { flex-direction: row !important; }
+.di-tabla td:first-child { white-space: nowrap; }
+/* Dirección es desktop first: en tableta horizontal se mantienen las columnas */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .di .pp-rejilla { gap: 16px; }
+  .di .c-8 { grid-column: span 8; } .di .c-7 { grid-column: span 7; } .di .c-6 { grid-column: span 6; } .di .c-5 { grid-column: span 5; } .di .c-4 { grid-column: span 4; }
+  .di .pp-kpis { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+  .di .pp-kpi { padding: 12px 14px; }
+  .di-hb li { grid-template-columns: minmax(90px, 36%) 1fr 64px; gap: 8px; }
+}

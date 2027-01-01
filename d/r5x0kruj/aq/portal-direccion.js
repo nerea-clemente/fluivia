@@ -269,7 +269,7 @@
       var m = function (T) { var s = 0, n = 0; x[1].forEach(function (id) { var g = D.grupo(id); s += T[id] * g.alumnos; n += g.alumnos; }); return Math.round(s / n * 10) / 10; };
       return { et: x[0], v: m(MEDIA), v2: m(MEDIA_ANT) };
     });
-    var resHtml = P.barras(porEtapa, { max: 12, alto: 150, colores: ['#233D60', '#C9C3BA'], etiqueta: 'Nota media por etapa, segundo y primer trimestre' }) +
+    var resHtml = P.barras(porEtapa, { max: 10, alto: 150, colores: ['#233D60', '#C9C3BA'], etiqueta: 'Nota media por etapa, segundo y primer trimestre' }) +
       '<div class="fila-e mt-8">' + P.leyenda([['2.º trimestre', '#233D60'], ['1.er trimestre', '#C9C3BA']]) + '<span class="peq gris">Infantil: evaluación cualitativa</span></div>';
 
     // Registro y conexiones
@@ -385,7 +385,7 @@
       var ultima = x.coms[0];
       return '<tr><td><span class="nombre">' + esc(x.f.tutor) + '</span>' + (x.f.correo ? '<div class="peq gris">' + esc(x.f.correo) + '</div>' : '') + '</td><td>' + esc(hijosTxt(x.f)) + '</td>' +
         '<td>' + (x.acceso ? tag('Activo', 'ok') : tag('Invitación enviada', 'aviso')) + '</td>' +
-        '<td>' + (x.pend.length ? tag(x.pend.length + (x.dev ? ' devuelto' : ' pendiente'), x.dev ? 'error' : 'aviso') : tag('Al día', 'ok')) + '</td>' +
+        '<td>' + (x.pend.length ? tag(x.pend.length + (x.dev ? ' devuelto' : ' pendiente') + (x.pend.length > 1 ? 's' : ''), x.dev ? 'error' : 'aviso') : tag('Al día', 'ok')) + '</td>' +
         '<td>' + x.ren.map(function (r) { return tag((x.f.hijos.length > 1 ? D.alumno(r.alumno).corto + ': ' : '') + EST_REN[r.estado][0], EST_REN[r.estado][1]); }).join(' ') + '</td>' +
         '<td>' + (ultima ? esc(ultima.asunto) + '<div class="peq gris">' + esc(D.relativa(ultima.fecha)) + (x.noLeidas ? ' · ' + x.noLeidas + ' sin leer' : ' · leída') + '</div>' : '<span class="gris">Solo avisos generales</span>') + '</td>' +
         '<td><button type="button" class="pb pb-sec pb-peq" data-esc="' + x.f.id + '">' + I('send', 14) + 'Escribir</button></td></tr>';
@@ -485,7 +485,7 @@
 
   /* ================= Matrículas ================= */
   var MATR_RECIENTES = [
-    { nombre: 'Rubén Sala (hijo)', grupo: 'inf-b', fecha: '2027-03-03', origen: 'Recomendación' },
+    { nombre: 'Nico Sala Puig', grupo: 'inf-b', fecha: '2027-03-03', origen: 'Recomendación' },
     { nombre: 'Aina Puchol Ferrer', grupo: 'pri-st', fecha: '2027-02-22', origen: 'Web · preinscripción' },
     { nombre: 'Javier Monzó Ribes', grupo: 'ad-b1', fecha: '2027-02-15', origen: 'Web · prueba de nivel' },
     { nombre: 'Lucas Giménez Artal', grupo: 'eso-key', fecha: '2027-02-03', origen: 'Teléfono' },
@@ -499,15 +499,15 @@
     var lista = altas.concat(MATR_RECIENTES);
     var filas = lista.map(function (m) {
       var g = D.grupo(m.grupo);
-      return '<tr' + (m.demo ? ' class="di-nuevo"' : '') + '><td><span class="neg">' + esc(m.nombre) + '</span>' + (m.demo ? ' ' + tag('Alta de hoy', 'ok') : '') + '</td><td>' + esc(g.nombre) + '</td><td>' + esc(g.nivel) + '</td><td>' + esc(D.fecha(m.fecha)) + '</td><td>' + esc(m.origen) + '</td>' +
+      return '<tr' + (m.demo ? ' class="di-nuevo"' : '') + '><td><span class="neg">' + esc(m.nombre) + '</span>' + (m.demo ? ' ' + tag('Alta de hoy', 'ok') : '') + '</td><td>' + esc(g.nombre) + '</td><td>' + esc(g.nivel) + '</td><td>' + esc(D.fecha(m.fecha, 'corta')) + '</td><td>' + esc(m.origen) + '</td>' +
         '<td>' + (m.demo ? tag('Accesos enviados', 'ok') + ' ' + P.sim('Simulado') : tag('Completa', 'ok')) + '</td></tr>';
     });
     var barras = P.barras(MESES_CURSO.slice(0, 7).map(function (m, i) { return { et: m, v: k.nuevas[i], v2: NUEVAS_ANTERIOR[i] }; }), { alto: 160, colores: ['#233D60', '#C9C3BA'], etiqueta: 'Nuevas matrículas por mes' }) + '<div class="mt-8">' + P.leyenda([['2026–2027', '#233D60'], ['2025–2026', '#C9C3BA']]) + '</div>';
     var bajas = tabla(['Alumno', 'Grupo', 'Fecha', 'Motivo'], BAJAS.slice().reverse().map(function (b) { return '<tr><td>' + esc(b.nombre) + '</td><td>' + esc(gNom(b.grupo)) + '</td><td>' + esc(D.fecha(b.fecha, 'corta')) + '</td><td>' + esc(b.motivo) + '</td></tr>'; }));
     raizVista(el, P.cab('Matrículas', 'Curso ' + d.curso + ' · las matrículas nuevas llegan desde el CRM de captación', '<a class="pb pb-pri" href="#/captacion">' + I('inbox', 16) + 'Ir al CRM</a>') +
       P.kpis([{ t: 'Matrículas del curso', v: RENOVADAS_CURSO + k.totNuevas }, { t: 'Renovaciones de 2025–2026', v: RENOVADAS_CURSO }, { t: 'Nuevas', v: k.totNuevas, var: '+' + (k.totNuevas - k.antHastaMar) + ' que el curso pasado', tend: 'sube' }, { t: 'Bajas', v: BAJAS.length, var: fmt(Math.round(BAJAS.length / (RENOVADAS_CURSO + k.totNuevas) * 1000) / 10) + ' % de las matrículas' }, { t: 'Alumnos activos', v: k.activos }]) +
-      '<div class="pp-rejilla mt-24"><div class="c-7">' + P.panel('Últimas matrículas', tabla(['Alumno', 'Grupo', 'Nivel', 'Fecha', 'Origen', 'Alta en AQ Portal y AQ Learn'], filas), { sinPadding: true }) + '</div>' +
-      '<div class="c-5 pp-pila">' + P.panel('Nuevas matrículas por mes', barras) + P.panel('Bajas del curso', bajas, { sinPadding: true, sub: 'Motivo registrado por recepción' }) + '</div></div>');
+      '<div class="pp-rejilla mt-24"><div class="c-12">' + P.panel('Últimas matrículas', tabla(['Alumno', 'Grupo', 'Nivel', 'Fecha', 'Origen', 'Alta en AQ Portal y AQ Learn'], filas), { sinPadding: true, sub: 'Las altas confirmadas desde el CRM aparecen aquí con sus accesos' }) + '</div>' +
+      '<div class="c-5">' + P.panel('Nuevas matrículas por mes', barras) + '</div><div class="c-7">' + P.panel('Bajas del curso', bajas, { sinPadding: true, sub: 'Motivo registrado por recepción' }) + '</div></div>');
   });
 
   /* ================= CRM de captación ================= */
@@ -633,7 +633,7 @@
       ['Correo de bienvenida', 'Enviado a ' + l.contacto, true],
       ['Aviso a la profesora', pNom(g.profesor) + ' ve el alta en su grupo', true]
     ];
-    var dlg = P.dialogo('Alta completada', '<p>' + esc(l.nombre) + ' ya forma parte de <b>' + esc(g.nombre) + '</b>. Estos son los pasos del alta:</p><ol class="di-alta">' + pasos.map(function (p, i) { return '<li style="--i:' + i + '"><span class="ok">' + I('circle-check', 18) + '</span><div><b>' + esc(p[0]) + '</b><small>' + esc(p[1]) + '</small></div>' + (p[2] ? P.sim('Simulado') : '') + '</li>'; }).join('') + '</ol>' +
+    var dlg = P.dialogo('Alta completada', '<p>' + esc(nombreAlumno.charAt(0).toUpperCase() + nombreAlumno.slice(1)) + ' ya forma parte de <b>' + esc(g.nombre) + '</b>. Estos son los pasos del alta:</p><ol class="di-alta">' + pasos.map(function (p, i) { return '<li style="--i:' + i + '"><span class="ok">' + I('circle-check', 18) + '</span><div><b>' + esc(p[0]) + '</b><small>' + esc(p[1]) + '</small></div>' + (p[2] ? P.sim('Simulado') : '') + '</li>'; }).join('') + '</ol>' +
       P.msg('En la versión final, la cuenta se crea con autenticación real y permisos por rol, y la familia solo ve la información de sus hijos.', 'info'), [{ t: 'Ver matrículas', clase: 'pb-sec', accion: function () { P.ir('matriculas'); } }, { t: 'Volver al CRM', clase: 'pb-pri', accion: function () { repinta(); } }]);
     D.simulado('Correo de bienvenida con el acceso a AQ Portal y AQ Learn enviado a ' + l.contacto);
     return dlg;
@@ -641,7 +641,7 @@
   function nuevaSolicitud() {
     P.dialogo('Registrar solicitud', '<div class="di-2col"><div class="pf"><label for="ns-n">Nombre de contacto</label><input id="ns-n" required></div><div class="pf"><label for="ns-c">Teléfono o correo</label><input id="ns-c"></div></div>' +
       '<div class="di-2col"><div class="pf"><label for="ns-p">Para quién</label><input id="ns-p" placeholder="Su hija, 10 años"></div><div class="pf"><label for="ns-i">Interés</label><input id="ns-i" placeholder="Primaria · Flyers"></div></div>' +
-      '<div class="pf"><label for="ns-o">Origen</label><select id="ns-o"><option>Teléfono</option><option>Presencial</option><option>Recomendación</option></select></div><p class="pf err" id="ns-err" hidden>' + I('circle-alert', 13) + 'Escribe al menos el nombre y un contacto.</p>',
+      '<div class="pf"><label for="ns-o">Origen</label><select id="ns-o"><option>Teléfono</option><option>Presencial</option><option>Recomendación</option></select></div><p class="pf err di-err" id="ns-err" hidden>' + I('circle-alert', 13) + 'Escribe al menos el nombre y un contacto.</p>',
       [{ t: 'Cancelar', clase: 'pb-fant' }, { t: 'Guardar en el CRM', clase: 'pb-pri', accion: function (c, dlg) {
         var v = function (i) { return dlg.querySelector('#' + i).value.trim(); };
         if (!v('ns-n') || !v('ns-c')) { dlg.querySelector('#ns-err').hidden = false; return false; }
@@ -869,7 +869,7 @@
     var progs = I_.programas.map(function (p) { var sol = I_.solicitudes.filter(function (s) { return s.programa === p.id; }).length; return '<tr><td class="neg">' + esc(p.nombre) + '</td><td>' + esc(p.edad) + '</td><td>' + esc(p.fechas) + '</td><td class="di-col-ocup"><div class="fila"><span class="di-mini">' + P.barra(pct(p.ocupadas, p.plazas)) + '</span><span class="cifra">' + p.ocupadas + '/' + p.plazas + '</span></div></td><td class="num">' + (p.plazas - p.ocupadas) + '</td><td class="num">' + sol + '</td></tr>'; });
     var sols = I_.solicitudes.map(function (s) {
       var p = I_.programas.filter(function (x) { return x.id === s.programa; })[0];
-      return '<tr><td class="neg">' + esc(nom(s.alumno)) + '</td><td>' + esc(p.nombre) + '</td><td>' + tag(EST_ING[s.estado][0], EST_ING[s.estado][1]) + '</td><td><div class="di-docs">' + DOCS.map(function (x) { var ok = s.documentos[x[0]]; return '<button type="button" class="di-doc' + (ok ? ' ok' : '') + '" data-doc="' + s.id + '|' + x[0] + '" aria-pressed="' + ok + '" title="' + (ok ? 'Recibido' : 'Marcar como recibido') + '">' + I(ok ? 'circle-check' : 'circle', 14) + x[1] + '</button>'; }).join('') + '</div></td>' +
+      return '<tr><td class="neg">' + esc(nom(s.alumno)) + '</td><td>' + esc(p.nombre) + '</td><td>' + tag(EST_ING[s.estado][0], EST_ING[s.estado][1]) + '</td><td><div class="di-docs">' + DOCS.map(function (x) { var ok = s.documentos[x[0]]; return '<button type="button" class="di-doc' + (ok ? ' ok' : '') + '" data-doc="' + s.id + '|' + x[0] + '" aria-pressed="' + ok + '" title="' + (ok ? 'Recibido' : 'Marcar como recibido') + '">' + I(ok ? 'circle-check' : 'clock', 14) + x[1] + '</button>'; }).join('') + '</div></td>' +
         '<td>' + tag(s.pago.charAt(0).toUpperCase() + s.pago.slice(1), s.pago === 'no iniciado' ? 'neutro' : /pagad/.test(s.pago) ? 'ok' : 'aviso') + '</td><td><button type="button" class="pb pb-sec pb-peq" data-ingcom="' + s.id + '">' + I('send', 13) + 'Escribir</button></td></tr>';
     });
     var coms = d.comunicaciones.filter(function (c) { return c.tipo === 'inglaterra'; });
@@ -964,7 +964,7 @@
         '<div class="pf"><label for="cm-as">Asunto</label><input id="cm-as" value="' + esc(f.asunto || '') + '"></div>' +
         '<div class="pf"><label for="cm-tx">Mensaje</label><textarea id="cm-tx" rows="5">' + esc(f.texto || '') + '</textarea></div>' +
         '<div class="pf"><span class="et">Canal</span><div class="pp-seg" role="group" aria-label="Canal"><button type="button" data-canal="portal" aria-pressed="' + (f.canal !== 'ambos') + '">Solo AQ Portal</button><button type="button" data-canal="ambos" aria-pressed="' + (f.canal === 'ambos') + '">AQ Portal y correo</button></div></div>' +
-        '<p class="pf err" id="cm-err" hidden>' + I('circle-alert', 13) + 'Escribe el asunto y el mensaje.</p>' +
+        '<p class="pf err di-err" id="cm-err" hidden>' + I('circle-alert', 13) + 'Escribe el asunto y el mensaje.</p>' +
         '<div class="fila-e"><span>' + P.sim('El correo es simulado') + '</span><button type="submit" class="pb pb-pri">' + I('send', 15) + 'Enviar</button></div></form>') + '</div>' +
       '<div class="c-8">' + P.kpis([{ t: 'Enviadas este mes', v: d.comunicaciones.filter(function (c) { return c.fecha >= '2027-03-01'; }).length }, { t: 'Tasa de lectura', v: pct(ind.filter(function (c) { return c.leida; }).length, ind.length) + ' %', var: 'Mensajes individuales' }, { t: 'Sin leer', v: ind.filter(function (c) { return !c.leida; }).length }]) +
         '<div class="mt-16">' + P.panel('Historial', '<div class="pp-filtros">' + sel('f-tipo', [['', 'Todos los tipos']].concat(Object.keys(tipos).map(function (t) { return [t, tipos[t]]; })), fh.tipo, 'Tipo') + '<span class="di-total">' + hist.length + ' comunicaciones</span></div>' + tabla(['Fecha', 'Asunto', 'Para', 'Tipo', 'Estado'], filas), { sinPadding: true }) + '</div></div></div>');

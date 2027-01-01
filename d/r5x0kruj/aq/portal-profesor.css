@@ -9,7 +9,7 @@
 .pr-nota { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-bottom: 1px solid var(--aq-linea-2); font-size: 13px; color: var(--aq-gris); }
 .pr-error { color: var(--error); display: inline-flex; align-items: center; gap: 4px; }
 .pr-ok { color: var(--ok); display: inline-flex; align-items: center; gap: 4px; }
-.pr-recorte { max-width: 420px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-recorte { max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pr-cifra { font-size: 22px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 
 /* Etiqueta de nivel (B2, C1...) */
@@ -227,3 +227,5 @@
 }
 .pr-tabla td:not(:first-child) { white-space: nowrap; }
 .pr-tabla td .pr-recorte { white-space: nowrap; }
+.pr-tabla .pr-ir { display: inline-grid; width: 32px; height: 32px; color: var(--aq-gris); }
+.pr-tabla td.pr-wrap { white-space: normal; min-width: 150px; }

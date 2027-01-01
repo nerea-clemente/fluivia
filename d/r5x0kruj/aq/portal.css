@@ -231,3 +231,5 @@ body.portal { font-family: var(--f-portal); font-size: 14px; line-height: 1.5; c
   .pa-tabbar [aria-current="page"] { color: var(--aq-rojo); }
 }
 @media (min-width: 721px) { .pa-tabbar { display: none; } }
+[hidden] { display: none !important; }
+.portal .mt-8 { margin-top: 8px; } .portal .mt-16 { margin-top: 16px; } .portal .mt-24 { margin-top: 24px; }

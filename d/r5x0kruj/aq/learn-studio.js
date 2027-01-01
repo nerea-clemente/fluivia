@@ -36,7 +36,7 @@
     if (r.join(' ') === ws.join(' ') && ws.length > 1) r.reverse();
     return r;
   }
-  function yo(s) { s = String(s || '').replace(/(^|\s)i(?=[\s'’])/g, '$1I'); return s.charAt(0).toUpperCase() === s.charAt(0) ? s : s; }
+  function yo(s) { s = String(s || '').replace(/(^|\s)i(?=[\s'’])/g, '$1I'); return s; }
   function palabras(s) { return String(s || '').trim().split(/\s+/).filter(Boolean); }
   function sinProfesor(el) {
     el.innerHTML = '<div class="ts-aviso-rol lc"><span class="ts-aviso-ic">' + I('lock', 22) + '</span><div><h2>Teacher Studio es para el profesorado</h2>' +
@@ -421,7 +421,7 @@
       '<section class="ts-empezar" aria-label="Crear una actividad">' + inicio.map(function (x) {
         return '<a class="ts-empezar-it" href="#/' + x[0] + '"><span class="ts-empezar-ic">' + I(x[1], 20) + '</span><span><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + I('chevron-right', 16) + '</a>';
       }).join('') + '</section>' +
-      '<section class="ls"><div class="ls-cab"><div><h2>Tus actividades</h2><p>Las que has creado en Teacher Studio y las de la programación de tus grupos.</p></div></div>' +
+      '<section class="ls ts-ls"><div class="ls-cab"><div><h2>Tus actividades</h2><p>Las que has creado en Teacher Studio y las de la programación de tus grupos.</p></div></div>' +
       '<div class="ts-seg" role="group" aria-label="Filtrar por estado">' + [['todas', 'Todas'], ['borrador', 'Borradores'], ['publicada', 'Publicadas'], ['cerrada', 'Cerradas']].map(function (f) {
         return '<button type="button" data-filtro="' + f[0] + '" aria-pressed="' + (filtroMias === f[0]) + '">' + f[1] + ' <span>' + cuenta[f[0]] + '</span></button>';
       }).join('') + '</div>' +
@@ -708,7 +708,7 @@
 
     return '<article class="ts-q lc" id="ts-q-' + i + '" tabindex="-1" aria-label="Pregunta ' + (i + 1) + '">' +
       '<header class="ts-q-cab"><span class="ts-q-n">' + (i + 1) + '</span>' +
-        '<div class="ts-q-tipos" role="group" aria-label="Tipo de la pregunta ' + (i + 1) + '">' + ['multiple', 'hueco', 'verdadero', 'ordenar'].map(function (x) { return '<button type="button" data-q="' + i + '" data-tipo="' + x + '" aria-pressed="' + (x === t) + '" title="' + TIPOS[x].t + '">' + I(TIPOS[x].i, 15) + '<span>' + TIPOS[x].t + '</span></button>'; }).join('') + '</div>' +
+        '<div class="ts-q-tipos" role="group" aria-label="Tipo de la pregunta ' + (i + 1) + '">' + ['multiple', 'hueco', 'verdadero', 'ordenar'].map(function (x) { return '<button type="button" data-q="' + i + '" data-tipo="' + x + '" aria-pressed="' + (x === t) + '" title="' + TIPOS[x].t + '" aria-label="' + TIPOS[x].t + '">' + I(TIPOS[x].i, 15) + '<span>' + TIPOS[x].t + '</span></button>'; }).join('') + '</div>' +
         '<div class="ts-q-herr"><label class="ts-pts"><span>Puntos</span><input type="number" min="1" max="10" data-q="' + i + '" data-f="puntos" value="' + esc(q.puntos || 1) + '" aria-label="Puntos de la pregunta ' + (i + 1) + '"></label>' +
           '<button type="button" class="ts-ic-b" data-q="' + i + '" data-mover="-1" aria-label="Subir pregunta ' + (i + 1) + '"' + (i === 0 ? ' disabled' : '') + '>' + I('chevron-left', 16).replace('<svg', '<svg style="transform:rotate(90deg)"') + '</button>' +
           '<button type="button" class="ts-ic-b" data-q="' + i + '" data-mover="1" aria-label="Bajar pregunta ' + (i + 1) + '"' + (i === tot - 1 ? ' disabled' : '') + '>' + I('chevron-down', 16) + '</button>' +
@@ -995,7 +995,7 @@
     var errs = []; r.porQ.forEach(function (x) { Object.keys(x.mal).forEach(function (k) { errs.push({ q: x, r: k, n: x.mal[k] }); }); });
     errs.sort(function (x, y) { return y.n - x.n; });
     html += '<section class="lc lc-pad ts-res-b" aria-labelledby="ts-err-t"><h2 id="ts-err-t">Errores más frecuentes</h2>' + (errs.length ? '<ol class="ts-errs">' + errs.slice(0, 4).map(function (x) {
-      return '<li><span class="ts-errs-n">' + x.n + '×</span><div><p class="ts-errs-q">P' + (x.q.i + 1) + ' · ' + esc(x.q.q.enunciado) + '</p><p><span class="ts-mal">' + I('circle-x', 13) + esc(x.r) + '</span><span class="ts-bien">' + I('circle-check', 13) + esc(x.q.q.correctas[0]) + '</span></p></div></li>';
+      return '<li><span class="ts-errs-n">' + x.n + '×</span><div><p class="ts-errs-q">P' + (x.q.i + 1) + ' · ' + esc(x.q.q.enunciado) + '</p><p><span class="ts-mal">' + I('circle-x', 13) + esc(x.r) + '</span><span class="ts-bien">' + I('circle-check', 13) + esc(yo(x.q.q.correctas[0])) + '</span></p></div></li>';
     }).join('') + '</ol>' : '<p class="gris">' + (r.ents.length ? 'Nadie ha fallado ninguna pregunta.' : 'Aparecerán cuando lleguen las primeras entregas.') + '</p>') + '</section>';
     // Evolución
     html += '<section class="lc lc-pad ts-res-b" aria-labelledby="ts-evo-t"><h2 id="ts-evo-t">Evolución del grupo</h2>' + (evol.length && r.media != null ? '<ul class="ts-barras ts-evo">' + evol.map(function (x) {
@@ -1006,7 +1006,7 @@
     html += '</div>';
 
     // Individuales
-    html += '<section class="ls" aria-labelledby="ts-ind-t"><div class="ls-cab"><div><h2 id="ts-ind-t">Resultados individuales</h2><p>Se enlazan con la ficha de cada alumno en AQ Portal.</p></div>' + (pend.length ? '<button type="button" class="lb lb-sec lb-peq" id="ts-record">' + I('bell', 15) + 'Recordar a ' + plural(pend.length, 'pendiente', 'pendientes') + '</button>' : '') + '</div>' +
+    html += '<section class="ls ts-ls" aria-labelledby="ts-ind-t"><div class="ls-cab"><div><h2 id="ts-ind-t">Resultados individuales</h2><p>Se enlazan con la ficha de cada alumno en AQ Portal.</p></div>' + (pend.length ? '<button type="button" class="lb lb-sec lb-peq" id="ts-record">' + I('bell', 15) + 'Recordar a ' + plural(pend.length, 'pendiente', 'pendientes') + '</button>' : '') + '</div>' +
       '<div class="ts-tabla ts-tabla-ind lc" role="table" aria-label="Resultados individuales"><div class="ts-tr ts-th" role="row"><span role="columnheader">Alumno</span><span role="columnheader">Resultado</span><span role="columnheader">Intentos</span><span role="columnheader">Tiempo</span><span role="columnheader">' + (r.conceptos ? 'Conceptos con fallos' : 'Preguntas falladas') + '</span><span role="columnheader"><span class="sr-only">Ficha</span></span></div>' +
       r.als.slice().sort(function (x, y) { var ex = r.porAl[x.id], ey = r.porAl[y.id]; if (!!ex !== !!ey) return ex ? -1 : 1; if (ex && ex.fecha === HOY() && ey.fecha !== HOY()) return -1; if (ey && ey.fecha === HOY() && ex.fecha !== HOY()) return 1; return x.nombre < y.nombre ? -1 : 1; }).map(function (x) {
         var e = r.porAl[x.id]; var nueva = e && e.fecha === HOY();
@@ -1028,7 +1028,7 @@
 
     // Por pregunta
     if (r.porQ.length) {
-      html += '<section class="ls" aria-labelledby="ts-pq-t"><div class="ls-cab"><div><h2 id="ts-pq-t">Por pregunta</h2><p>Aciertos del grupo y respuesta incorrecta más repetida.</p></div></div><div class="ts-tabla ts-tabla-pq lc" role="table" aria-label="Resultados por pregunta"><div class="ts-tr ts-th" role="row"><span role="columnheader">Pregunta</span><span role="columnheader">Aciertos</span><span role="columnheader">Error más repetido</span></div>' +
+      html += '<section class="ls ts-ls" aria-labelledby="ts-pq-t"><div class="ls-cab"><div><h2 id="ts-pq-t">Por pregunta</h2><p>Aciertos del grupo y respuesta incorrecta más repetida.</p></div></div><div class="ts-tabla ts-tabla-pq lc" role="table" aria-label="Resultados por pregunta"><div class="ts-tr ts-th" role="row"><span role="columnheader">Pregunta</span><span role="columnheader">Aciertos</span><span role="columnheader">Error más repetido</span></div>' +
         r.porQ.map(function (x) {
           return '<div class="ts-tr" role="row"><span role="cell" class="ts-td-q"><span class="ts-q-n">' + (x.i + 1) + '</span><span><b>' + esc(x.q.enunciado) + '</b><small class="gris">' + (x.q.concepto ? esc(AQD.CONCEPTOS_COND[x.q.concepto]) + ' · ' : '') + esc((TIPOS[x.q.tipo] || { t: 'Transformación' }).t) + '</small></span></span>' +
             '<span role="cell">' + (x.pct == null ? '<span class="gris">–</span>' : '<span class="ts-mini"><span><b>' + x.ok + '/' + x.n + '</b></span>' + AQL.barra(x.pct, x.pct < 60 ? null : 'reading') + '<span class="peq' + (x.pct < 60 ? ' ts-bajo' : ' gris') + '">' + (x.pct < 60 ? I('triangle-alert', 12) : '') + pct(x.pct) + '</span></span>') + '</span>' +

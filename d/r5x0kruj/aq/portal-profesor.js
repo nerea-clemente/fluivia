@@ -151,13 +151,13 @@
 
     var filasEnt = ents.slice(0, 5).map(function (e) {
       var al = AQD.alumno(e.alumno), act = AQD.actividad(e.actividad), p = pctEnt(e), esL = e.alumno === 'lucia' && e.actividad === 'act-cond';
-      return '<tr' + (esL ? ' class="pr-nueva"' : '') + '><td><span class="nombre">' + P.avatar(al, 'av-peq') + esc(al.nombre) + '</span></td><td>' + esc(tituloAct(act)) + ' <span class="gris peq">· ' + esc(AQD.grupo(al.grupo).nombre) + '</span></td>' +
+      return '<tr' + (esL ? ' class="pr-nueva"' : '') + '><td><span class="nombre">' + P.avatar(al, 'av-peq') + esc(al.nombre) + '</span></td><td>' + esc(tituloAct(act)) + '</td>' +
         '<td class="num"><b>' + e.aciertos + '/' + e.total + '</b> <span class="gris">' + p + ' %</span></td><td>' + esc(AQD.relativa(e.fecha || hoy())) + '</td>' +
         '<td>' + ((e.fecha || '') >= suma(hoy(), -1) ? P.tag('Nueva', 'info') : P.tag('Vista', 'neutro')) + '</td>' +
-        '<td class="num"><a class="pr-enlace" href="learn.html#/studio/resultados/' + esc(e.actividad) + '">Resultados' + I('external-link', 13) + '</a></td></tr>';
+        '<td class="num"><a class="pr-enlace" href="learn.html#/studio/resultados/' + esc(e.actividad) + '" aria-label="Ver resultados de ' + esc(tituloAct(act)) + ' en Teacher Studio">Ver ' + I('external-link', 13) + '</a></td></tr>';
     });
     var avisoLucia = '';
-    if (luciaMia && lucia) avisoLucia = '<div class="pr-destacado" role="status">' + I('circle-check', 18) + '<div><b>Lucía Martínez ha completado Conditionals Revision</b><p>' + lucia.aciertos + ' de ' + lucia.total + ' aciertos (' + pctEnt(lucia) + ' %). El resultado ya está en el seguimiento del grupo y en su ficha. La familia no recibe aviso de cada ejercicio.</p></div><a class="pb pb-osc pb-peq" href="learn.html#/studio/resultados/act-cond">Ver resultados' + I('external-link', 13) + '</a></div>';
+    if (luciaMia && lucia) avisoLucia = '<div class="pr-destacado" role="status">' + I('circle-check', 18) + '<div><b>Lucía Martínez ha completado Conditionals Revision</b><p>' + lucia.aciertos + ' de ' + lucia.total + ' aciertos (' + pctEnt(lucia) + ' %). El resultado ya está en el seguimiento del grupo y en su ficha. La familia no recibe aviso de cada ejercicio.</p></div><a class="pb pb-osc pb-peq" href="learn.html#/studio/resultados/act-cond">Ver resultados ' + I('external-link', 13) + '</a></div>';
     else if (luciaMia) avisoLucia = '<p class="pr-nota">' + I('clock', 14) + 'Sin entregar Conditionals Revision: Lucía Martínez y Paula Torres (entrega el jueves 11).</p>';
 
     var acts = misActividades().filter(function (a) { return a.estado !== 'cerrada'; }).sort(function (a, b) { return (a.entrega || '') < (b.entrega || '') ? -1 : 1; });
@@ -178,7 +178,7 @@
       '<div class="pp-rejilla mt-24"><div class="c-8 pp-pila">' +
       P.panel('Clases de hoy', clases, { sinPadding: true, sub: esc(AQD.fecha(hoy(), 'larga')) }) +
       P.panel('Entregas recientes', avisoLucia + (filasEnt.length ? tabla(['Alumno', 'Actividad', ['Resultado', 'num'], 'Fecha', 'Estado', ''], filasEnt) : P.vacio('Sin entregas todavía', 'Cuando tus alumnos completen actividades de AQ Learn aparecerán aquí.', 'inbox')), { sinPadding: true, sub: 'Actividades de AQ Learn corregidas automáticamente', accion: '<a href="#/rendimiento">Rendimiento</a>' }) +
-      P.panel('Actividades programadas', filasAct.length ? tabla(['Actividad', 'Grupo', 'Entrega', ['Entregas', 'num'], 'Estado'], filasAct) : P.vacio('No hay actividades abiertas', 'Crea una desde Teacher Studio.', 'square-pen'), { sinPadding: true, accion: '<a href="learn.html#/studio">Teacher Studio' + I('external-link', 13) + '</a>' }) +
+      P.panel('Actividades programadas', filasAct.length ? tabla(['Actividad', 'Grupo', 'Entrega', ['Entregas', 'num'], 'Estado'], filasAct) : P.vacio('No hay actividades abiertas', 'Crea una desde Teacher Studio.', 'square-pen'), { sinPadding: true, accion: '<a href="learn.html#/studio">Teacher Studio ' + I('external-link', 13) + '</a>' }) +
       '</div><div class="c-4 pp-pila">' +
       P.panel('Mis grupos', '<ul class="pp-lista">' + gs.map(function (g) { return '<li><span class="pr-nivel">' + esc(g.nivel) + '</span><div><a class="neg pr-sin" href="#/grupos/' + g.id + '">' + esc(g.nombre) + '</a><div class="meta">' + alumnosDe(g.id).length + ' alumnos · ' + esc(AQD.horarioTexto(g)) + '</div></div></li>'; }).join('') + '</ul>', { sinPadding: true, accion: '<a href="#/grupos">Ver grupos</a>' }) +
       lateral + '</div></div>';
@@ -194,11 +194,11 @@
     var filas = gs.map(function (g) {
       var pc = AQD.proximaClase(g.id), n = alumnosDe(g.id).length, as = asistenciaGrupo(g.id);
       return '<tr><td><a class="nombre pr-sin" href="#/grupos/' + g.id + '"><span class="pr-nivel">' + esc(g.nivel) + '</span>' + esc(g.nombre) + '</a><div class="gris peq" style="margin-left:46px">' + esc(g.etapa) + ' · ' + esc(g.edad) + '</div></td>' +
-        '<td>' + esc(AQD.horarioTexto(g)) + '</td><td>' + esc(g.aula) + '</td><td class="num">' + n + '/' + g.capacidad + '</td><td class="num">' + (as == null ? '—' : as + ' %') + '</td><td>' + esc(g.examen || 'Sin examen') + '</td>' +
-        '<td>' + (pc ? esc(pc.fecha === hoy() ? 'Hoy, ' + pc.ini : AQD.fecha(pc.fecha, 'dia') + ', ' + pc.ini) : '—') + '</td><td class="num"><a class="pb pb-sec pb-peq" href="#/grupos/' + g.id + '">Ver grupo</a></td></tr>';
+        '<td class="pr-wrap">' + esc(AQD.horarioTexto(g)) + '<div class="gris peq">' + esc(g.aula) + '</div></td><td class="num">' + n + '/' + g.capacidad + '</td><td class="num">' + (as == null ? '—' : as + ' %') + '</td><td class="pr-wrap">' + esc(g.examen || 'Sin examen') + '</td>' +
+        '<td>' + (pc ? esc(pc.fecha === hoy() ? 'Hoy, ' + pc.ini : AQD.fecha(pc.fecha, 'dia') + ', ' + pc.ini) : '—') + '</td><td class="num"><a class="pa-icono pr-ir" href="#/grupos/' + g.id + '" aria-label="Ver ' + esc(g.nombre) + '">' + I('chevron-right', 16) + '</a></td></tr>';
     });
     el.innerHTML = P.cab('Mis grupos', 'Curso ' + AQD.d.curso + ' · ' + gs.length + ' grupos asignados') +
-      P.panel('', tabla(['Grupo', 'Horario', 'Aula', ['Alumnos', 'num'], ['Asistencia', 'num'], 'Examen objetivo', 'Próxima clase', ''], filas), { sinPadding: true }) +
+      P.panel('', tabla(['Grupo', 'Horario y aula', ['Alumnos', 'num'], ['Asistencia', 'num'], 'Examen objetivo', 'Próxima clase', ''], filas), { sinPadding: true }) +
       '<div class="mt-24"></div>' +
       P.panel('Buscar alumno', '<div class="pp-filtros"><label class="pr-buscar">' + I('search', 16) + '<input type="search" id="pr-busca" placeholder="Nombre del alumno" aria-label="Buscar alumno en tus grupos" value="' + esc(busca) + '"></label></div><div id="pr-res" aria-live="polite"></div>', { sinPadding: true, sub: 'Solo alumnos de tus grupos' });
     var inp = el.querySelector('#pr-busca'), res = el.querySelector('#pr-res');
@@ -225,10 +225,10 @@
         '<td class="num">' + (as.pct == null ? '—' : as.pct + ' %') + '</td><td class="num">' + num(m, 1) + '</td>' +
         (cond ? '<td>' + (e ? '<b>' + e.aciertos + '/' + e.total + '</b>' : P.tag('Pendiente', 'aviso')) + '</td>' : '') +
         (g.examen && AQD.d.prepCambridge.length && gid === 'b2a' ? '<td class="num">' + (pr ? mediaPartes(pr.partes) : '—') + '</td>' : '') +
-        '<td>' + (alerta ? P.tag('Seguimiento', 'aviso') : P.tag('Al día', 'ok')) + '</td><td class="num"><a class="pb pb-sec pb-peq" href="#/grupos/' + gid + '/alumno/' + a.id + '">Ficha</a></td></tr>';
+        '<td>' + (alerta ? P.tag('Seguimiento', 'aviso') : P.tag('Al día', 'ok')) + '</td><td class="num"><a class="pa-icono pr-ir" href="#/grupos/' + gid + '/alumno/' + a.id + '" aria-label="Ficha de ' + esc(a.corto) + '">' + I('chevron-right', 16) + '</a></td></tr>';
     });
     var cab = ['Alumno', ['Edad', 'num'], ['Asistencia', 'num'], ['Media 2.º trim.', 'num']];
-    if (cond) cab.push('Conditionals'); if (gid === 'b2a') cab.push(['Práctica Cambridge', 'num']); cab.push('Estado', '');
+    if (cond) cab.push('Conditionals'); if (gid === 'b2a') cab.push(['Cambridge', 'num']); cab.push('Estado', '');
     var filasAct = acts.map(function (a) {
       var n = a.tipo === 'Writing' ? AQD.d.writings.filter(function (w) { return w.actividad === a.id; }).length : AQD.entregasDe(a.id).length;
       var m = media(AQD.entregasDe(a.id).map(pctEnt));
@@ -241,7 +241,7 @@
       '<div class="mt-24"></div>' +
       P.panel('Alumnos', als.length ? tabla(cab, filas) : P.vacio('Sin alumnos', 'Este grupo no tiene alumnos matriculados.', 'users'), { sinPadding: true, sub: 'Pulsa en un alumno para ver su ficha' }) +
       '<div class="mt-24"></div>' +
-      P.panel('Actividades del grupo', acts.length ? tabla(['Actividad', 'Entrega', ['Entregas', 'num'], ['Media', 'num'], 'Estado'], filasAct) : P.vacio('Sin actividades', 'Crea y asigna una desde Teacher Studio.', 'square-pen'), { sinPadding: true, accion: '<a href="learn.html#/studio/nueva">Crear actividad' + I('external-link', 13) + '</a>' });
+      P.panel('Actividades del grupo', acts.length ? tabla(['Actividad', 'Entrega', ['Entregas', 'num'], ['Media', 'num'], 'Estado'], filasAct) : P.vacio('Sin actividades', 'Crea y asigna una desde Teacher Studio.', 'square-pen'), { sinPadding: true, accion: '<a href="learn.html#/studio/nueva">Crear actividad ' + I('external-link', 13) + '</a>' });
   }
 
   function ficha(el, gid, aid) {
@@ -669,7 +669,7 @@
         return '<li class="pr-abierta" style="align-items:flex-start">' + P.avatar(al, 'av-peq') + '<div style="min-width:0"><b class="neg">' + esc(al.nombre) + '</b><div class="meta" lang="en">' + esc(x.q.enunciado) + (x.q.pista ? ' · ' + esc(x.q.pista) : '') + '</div>' +
           '<div class="pr-resp"><span><small>Respuesta</small><b lang="en">' + esc(x.e.respuestas[x.q.id]) + '</b></span><span><small>Esperada</small><b lang="en">' + esc(x.q.correctas[0].replace(/\bi\b/g, 'I')) + '</b></span></div></div>' +
           '<div class="der">' + (x.rev ? (x.rev === 'aceptada' ? P.tag('Aceptada', 'ok') : P.tag('Incorrecta', 'neutro')) : '<button type="button" class="pb pb-sec pb-peq" data-e="' + x.e.id + '" data-q="' + x.q.id + '" data-r="mantenida">Incorrecta</button><button type="button" class="pb pb-osc pb-peq" data-e="' + x.e.id + '" data-q="' + x.q.id + '" data-r="aceptada">Aceptar</button>') + '</div></li>';
-      }).join('') + '</ul>' : P.vacio('Nada por revisar', '', 'circle-check'), { sinPadding: true, accion: '<a href="learn.html#/studio/resultados/act-cond">Resultados' + I('external-link', 13) + '</a>' });
+      }).join('') + '</ul>' : P.vacio('Nada por revisar', '', 'circle-check'), { sinPadding: true, accion: '<a href="learn.html#/studio/resultados/act-cond">Resultados ' + I('external-link', 13) + '</a>' });
     el.onclick = function (ev) {
       var b = ev.target.closest('[data-r]'); if (!b) return;
       AQD.guardar(function (d) {

@@ -151,6 +151,8 @@
 .ts-q-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--aq-oxford); color: #fff; font-size: 13px; font-weight: 800; flex: none; }
 .ts-q-tipos { display: flex; gap: 2px; padding: 3px; background: #EFEBE4; border-radius: var(--r); }
 .ts-q-tipos button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 8px; border: 0; background: none; border-radius: 6px; font-size: 12.5px; font-weight: 650; color: var(--aq-tinta-2); }
+.ts-q-tipos button:not([aria-pressed="true"]) span { display: none; }
+.ts-q-tipos button:not([aria-pressed="true"]) { padding: 0 11px; }
 .ts-q-tipos button[aria-pressed="true"] { background: #fff; color: var(--aq-oxford); box-shadow: var(--sombra-1); }
 .ts-q-herr { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .ts-pts { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 650; color: var(--aq-gris); margin-right: 6px; }
@@ -413,14 +415,11 @@ button.ts-chip-f { padding-right: 8px; }
   .ts-tabla-ind .ts-td-acc .ts-enlace { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r); }
   .ts-tabla-ind .ts-td-acc .ts-enlace:hover { background: var(--aq-oxford-suave); }
 }
-@media (max-width: 1380px) { .ts-q-tipos button span { display: none; } .ts-q-tipos button { padding: 0 11px; } }
 @media (max-width: 1100px) {
   .ts-empezar { grid-template-columns: repeat(2, 1fr); }
   .ts-plantillas { grid-template-columns: repeat(2, 1fr); }
   .ts-ed-cuerpo { grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; }
   .ts-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ts-q-tipos button span { display: none; }
-  .ts-q-tipos button { padding: 0 11px; }
   .ts-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ts-res-grid > section:last-child { grid-column: 1 / -1; }
   .ts-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -488,6 +487,8 @@ button.ts-chip-f { padding-right: 8px; }
   .ts-tabla-ind .ts-td-acc .ts-enlace { font-size: 13px; width: auto; height: auto; display: inline-flex; gap: 6px; }
   .ts-tabla-ind .ts-td-acc .ts-enlace .ic { width: 14px; height: 14px; }
   .ts-chips:empty { display: none; }
+  .ts-ls .ls-cab { flex-wrap: wrap; align-items: flex-start; }
+  .ts-tabla-ind .ts-tr > span:nth-child(2) { grid-column: 1 / -1; }
 }
 @media (max-width: 420px) {
   .ts-q-tipos { width: 100%; justify-content: space-between; }

@@ -350,7 +350,7 @@
       if (peor) out.push({ comp: 'grammar', t: 'Repasa el ' + AQD.CONCEPTOS_COND[peor].toLowerCase(), por: 'En Conditionals Revision fallaste ' + fallos[peor] + (fallos[peor] === 1 ? ' pregunta' : ' preguntas') + ' de este tipo. La ficha de conditionals lo explica con ejemplos.', href: '#/biblioteca/rc-cond', cta: 'Abrir la ficha' });
       else out.push({ comp: 'pronunciation', t: 'Weak forms: would have', por: 'Has acertado todo en Conditionals Revision. Ahora puedes trabajar cómo se pronuncia “would have” en la conversación.', href: '#/practice/pronunciation', cta: 'Ver ejercicio' });
     } else if (AQD.actividad('act-cond') && AQD.actividadesDeAlumno(al).some(function (a) { return a.id === 'act-cond'; })) {
-      out.push({ comp: 'grammar', t: 'Conditionals Revision', por: prof + ' la ha asignado para ' + AQD.relativa(AQD.actividad('act-cond').entrega) + ' y recomienda repasar el third conditional antes del simulacro de marzo.', href: '#/actividad/act-cond', cta: 'Empezar' });
+      out.push({ comp: 'grammar', t: 'Conditionals: ficha de repaso', por: prof + ' recomienda repasar el third conditional antes del simulacro de marzo. Échale un vistazo antes de hacer Conditionals Revision.', href: '#/biblioteca/rc-cond', cta: 'Abrir la ficha' });
     }
     var sims = AQD.d.simulacros.filter(function (s) { return s.alumno === al; }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
     if (sims[0]) {
@@ -387,6 +387,7 @@
       '<p class="la-sub">' + (prox ? 'Tu próxima clase con ' + esc(prof) + ' es ' + esc(AQD.relativa(prox.fecha)) + ' a las ' + esc(prox.ini) + '.' : '') + '</p></div></header>';
     h += '<a class="la-inf-play" href="#/play"><span class="la-inf-play-ilu">' + (mascota || ILU.play) + '</span><span class="la-inf-play-txt"><small>AQ Play</small><b>Let\u2019s play</b><span>Juegos con las palabras de clase</span></span><span class="la-inf-play-go">' + I('play', 26) + '</span></a>';
     var tareas = acts.filter(function (x) { return x.s.k !== 'cerrada'; });
+    h += '<div class="la-inf-g">';
     if (tareas.length) {
       h += '<section class="ls"><h2 class="la-inf-h2">Tarea de ' + esc(prof) + '</h2><div class="la-inf-tareas">' + tareas.map(function (x) {
         var a = x.a, cc = AQL.COMP[a.competencia] || { i: 'star' };
@@ -396,7 +397,7 @@
     h += '<section class="ls"><h2 class="la-inf-h2">Practica en casa</h2><div class="la-inf-tareas">' + ['pr-animals', 'pr-food'].map(function (id) {
       var c = itemCat(id), r = hechas.filter(function (p) { return p.id === id; }).pop();
       return '<a class="la-inf-t franja-' + c.comp + '" href="#/actividad/' + id + '"><span class="la-inf-t-ic">' + I(id === 'pr-food' ? 'circle-check' : 'book-a', 30) + '</span><b>' + esc(c.t) + '</b><span class="gris">' + c.n + ' preguntas · ' + c.min + ' min</span>' + (r ? AQL.tag('Hecho · ' + r.aciertos + '/' + r.total, 'ok') : AQL.tag('Nuevo', 'info', 'sparkles')) + '</a>';
-    }).join('') + '</div></section>';
+    }).join('') + '</div></section></div>';
     el.innerHTML = h + '</div>';
   }
 
@@ -454,7 +455,7 @@
         var x = AQL.COMP[c.comp], asig = asignadas.indexOf(c.id) > -1, s = null, a = AQD.actividad(c.id);
         if (asig && a) s = estadoAct(a, alumnoId());
         var prev = (AQD.d.practicaLearn || []).filter(function (p) { return p.id === c.id && p.alumno === alumnoId(); }).pop();
-        var estado = s ? AQL.tag(s.t, s.est, s.ic) : prev ? AQL.tag('Hecho · ' + prev.aciertos + '/' + prev.total, 'ok') : !c.jugable ? AQL.tag('Vista previa', '', 'eye') : '';
+        var estado = s ? AQL.tag(s.t, s.est, s.ic) : prev ? AQL.tag('Hecho · ' + prev.aciertos + '/' + prev.total, 'ok') : !c.jugable ? AQL.tag('Vista previa', '', 'eye') : AQL.tag('Disponible', 'info', 'play');
         var href = c.jugable ? '#/' + (c.ruta || 'actividad/' + c.id) : '#/practice';
         return '<li class="la-ej franja-' + c.comp + '"><a href="' + href + '"' + (c.jugable ? '' : ' data-prev="' + c.id + '" role="button"') + '>' +
           '<span class="la-ej-cab"><span class="la-ej-ic">' + I(x.i, 20) + '</span><span class="la-ej-niv">' + esc(c.nivel) + '</span></span>' +
@@ -522,7 +523,7 @@
       P = { id: id, alumno: alumnoId(), f: f, i: 0, resp: {}, primer: {}, fin: {}, reintento: {}, t0: Date.now(), terminado: false, revision: false };
       var e = AQD.entregaDe(id, alumnoId());
       if (e && !prevCurso) { P.terminado = true; P.soloResumen = true; P.entrega = e; }
-      if (prevCurso && prevCurso.primer) { P.primer = prevCurso.primer; P.fin = prevCurso.fin || {}; P.resp = prevCurso.resp || {}; P.i = Math.min(prevCurso.i || 0, f.preguntas.length - 1); }
+      if (prevCurso && prevCurso.primer) { P.primer = prevCurso.primer; P.primerResp = prevCurso.primerResp || {}; P.fin = prevCurso.fin || {}; P.resp = prevCurso.resp || {}; P.i = Math.min(prevCurso.i || 0, f.preguntas.length - 1); }
     }
     P.f = f; P.el = el;
     pintaPlayer();
@@ -530,7 +531,7 @@
 
   function guardaCurso() {
     var hechas = Object.keys(P.fin).length, tot = P.f.preguntas.length, k = claveCurso(P.id);
-    AQD.guardar(function (d) { d.learnEnCurso = d.learnEnCurso || {}; d.learnEnCurso[k] = { hechas: hechas, total: tot, i: P.i, primer: P.primer, fin: P.fin, resp: P.resp }; }, 'learn-progreso');
+    AQD.guardar(function (d) { d.learnEnCurso = d.learnEnCurso || {}; d.learnEnCurso[k] = { hechas: hechas, total: tot, i: P.i, primer: P.primer, primerResp: P.primerResp || {}, fin: P.fin, resp: P.resp }; }, 'learn-progreso');
   }
 
   function instruccion(q, f) {
@@ -556,7 +557,7 @@
       '<div class="la-pl-tit"><b>' + esc(f.titulo) + '</b><span>' + esc((AQL.COMP[f.comp] || {}).t || '') + ' · ' + esc(f.nivel || '') + '</span></div>' +
       '<div class="la-pl-prog"><span class="la-pl-num">Pregunta ' + (P.i + 1) + ' de ' + n + '</span><div class="la-pl-barra" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + hechas + '"><i style="width:' + (hechas / n * 100) + '%"></i></div></div></header>';
     h += '<main class="la-pl-cuerpo"><div class="la-pl-col">';
-    h += '<div class="la-pl-instr"><span class="la-pl-qn">' + (P.i + 1) + '</span><p lang="en-GB">' + esc(instruccion(q, f)) + '</p><button type="button" class="la-pl-oir" id="la-oir" aria-label="Escuchar la frase">' + I('volume-2', 18) + '<span>Escuchar</span></button></div>';
+    h += '<div class="la-pl-instr"><span class="la-pl-qn">' + (P.i + 1) + '</span><p lang="en-GB">' + esc(instruccion(q, f)) + '</p><button type="button" class="la-pl-oir' + (q.audio && q.audio.texto ? ' la-pl-oir-a' : '') + '" id="la-oir" aria-label="' + (q.audio && q.audio.texto ? 'Escuchar el audio' : 'Escuchar la frase') + '">' + I('volume-2', 18) + '<span>' + (q.audio && q.audio.texto ? 'Escuchar el audio' : 'Escuchar') + '</span></button></div>';
     h += pregunta(q, estado);
     h += '<div class="la-pl-fb" id="la-fb" aria-live="polite">' + feedback(q, estado) + '</div>';
     h += '</div></main>';
@@ -578,6 +579,7 @@
   }
   function pregunta(q, estado) {
     var bloq = estado === 'ok' || estado === 'mal' || estado === 'mal1', r = P.resp[q.id], h = '<div class="la-pl-q" lang="en-GB">';
+    if (q.imagen && /^(data:image\/|img\/)/.test(q.imagen)) h += '<img class="la-pl-img" src="' + esc(q.imagen) + '" alt="' + esc(q.imagenAlt || '') + '">';
     if (q.tipo === 'multiple' || q.tipo === 'verdadero') {
       var ops = q.opciones && q.opciones.length ? q.opciones : ['True', 'False'];
       h += '<p class="la-pl-enun">' + esc(q.enunciado).replace('___', '<span class="la-raya">' + (r && q.enunciado.indexOf('___') > -1 && ops.length > 2 ? esc(r) : '\u00A0') + '</span>') + '</p>';
@@ -626,7 +628,7 @@
     var el = P.el;
     $('#la-salir').onclick = salirPlayer;
     $('#la-oir').onclick = function () {
-      var t = q.tipo === 'transformacion' ? q.enunciado : q.enunciado.replace(/___/g, ' blank ').replace(/\(([^)]+)\)/, '');
+      var t = q.audio && q.audio.texto ? q.audio.texto : q.tipo === 'transformacion' ? q.enunciado : q.enunciado.replace(/___/g, ' blank ').replace(/\(([^)]+)\)/, '');
       if (!habla(t)) AQD.simulado('Este navegador no puede leer el texto en voz alta.');
     };
     $$('[data-ir]', el).forEach(function (b) { b.onclick = function () { P.i = +b.dataset.ir; pintaPlayer(); }; });
@@ -651,11 +653,20 @@
   }
   function comprobar(q) {
     var ok = esCorrecta(q, P.resp[q.id]);
-    if (!(q.id in P.primer) || P.primer[q.id] === undefined) P.primer[q.id] = ok;
+    if (ok && q.tipo === 'transformacion' && typeof P.resp[q.id] === 'string') P.resp[q.id] = soloHueco(q, P.resp[q.id]);
+    P.primerResp = P.primerResp || {};
+    if (!(q.id in P.primer) || P.primer[q.id] === undefined) { P.primer[q.id] = ok; P.primerResp[q.id] = textoResp(q, P.resp[q.id]); }
     if (ok) P.fin[q.id] = 'ok';
     else if (P.reintento[q.id]) P.fin[q.id] = 'mal';
     guardaCurso();
     pintaPlayer();
+  }
+  function soloHueco(q, raw) {
+    var pp = partesPista(q.pista), t = raw.trim(), pre = pp.pre.toLowerCase(), post = pp.post.toLowerCase().replace(/[.!?]+$/, '');
+    if (pre && t.toLowerCase().indexOf(pre + ' ') === 0) t = t.slice(pre.length).trim();
+    var sin = t.replace(/[.!?]+$/, '');
+    if (post && sin.toLowerCase().slice(-post.length) === post) t = sin.slice(0, sin.length - post.length).trim();
+    return t;
   }
   function siguiente() {
     var n = P.f.preguntas.length;
@@ -678,7 +689,7 @@
 
   function terminar() {
     var f = P.f, al = alumnoId(), resultados = {}, respuestas = {}, aciertos = 0;
-    f.preguntas.forEach(function (q) { resultados[q.id] = !!P.primer[q.id]; if (resultados[q.id]) aciertos++; respuestas[q.id] = textoResp(q, P.resp[q.id]); });
+    f.preguntas.forEach(function (q) { resultados[q.id] = !!P.primer[q.id]; if (resultados[q.id]) aciertos++; respuestas[q.id] = String((P.primerResp && q.id in P.primerResp) ? P.primerResp[q.id] : textoResp(q, P.resp[q.id])).trim(); });
     var minutos = Math.max(1, Math.round((Date.now() - P.t0) / 60000));
     var total = f.preguntas.length, k = claveCurso(f.id);
     var alumno = AQD.alumno(al), nombre = yo().nombre || (alumno && alumno.nombre);
@@ -723,9 +734,9 @@
     }).join('') + '</ul></section>';
     h += '<div class="la-res-acc"><a class="lb lb-pri lb-gr" href="#/inicio">Volver a AQ Learn</a><button type="button" class="lb lb-sec lb-gr" id="la-repetir">' + I('rotate-ccw', 18) + 'Repetir la actividad</button></div>';
     h += '<section class="la-res-rev"><h2>Revisa tus respuestas</h2><ol>' + f.preguntas.map(function (q, k) {
-      var okq = e.resultados[q.id], r = e.respuestas ? e.respuestas[q.id] : '';
-      return '<li class="' + (okq ? 'ok' : 'mal') + '"><details' + (okq ? '' : ' open') + '><summary><span class="la-rev-ic">' + (okq ? I('circle-check', 18) : I('circle-x', 18)) + '<span class="sr-only">' + (okq ? 'Correcta' : 'Incorrecta') + '</span></span><span class="la-rev-n">' + (k + 1) + '</span><span class="la-rev-e" lang="en-GB">' + esc(q.tipo === 'transformacion' ? q.pista : q.enunciado) + '</span>' + I('chevron-down', 16) + '</summary>' +
-        '<div class="la-rev-d" lang="en-GB"><p><span class="gris" lang="es">Tu respuesta:</span> ' + (r ? esc(r) : '<i lang="es">sin responder</i>') + '</p>' + (okq ? '' : '<p><span class="gris" lang="es">Correcta:</span> <b>' + esc(q.correctas[0]) + '</b></p>') + '<p class="gris">' + esc(q.explicacion || '') + '</p></div></details></li>';
+      var okq = e.resultados[q.id], r = e.respuestas ? e.respuestas[q.id] : '', corr = !okq && P.fin && P.fin[q.id] === 'ok';
+      return '<li class="' + (okq ? 'ok' : corr ? 'corr' : 'mal') + '"><details' + (okq ? '' : ' open') + '><summary><span class="la-rev-ic">' + (okq ? I('circle-check', 18) : corr ? I('rotate-ccw', 18) : I('circle-x', 18)) + '<span class="sr-only">' + (okq ? 'Correcta' : corr ? 'Corregida en el segundo intento' : 'Incorrecta') + '</span></span><span class="la-rev-n">' + (k + 1) + '</span><span class="la-rev-e" lang="en-GB">' + esc(q.tipo === 'transformacion' ? q.pista : q.enunciado) + '</span>' + I('chevron-down', 16) + '</summary>' +
+        '<div class="la-rev-d" lang="en-GB">' + (corr ? '<p class="la-rev-corr" lang="es">' + I('rotate-ccw', 14) + 'La corregiste en el segundo intento. Cuenta como fallo a la primera.</p>' : '') + '<p><span class="gris" lang="es">' + (okq ? 'Tu respuesta:' : 'Primer intento:') + '</span> ' + (r ? esc(r) : '<i lang="es">sin responder</i>') + '</p>' + (okq ? '' : '<p><span class="gris" lang="es">Correcta:</span> <b>' + esc(q.correctas[0]) + '</b></p>') + '<p class="gris">' + esc(q.explicacion || '') + '</p></div></details></li>';
     }).join('') + '</ol></section>';
     h += '</div></main></div>';
     el.innerHTML = h;
@@ -806,7 +817,7 @@
     if (!EXSEL) { var e0 = EXAMENES.filter(function (x) { return g && g.examen && g.examen.indexOf(x.clave) === 0; })[0]; EXSEL = e0 ? e0.id : 'b2'; }
     var ins = (AQD.d.inscripciones || []).filter(function (x) { return x.alumno === al; })[0];
     var h = '<div class="la-ex"><header class="la-cab la-cab-s"><div><p class="la-pre">AQ Learn</p><h1>Exam Preparation</h1><p class="la-sub">Simulacros, práctica por partes y la evolución de tus resultados para los exámenes de Cambridge que se preparan en AQ.</p></div>';
-    if (ins) h += '<div class="la-ex-tuyo"><p class="la-pre">Tu examen</p><b>' + esc(ins.examen) + '</b><span>' + esc(AQD.fecha(ins.fecha, 'larga')) + ' · ' + esc(ins.centro.replace(' (centro examinador)', '')) + '</span>' + AQL.tag(ins.estado === 'confirmada' ? 'Inscripción confirmada' : 'Inscripción pendiente · ' + ins.documentacion.toLowerCase(), ins.estado === 'confirmada' ? 'ok' : 'aviso') + '<a class="la-enl" href="portal.html#/inicio">Trámites en AQ Portal' + I('external-link', 14) + '</a></div>';
+    if (ins) h += '<div class="la-ex-tuyo"><p class="la-pre">Tu examen</p><b>' + esc(ins.examen) + '</b><span>' + esc(AQD.fecha(ins.fecha, 'larga')) + ' · ' + esc(ins.centro.replace(' (centro examinador)', '')) + '</span>' + AQL.tag(ins.estado === 'confirmada' ? 'Inscripción confirmada' : 'Inscripción pendiente · ' + ins.documentacion, ins.estado === 'confirmada' ? 'ok' : 'aviso') + '<a class="la-enl" href="portal.html#/inicio">Trámites en AQ Portal' + I('external-link', 14) + '</a></div>';
     h += '</header>';
     h += '<div class="la-niveles" role="group" aria-label="Examen">' + EXAMENES.map(function (x) { return '<button type="button" data-ex="' + x.id + '" aria-pressed="' + (EXSEL === x.id) + '"><b>' + esc(x.t) + '</b><small>' + esc(x.nivel) + '</small></button>'; }).join('') + '</div>';
     h += '<div id="la-ex-c"></div></div>';
@@ -828,10 +839,10 @@
         '<article class="la-sim-c la-sim-pri"><span class="la-acc-ilu">' + ILU.examen + '</span><div><p class="la-pre">Versión corta para la demo</p><h3>Simulacro B2 First for Schools</h3><p class="gris">25 preguntas de Reading and Use of English y Listening, más un essay de Writing. Unos 20 minutos.</p><div class="la-meta"><span>' + I('timer', 15) + '20 min</span><span>' + I('list-checks', 15) + '25 preguntas + Writing</span>' + AQL.tag('Puntuación orientativa', 'info', 'info') + '</div></div><a class="lb lb-pri lb-gr" href="#/examen/b2">' + (enCurso ? 'Continuar' : 'Empezar') + I('arrow-right', 18) + '</a></article>' +
         '<article class="la-sim-c"><div><p class="la-pre">Completo</p><h3>Simulacro con la duración real</h3><p class="gris">Las cuatro pruebas con los tiempos del examen (unas 3 h 30). En clase se hace del 22 al 26 de marzo.</p><div class="la-meta">' + AQL.tag('Vista previa', '', 'eye') + '</div></div></article></div></section>';
       // Práctica por partes
-      h += '<section class="ls"><div class="ls-cab"><div><h2>Práctica por partes</h2><p>Cada parte del examen por separado, con corrección al momento</p></div></div><div class="la-partes">' + PRACT_B2.map(function (pp) {
+      h += '<section class="ls"><div class="ls-cab"><div><h2>Práctica por partes</h2><p>Cada parte del examen por separado, con corrección al momento. Las que llevan ' + I('eye', 14) + ' son vista previa.</p></div></div><div class="la-partes">' + PRACT_B2.map(function (pp) {
         return '<div class="la-parte-g"><h3>' + esc(pp[0]) + '</h3><ul>' + pp[1].map(function (it) {
           var x = AQL.COMP[it[1]];
-          return '<li>' + (it[3] ? '<a href="' + it[3] + '">' : '<span class="la-parte-prev">') + '<span class="la-parte-ic franja-' + it[1] + '">' + I(x.i, 15) + '</span><span class="la-parte-t">' + esc(it[0]) + '</span>' + (it[3] ? I('chevron-right', 16) : '<span class="lt">' + I('eye', 12) + 'Vista previa</span>') + (it[3] ? '</a>' : '</span>') + '</li>';
+          return '<li>' + (it[3] ? '<a href="' + it[3] + '">' : '<span class="la-parte-prev">') + '<span class="la-parte-ic franja-' + it[1] + '">' + I(x.i, 15) + '</span><span class="la-parte-t">' + esc(it[0]) + '</span>' + (it[3] ? I('chevron-right', 16) : '<span class="la-parte-vp" title="Vista previa">' + I('eye', 15) + '<span class="sr-only">Vista previa</span></span>') + (it[3] ? '</a>' : '</span>') + '</li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div></section>';
       // Resultados
@@ -847,7 +858,7 @@
     var ult = sims[sims.length - 1], ant = sims[sims.length - 2];
     var ks = ['reading', 'use', 'writing', 'listening', 'speaking'];
     var h = '<section class="ls"><div class="ls-cab"><div><h2>Tus resultados</h2><p>Puntuaciones orientativas en la Cambridge English Scale. No son notas oficiales.</p></div></div>';
-    h += '<div class="la-evo"><div class="lc lc-pad la-evo-g"><div class="fila-e"><h3>Media de los simulacros</h3>' + AQL.sim('Orientativo') + '</div><div class="la-graf" id="la-graf" data-p="' + esc(JSON.stringify(sims.map(function (s) { return [s.fecha, media(s.partes), s.modo]; }))) + '"></div></div>';
+    h += '<div class="la-evo"><div class="lc lc-pad la-evo-g"><div class="fila-e"><h3>Media de los simulacros</h3>' + AQL.sim('Orientativo') + '</div><div class="la-graf" id="la-graf" data-p="' + esc(JSON.stringify(sims.map(function (s) { return [s.fecha, media(s.partes), s.modo]; }))) + '"></div><p class="gris peq">La media usa las partes ya puntuadas. En las versiones cortas faltan Writing, hasta que lo corrija Simona, y Speaking.</p></div>';
     // áreas a reforzar
     var flojas = ks.filter(function (k) { return ult.partes[k] != null; }).sort(function (a, b) { return ult.partes[a] - ult.partes[b]; });
     h += '<div class="lc lc-pad la-evo-r"><h3>Áreas a reforzar</h3><ul>' + flojas.slice(0, 2).map(function (k) {
@@ -875,7 +886,7 @@
     function Y(v) { return pt + (1 - (v - min) / (max - min)) * (H - pt - pb); }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolución de la media orientativa: ' + d.map(function (x) { return AQD.fecha(x[0], 'corta') + ' ' + x[1]; }).join(', ') + '">';
     for (var v = min; v <= max; v += 5) s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#EFEBE4"/><text x="' + (pl - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="#6F6B67">' + v + '</text>';
-    if (160 >= min && 160 <= max) s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(160) + '" y2="' + Y(160) + '" stroke="#9A958F" stroke-dasharray="4 4"/><text x="' + (W - pr) + '" y="' + (Y(160) - 6) + '" text-anchor="end" font-size="11" fill="#4A4744">160 · inicio del rango B2</text>';
+    if (160 >= min && 160 <= max) s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(160) + '" y2="' + Y(160) + '" stroke="#9A958F" stroke-dasharray="4 4"/><text x="' + (pl + 6) + '" y="' + (Y(160) + 14) + '" text-anchor="start" font-size="11" fill="#4A4744">160 · inicio del rango B2</text>';
     s += '<polyline fill="none" stroke="#233D60" stroke-width="2" stroke-linejoin="round" points="' + d.map(function (x, i) { return X(i) + ',' + Y(x[1]); }).join(' ') + '"/>';
     d.forEach(function (x, i) {
       s += '<g class="la-graf-p" tabindex="0"><title>' + AQD.fecha(x[0]) + ': ' + x[1] + ' (orientativo)</title><circle cx="' + X(i) + '" cy="' + Y(x[1]) + '" r="14" fill="transparent"/><circle cx="' + X(i) + '" cy="' + Y(x[1]) + '" r="5" fill="#233D60" stroke="#fff" stroke-width="2"/>' +
@@ -1041,7 +1052,7 @@
       return '<button type="button" role="radio" aria-checked="' + sel + '" data-n="' + it.n + '" data-o="' + esc(o) + '" class="la-exo-b' + cl + '"' + (chk ? ' aria-disabled="true"' : '') + '><span class="la-op-l">' + 'ABCD'[k] + '</span><span>' + esc(o) + (chk && ok ? '<span class="sr-only"> · correcta</span>' : chk && sel ? '<span class="sr-only"> · incorrecta</span>' : '') + '</span>' + (chk && (ok || sel) ? I(ok ? 'circle-check' : 'circle-x', 17) : '') + '</button>';
     }).join('') + '</div>' + (chk ? fbB2(it) : '');
   }
-  function fbB2(it) { var ok = correctaB2(it); return '<p class="la-exfb ' + (ok ? 'ok' : 'mal') + '" lang="en-GB">' + I(ok ? 'circle-check' : 'circle-x', 16) + '<span><b lang="es">' + (ok ? 'Correcto.' : 'No es correcto. Respuesta: ') + '</b>' + (ok ? '' : '<b>' + esc(it.ok[0]) + '.</b> ') + esc(it.exp) + '</span></p>'; }
+  function fbB2(it) { var ok = correctaB2(it); return '<p class="la-exfb ' + (ok ? 'ok' : 'mal') + '" lang="en-GB">' + I(ok ? 'circle-check' : 'circle-x', 16) + '<span><b lang="es">' + (ok ? 'Correcto. ' : 'No es correcto. Respuesta: ') + '</b>' + (ok ? '' : '<b>' + esc(it.ok[0]) + '.</b> ') + esc(it.exp) + '</span></p>'; }
   function cuerpoParte(p, prac) {
     var h = '';
     if (p.tipo === 'mc') {

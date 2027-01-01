@@ -317,7 +317,7 @@
 
     /* Fechas en español */
     iso: function (f) { return f.getFullYear() + '-' + ('0' + (f.getMonth() + 1)).slice(-2) + '-' + ('0' + f.getDate()).slice(-2); },
-    ahora: function () { var n = new Date(); return ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); },
+    ahora: function () { /* hora de la demo: empieza a las 17:40 y avanza con el tiempo real */ var t0 = +(sessionStorage.getItem('aq-t0') || 0); if (!t0) { t0 = Date.now(); sessionStorage.setItem('aq-t0', t0); } var m = 17 * 60 + 40 + Math.floor((Date.now() - t0) / 60000); m = Math.min(m, 20 * 60 + 59); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); },
     fecha: function (s, formato) {
       var f = fechaObj(s);
       if (formato === 'corta') return f.getDate() + ' ' + MESES[f.getMonth()].slice(0, 3);

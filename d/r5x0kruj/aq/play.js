@@ -69,10 +69,11 @@
   }
   function cfgInicial() {
     var gs = gruposDisponibles();
-    var gr = gs.filter(function (g) { return g.id === 'pri-mo'; })[0] || gs[0] || null;
+    var pref = null; try { pref = sessionStorage.getItem('aq-play-grupo'); } catch (e) {}
+    var gr = gs.filter(function (g) { return g.id === pref; })[0] || gs.filter(function (g) { return g.id === 'pri-mo'; })[0] || gs[0] || null;
     var c = {
       grupo: gr ? gr.id : '', nivel: gr && /Pre A1|A1|A2/.test(gr.nivel) ? gr.nivel : 'A1', unidad: 'Unit 5', tema: 'animals', vocab: P.TEMAS.animals.w.slice(), propias: '',
-      preguntas: idJuego === 'picture-detective' ? 8 : 8, rondas: 1, equipos: 2, nombres: EQ.map(function (e) { return e.n; }),
+      preguntas: 8, rondas: 1, equipos: 2, nombres: EQ.map(function (e) { return e.n; }),
       dificultad: 'normal', tiempo: 0, palabras: false, audio: Voz.ok, velocidad: 'normal', modo: esProfe ? 'grupo' : 'individual',
       variante: 'img-img', pistas: { dibujo: true, audio: true, letra: false }, quiz: (AQD.d.playQuizzes && AQD.d.playQuizzes[0] ? AQD.d.playQuizzes[0].id : '')
     };
@@ -91,7 +92,7 @@
   /* ---------------- Barra de producto ---------------- */
   function barra(enJuego) {
     var h = '<header class="py-top"><div class="py-top-i">' +
-      '<a class="py-volver" href="learn.html#/play" aria-label="Volver a AQ Play">' + I('chevron-left', 20) + '<span>AQ Play</span></a>' +
+      '<a class="py-volver" href="learn.html#/play" aria-label="Volver a la biblioteca de AQ Play">' + I('chevron-left', 20) + '<span>Biblioteca</span></a>' +
       '<span class="py-marca"><img src="img/logo.png" alt="" width="28" height="28"><b>AQ <span>Play</span></b></span>' +
       (J ? '<span class="py-top-juego">' + esc(J.n) + '</span>' : '');
     if (enJuego) {
@@ -375,7 +376,8 @@
     nuevaPartida();
   }
   function nuevaPartida() {
-    if (idJuego === 'classroom-quiz' || esProfe && cfg.modo === 'grupo') cfg.modo = cfg.modo || 'grupo';
+    if (G) { paraTiempo(); clearTimeout(G.tAvance); }
+    if (idJuego === 'classroom-quiz') cfg.modo = 'grupo';
     var grupal = cfg.modo === 'grupo';
     G = {
       grupal: grupal, i: -1, turno: 0, aciertos: 0, total: 0, pausa: false, bloqueado: false, intentos: 0, fallosQ: 0,
@@ -492,6 +494,7 @@
   function ajusta() {
     var t = document.getElementById('py-tablero'); if (!t || !G) return;
     var g = t.querySelector('[data-rejilla]'); if (!g) return;
+    if (g.dataset.rejilla === 'escena') { g.style.width = Math.min(t.clientWidth, Math.max(t.clientHeight, 200) * 1.6) + 'px'; return; }
     var n = g.children.length, asp = +g.dataset.aspecto || 1, gap = window.innerWidth < 700 ? 10 : Math.round(Math.min(window.innerWidth, window.innerHeight) * .022);
     var W = t.clientWidth, H = t.clientHeight;
     if (window.innerWidth < 700) H = Math.max(H, 380);
@@ -499,7 +502,6 @@
     g.style.gridTemplateColumns = 'repeat(' + m.c + ', ' + Math.floor(m.lado) + 'px)';
     g.style.gap = gap + 'px';
     g.style.setProperty('--lado', Math.floor(m.lado) + 'px');
-    if (g.dataset.rejilla === 'escena') { var w = Math.min(W, H * 1.6); g.style.width = w + 'px'; }
   }
   window.addEventListener('resize', ajusta);
   document.addEventListener('fullscreenchange', function () { document.body.classList.toggle('py-fs', !!document.fullscreenElement); setTimeout(ajusta, 60); var b = raiz.querySelector('[data-acc="completa"]'); if (b) b.setAttribute('aria-label', document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'); });
@@ -587,7 +589,7 @@
       var b = e.target.closest('.py-mm'); if (!b || G.bloqueado || G.pausa) return;
       var k = +b.dataset.k, c = G.cartas[k]; if (c.vista || c.hecha) return;
       c.vista = true; b.classList.add('vista'); b.setAttribute('aria-label', nombreCarta(c, k));
-      if (c.tipo === 'img' || c.tipo === 'audio' || c.tipo === 'word') Voz.decir(c.x.w);
+      if (c.tipo === 'img' || c.tipo === 'audio') Voz.decir(c.x.w);
       G.abiertas.push(k);
       if (G.abiertas.length < 2) return;
       G.intentos++; G.bloqueado = true;
