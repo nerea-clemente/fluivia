@@ -182,7 +182,7 @@
       UNIDADES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cfg.unidad ? ' selected' : '') + '>' + x[0] + ' · ' + P.TEMAS[x[1]].t + '</option>'; }).join('') + '</select></div>' +
       '<div class="py-campo"><label class="py-et" for="c-nivel">Nivel</label><select id="c-nivel" data-c="nivel">' + ['Pre A1', 'A1', 'A2'].map(function (n) { return '<option' + (n === cfg.nivel ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div></div>';
     h += '<div class="py-campo"><span class="py-et" id="et-tema">Temática</span><div class="py-temas" role="group" aria-labelledby="et-tema">' +
-      temas.map(function (t) { var x = P.TEMAS[t]; return '<button type="button" class="py-tema" data-tema="' + t + '" aria-pressed="' + (t === cfg.tema) + '">' + P.item(x.w[0] === 'col-red' ? 'col-blue' : x.w[0], '') + '<b>' + esc(x.t) + '</b><small>' + x.u + '</small></button>'; }).join('') + '</div></div>';
+      temas.map(function (t) { var x = P.TEMAS[t]; return '<button type="button" class="py-tema" data-tema="' + t + '" aria-pressed="' + (t === cfg.tema) + '">' + P.item(x.w[0] === 'col-red' ? 'col-tema' : x.w[0], '') + '<b>' + esc(x.t) + '</b><small>' + x.u + '</small></button>'; }).join('') + '</div></div>';
     var ws = P.TEMAS[cfg.tema].w;
     h += '<div class="py-campo"><div class="py-et-fila"><span class="py-et" id="et-vocab">Vocabulario</span><span class="py-mini"><span id="py-nvocab">' + cfg.vocab.length + '</span> de ' + ws.length + ' · <button type="button" class="py-link" data-vocab="todo">Todas</button> · <button type="button" class="py-link" data-vocab="nada">Ninguna</button></span></div>' +
       '<div class="py-vocab" role="group" aria-labelledby="et-vocab">' + ws.map(function (w) { return '<button type="button" class="py-voc" data-w="' + w + '" aria-pressed="' + (cfg.vocab.indexOf(w) > -1) + '">' + P.item(w, '') + '<span>' + P.palabra(w) + '</span></button>'; }).join('') + '</div></div>';
@@ -249,7 +249,7 @@
       h += '<div class="py-cfg-cab"><h2>' + (conZorro ? 'Choose a topic' : 'Elige el tema') + '</h2></div>';
       if (idJuego === 'picture-detective') h += selectorEscenas();
       else if (idJuego === 'classroom-quiz') h += '<p class="py-ayuda">Classroom Quiz se juega en clase, por equipos.</p>';
-      else h += '<div class="py-temas py-temas-g" role="group" aria-label="Tema">' + Object.keys(P.TEMAS).map(function (t) { var x = P.TEMAS[t]; return '<button type="button" class="py-tema" data-tema="' + t + '" aria-pressed="' + (t === cfg.tema) + '">' + P.item(x.w[0] === 'col-red' ? 'col-blue' : x.w[0], '') + '<b>' + esc(x.t) + '</b></button>'; }).join('') + '</div>';
+      else h += '<div class="py-temas py-temas-g" role="group" aria-label="Tema">' + Object.keys(P.TEMAS).map(function (t) { var x = P.TEMAS[t]; return '<button type="button" class="py-tema" data-tema="' + t + '" aria-pressed="' + (t === cfg.tema) + '">' + P.item(x.w[0] === 'col-red' ? 'col-tema' : x.w[0], '') + '<b>' + esc(x.t) + '</b></button>'; }).join('') + '</div>';
       h += seg('dificultad', cfg.dificultad, [['facil', 'Easy', 'star'], ['normal', 'Normal', 'star'], ['dificil', 'Hard', 'star']], conZorro ? 'Level' : 'Dificultad');
     }
     if (idJuego === 'listen-touch' || idJuego === 'memory-match') h += interruptor('palabras', cfg.palabras, 'Ver las palabras', '');
