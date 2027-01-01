@@ -27,7 +27,7 @@
   function inicio() {
     test.innerHTML = '<div class="resultado"><div class="nivel-grande" style="font-size:40px">A2–C1</div>' +
       '<h3>8 preguntas cortas</h3><p>Elige la respuesta correcta. Al terminar verás tu nivel aproximado y el grupo que te recomendamos.</p>' +
-      '<button class="btn btn-rojo" type="button" id="empezar" style="margin-top:26px">Empezar la prueba</button></div>';
+      '<button class="btn btn-rojo" type="button" id="empezar" style="margin-top:26px">Realizar prueba de nivel</button></div>';
     document.getElementById("empezar").addEventListener("click", function () { i = 0; aciertos = { A2: 0, B1: 0, B2: 0, C1: 0 }; pregunta(); });
   }
 
