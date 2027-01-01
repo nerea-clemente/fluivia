@@ -278,3 +278,9 @@ html.sin-animaciones .di-pulso { animation: none; }
   .di .pp-kpi { padding: 12px 14px; }
   .di-hb li { grid-template-columns: minmax(90px, 36%) 1fr 64px; gap: 8px; }
 }
+/* Sin barras verticales de color */
+.di-tabla tr.di-nuevo td:first-child { box-shadow: none; }
+.di-entrantes { border-left: 1px solid #EFD88F; }
+.di-lead.nuevo { box-shadow: var(--sombra-1); }
+.di-bloque { border-left: 0 !important; }
+.di-h-ley i { border-left: 0; }

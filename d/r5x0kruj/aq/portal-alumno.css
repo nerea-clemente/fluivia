@@ -218,3 +218,7 @@
 .al .pp-filtros { flex-wrap: nowrap; overflow-x: auto; }
 .al .pp-seg { flex: none; }
 .al .pp-seg button { white-space: nowrap; min-height: 32px; }
+/* Sin barras verticales de color */
+.al-prox-clase { border-left: 1px solid var(--aq-linea); }
+.al-coment { border-left: 0; padding-left: 0; }
+.al-dia.hoy { box-shadow: none; }

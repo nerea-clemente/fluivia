@@ -495,3 +495,5 @@ button.ts-chip-f { padding-right: 8px; }
   .ts-q-tipos button { flex: 1; justify-content: center; }
   .ts-anadir-b .lb { flex: 1 1 45%; }
 }
+/* Sin barras verticales de color */
+.ts-tr.es-nueva { box-shadow: none; }

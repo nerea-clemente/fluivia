@@ -178,3 +178,5 @@ p.fa-reserva { border-left-color: var(--ok); }
 }
 /* Texto blanco en botones primarios (portal.css: “.portal a/button { color: inherit }” gana a .pb-pri) */
 .fa .pb-pri, .al .pb-pri, .pd .pb-pri, .fa .pb-osc, .al .pb-osc { color: #fff; }
+/* Sin barras verticales de color */
+.fa-reserva { border-left: 1px solid var(--aq-linea); }

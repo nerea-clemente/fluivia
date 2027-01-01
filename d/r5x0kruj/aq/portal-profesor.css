@@ -229,3 +229,7 @@
 .pr-tabla td .pr-recorte { white-space: nowrap; }
 .pr-tabla .pr-ir { display: inline-grid; width: 32px; height: 32px; color: var(--aq-gris); }
 .pr-tabla td.pr-wrap { white-space: normal; min-width: 150px; }
+/* Sin barras verticales de color */
+.pp-tabla tr.pr-nueva td:first-child { box-shadow: none; }
+.pr-h-b { border-left: 0; }
+.pr-hora { border-right: 1px solid var(--aq-linea); }

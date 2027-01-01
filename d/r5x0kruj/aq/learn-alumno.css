@@ -676,3 +676,6 @@ button.la-gapm { font-size: inherit; font-weight: 700; }
 .la-inf-g .la-inf-tareas { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .la-inf-g > .ls:only-child { grid-column: 1 / -1; }
 @media (max-width: 720px) { .la-inf-g { grid-template-columns: 1fr; } }
+/* Sin barras verticales de color */
+.la-sig { border-left: 1px solid var(--aq-linea); }
+.la-ex-tuyo { border-left-width: 1px; border-left-color: var(--aq-linea); }

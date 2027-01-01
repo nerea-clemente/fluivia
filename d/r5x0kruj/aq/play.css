@@ -390,3 +390,8 @@ html:fullscreen .py-juego { height: calc(100dvh - 65px); }
   .py-zona-et { font-size: 12px; padding: 2px 8px; border-width: 2px; }
   .py-ed-acc { width: 100%; } .py-ed-acc .py-b { flex: 1; }
 }
+/* Sin barras verticales de color: el equipo se distingue por el fondo, el borde y el nombre */
+.py-eq, .py-eq[class] { border-left: 3px solid var(--py-linea); }
+.py-res-eq li { border-left: 0; }
+@media (max-width: 760px) { .py-eq { border-left-width: 3px; } }
+.py-eq.activo { border-left-color: var(--c); }
