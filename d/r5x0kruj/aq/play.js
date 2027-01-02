@@ -559,7 +559,7 @@
       var o = q.ops[+b.dataset.k];
       if (o === q.obj) {
         paraTiempo(); puntua(G.fallosQ === 0); G.revelar(); celebraCarta(b);
-        var bien = azar(BIEN); feedback('ok', bien + ' ' + mayus(o.w) + '!'); Voz.decir(bien + ' ' + o.w + '!'); avanza(1900);
+        var bien = azar(BIEN); feedback('ok', bien); Voz.decir(bien); avanza(1900);
       } else {
         G.fallosQ++; b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal'); b.disabled = true; var p = b.querySelector('.py-pal'); if (p) p.hidden = false;
         feedback('mal', 'That’s ' + articulo(o.w) + ' ' + o.w + '. Try again!'); Voz.decir('Oops! That’s ' + articulo(o.w) + ' ' + o.w + '. Try again. ' + textoLT(q));
@@ -623,7 +623,7 @@
           a1.hecha = a2.hecha = true; G.encontradas++; puntua(true);
           G.abiertas.forEach(function (i) { var x = t.querySelector('[data-k="' + i + '"]'); x.classList.add('hecha'); x.setAttribute('aria-label', nombreCarta(G.cartas[i], i)); x.setAttribute('aria-disabled', 'true'); });
           celebraCarta(t.querySelector('[data-k="' + G.abiertas[1] + '"]'));
-          var bien = azar(BIEN); feedback('ok', bien + ' ' + mayus(a1.x.w) + '!'); Voz.decir(bien + ' ' + a1.x.w + '!');
+          var bien = azar(BIEN); feedback('ok', bien); Voz.decir(bien);
           G.abiertas = []; G.bloqueado = false; marcador();
           if (G.encontradas === G.pares.length) setTimeout(final, 1400);
         }, 650);
@@ -707,7 +707,7 @@
     var hu = document.getElementById('py-huecos');
     if (palabra === q.letras.join('')) {
       paraTiempo(); puntua(q.intentos === 0); hu.classList.add('bien'); celebraCarta(hu);
-      var bien = azar(BIEN); feedback('ok', bien + ' “' + q.x.w + '”'); Voz.decir(bien + ' ' + q.x.w + '!'); avanza(2000);
+      var bien = azar(BIEN); feedback('ok', bien); Voz.decir(bien); avanza(2000);
     } else {
       q.intentos++; G.bloqueado = true; hu.classList.remove('mal'); void hu.offsetWidth; hu.classList.add('mal');
       feedback('mal', 'Not quite. Try again!');
