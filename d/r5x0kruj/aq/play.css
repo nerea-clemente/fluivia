@@ -578,3 +578,13 @@ body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
   .py-qz-r { min-height: 56px; padding: 8px 12px; }
   .py-wb-img { width: 120px; }
 }
+
+/* Pip en la esquina durante las partidas */
+.py-pip-pop { position: fixed; left: 18px; bottom: 14px; z-index: 60; display: flex; align-items: flex-end; gap: 4px; pointer-events: none; opacity: 0; transform: translateY(60%) scale(.8); transition: opacity .18s, transform .28s cubic-bezier(.3, 1.6, .5, 1); }
+.py-pip-pop.on { opacity: 1; transform: none; }
+.py-pip-pop-fig { width: 128px; }
+.py-pip-pop-fig svg { display: block; width: 100%; height: auto; }
+.py-pip-pop-t { position: relative; margin: 0 0 70px; background: #fff; border: 3px solid var(--py-k); border-radius: 20px; padding: 10px 16px; font-size: 22px; font-weight: 900; white-space: nowrap; box-shadow: 0 5px 0 rgba(31, 43, 64, .12); }
+.py-pip-pop-t::before { content: ""; position: absolute; left: -13px; bottom: 14px; width: 20px; height: 20px; background: #fff; border-left: 3px solid var(--py-k); border-bottom: 3px solid var(--py-k); transform: rotate(45deg) skew(8deg, 8deg); border-radius: 0 0 0 5px; }
+@media (max-width: 560px) { .py-pip-pop { left: 6px; bottom: 6px; } .py-pip-pop-fig { width: 78px; } .py-pip-pop-t { font-size: 16px; padding: 7px 12px; margin-bottom: 44px; } }
+@media (prefers-reduced-motion: reduce) { .py-pip-pop { transition: opacity .15s; transform: none; } }
