@@ -41,14 +41,17 @@
 
   /* ---------------- Voz (speechSynthesis, inglés británico) ---------------- */
   var Voz = {
-    ok: 'speechSynthesis' in window, voz: null, vol: 1, mudo: false,
+    ok: true, tts: 'speechSynthesis' in window, voz: null, vol: 1, mudo: false,
     elegir: function () {
-      if (!this.ok) return; var vs = speechSynthesis.getVoices();
+      if (!this.tts) return; var vs = speechSynthesis.getVoices();
       this.voz = vs.filter(function (v) { return /^en[-_]GB$/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_]GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
     },
     nombre: function () { return this.voz ? this.voz.name + ' (' + this.voz.lang + ')' : 'voz inglesa del navegador (en-GB)'; },
     decir: function (t, forzar) {
-      if (!this.ok || (!forzar && (!cfg || !cfg.audio || this.mudo))) return;
+      if (!forzar && (!cfg || !cfg.audio || this.mudo)) return;
+      var cl = clipsDe(t);
+      if (cl) { grabado(cl); return; }
+      if (!this.tts) return;
       try {
         speechSynthesis.cancel();
         var x = new SpeechSynthesisUtterance(t); x.lang = 'en-GB'; if (this.voz) x.voice = this.voz;
@@ -58,9 +61,81 @@
         speechSynthesis.speak(x);
       } catch (e) {}
     },
-    callar: function () { if (this.ok) try { speechSynthesis.cancel(); } catch (e) {} document.body.classList.remove('py-hablando'); }
+    callar: function () { paraGrabado(); if (this.tts) try { speechSynthesis.cancel(); } catch (e) {} document.body.classList.remove('py-hablando'); }
   };
-  if (Voz.ok) { Voz.elegir(); speechSynthesis.onvoiceschanged = function () { Voz.elegir(); }; }
+  if (Voz.tts) { Voz.elegir(); speechSynthesis.onvoiceschanged = function () { Voz.elegir(); }; }
+
+  /* ---------------- Audios grabados (ElevenLabs, inglés británico) ----------------
+     play-audio/lucy y play-audio/julian: instrucciones y palabras (se alternan por pregunta).
+     play-audio/pip: ánimos y finales (Pip). Lo que no está grabado (palabras propias,
+     quizzes de las profes) lo dice la voz del navegador. */
+  var AUD = 'play-audio/', profe = 'lucy', ultimaPregunta = '';
+  var CLIP_PIP = { 'well done!': 'ok-well-done', 'great job!': 'ok-great-job', 'brilliant!': 'ok-brilliant', 'fantastic!': 'ok-fantastic', 'super!': 'ok-super',
+    'time’s up!': 'tiempo', 'hello!': 'hola', 'amazing!': 'fin-3', 'good try!': 'fin-1', 'you found all the pairs!': 'fin-parejas',
+    'it’s a draw! well done, everybody!': 'fin-empate', 'congratulations, red team!': 'gana-red-team', 'congratulations, blue team!': 'gana-blue-team',
+    'congratulations, yellow team!': 'gana-yellow-team', 'congratulations, green team!': 'gana-green-team', 'oops! try again.': 'mal-oops' };
+  var FRASE = { 'find the': 'f-find-the', 'touch the': 'f-touch-the', 'where is the': 'f-where-is-the', 'show me the': 'f-show-me-the' };
+  var PALABRAS = null, TITULOS = null, ORDENES = null;
+  function slugA(t) { return t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function indices() {
+    if (PALABRAS) return; PALABRAS = {}; TITULOS = {}; ORDENES = {};
+    Object.keys(P.TEMAS).forEach(function (k) { TITULOS[P.TEMAS[k].t.toLowerCase()] = 't-' + k; P.TEMAS[k].w.forEach(function (w) { PALABRAS[P.palabra(w).toLowerCase()] = 'w-' + slugA(P.palabra(w)); }); });
+    (P.ESCENAS || []).forEach(function (e) { TITULOS[e.t.toLowerCase()] = 'pd-' + e.id; e.objetivos.forEach(function (o) { ORDENES[('Find the ' + o.w + ' ' + o.p + '.').toLowerCase()] = 'pd-' + o.id; }); });
+  }
+  function clipsDe(texto) {
+    indices();
+    var t = String(texto).trim(), l = t.toLowerCase(), m, out = [];
+    function pip(f) { out.push(AUD + 'pip/' + f + '.mp3'); }
+    function voz(f) { out.push(AUD + profe + '/' + f + '.mp3'); }
+    function pregunta(clave) { if (clave !== ultimaPregunta) { ultimaPregunta = clave; profe = profe === 'lucy' ? 'julian' : 'lucy'; } }
+    function resto(x) { // una parte de la frase: devuelve true si tiene audio
+      x = x.trim(); var xl = x.toLowerCase(), mm;
+      if (!x) return true;
+      if (CLIP_PIP[xl]) { pip(CLIP_PIP[xl]); return true; }
+      if (/^round (\d)!$/.test(xl)) { pip('ronda-' + xl.match(/\d/)[0]); return true; }
+      if (ORDENES[xl]) { pregunta(xl); voz(ORDENES[xl]); return true; }
+      if ((mm = xl.match(/^(find the|touch the|where is the|show me the) (.+?)[!?.]$/)) && PALABRAS[mm[2]]) { pregunta(xl); voz(FRASE[mm[1]]); voz(PALABRAS[mm[2]]); return true; }
+      var w = xl.replace(/[.!?“”"]/g, '').trim();
+      if (PALABRAS[w]) { voz(PALABRAS[w]); return true; }
+      if (TITULOS[w]) { voz(TITULOS[w]); return true; }
+      return false;
+    }
+    // Ánimo + frase de Picture Detective (“Brilliant! The cat is under the table.”): solo el ánimo
+    if ((m = t.match(/^(Well done!|Great job!|Brilliant!|Fantastic!|Super!) The .+\.$/))) { pip(CLIP_PIP[m[1].toLowerCase()]); return out; }
+    // Fallo: “Oops! That’s a cat. Try again. Find the dog!” / “That’s the cat on the sofa. Try again!”
+    if ((m = t.match(/^Oops! .*?Try again\.\s*(.*)$/)) ) { pip('mal-oops'); return resto(m[1]) ? out : null; }
+    if (/^That’s the .+ Try again!$/.test(t)) { pip('mal-oops'); return out; }
+    // “Time’s up! It was cat.”
+    if ((m = t.match(/^Time’s up!(?: It was (.+)\.)?$/))) { pip('tiempo'); return !m[1] || resto(m[1]) ? out : null; }
+    // “Hello! Find the cat!”
+    if ((m = t.match(/^Hello! (.+)$/))) { pip('hola'); return resto(m[1]) ? out : null; }
+    return resto(t) ? out : null;
+  }
+  var reproductor = null, colaA = [], idA = 0;
+  function grabado(lista) {
+    if (!reproductor) { reproductor = new Audio(); reproductor.preload = 'auto'; }
+    paraGrabado(); if (Voz.tts) try { speechSynthesis.cancel(); } catch (e) {}
+    var mio = ++idA; colaA = lista.slice();
+    document.body.classList.add('py-hablando');
+    var sig = function () {
+      if (mio !== idA) return;
+      var src = colaA.shift();
+      if (!src) { document.body.classList.remove('py-hablando'); return; }
+      reproductor.src = src; reproductor.volume = Voz.vol;
+      reproductor.playbackRate = Math.max(.7, Math.min(1.3, VEL[(cfg && cfg.velocidad) || 'normal'] / VEL.normal));
+      reproductor.onended = sig; reproductor.onerror = sig;
+      var pr = reproductor.play(); if (pr && pr.catch) pr.catch(function () { if (mio === idA) document.body.classList.remove('py-hablando'); });
+    };
+    sig();
+  }
+  function paraGrabado() { idA++; colaA = []; if (reproductor) try { reproductor.pause(); } catch (e) {} }
+  // iOS: el audio solo suena si el primer play() sale de un toque
+  document.addEventListener('pointerdown', function desbloquea() {
+    document.removeEventListener('pointerdown', desbloquea, true);
+    if (reproductor) return;
+    reproductor = new Audio(); reproductor.preload = 'auto';
+    try { reproductor.src = AUD + 'silencio.mp3'; var pr = reproductor.play(); if (pr && pr.then) pr.then(function () { reproductor.pause(); }).catch(function () {}); } catch (e) {}
+  }, true);
 
   /* ---------------- Configuración ---------------- */
   function gruposDisponibles() {
@@ -227,7 +302,7 @@
       [['dibujo', 'Dibujo'], ['audio', 'Audio'], ['letra', 'Primera letra']].map(function (x) { return '<label class="py-check"><input type="checkbox" data-pista="' + x[0] + '"' + (cfg.pistas[x[0]] ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</div></div>';
     if (idJuego === 'listen-touch' || idJuego === 'memory-match') h += seg('palabras', cfg.palabras, [[false, 'Solo imágenes', 'image'], [true, 'Imágenes y palabras', 'whole-word']], 'Mostrar');
     if (idJuego === 'picture-detective') h += interruptor('palabras', cfg.palabras, 'Mostrar la instrucción escrita', 'Si lo desactivas, solo se escucha.');
-    h += interruptor('audio', cfg.audio, 'Audio en inglés británico', Voz.ok ? 'Se usa la voz del navegador: ' + esc(Voz.nombre()) + '.' : 'Este navegador no tiene voz sintética: se mostrarán las palabras escritas.');
+    h += interruptor('audio', cfg.audio, 'Audio en inglés británico', 'Voces grabadas en inglés británico: una profesora, un profesor y Pip.');
     h += '<div class="py-audio-extra"' + (cfg.audio ? '' : ' hidden') + '>' + seg('velocidad', cfg.velocidad, [['lenta', 'Lenta'], ['normal', 'Normal'], ['rapida', 'Rápida']], 'Velocidad de la voz') +
       '<button type="button" class="py-b py-b-sec py-b-peq" data-acc="probar">' + I('volume-2', 16) + 'Probar la voz</button></div>';
     return h + '</fieldset>';
@@ -722,7 +797,7 @@
   function prepPD() {
     P.usarEscena(cfg.escena); var objs = P.ESCENA.objetivos; G.total = cfg.rondas * cfg.preguntas;
     var orden = []; while (orden.length < G.total) orden = orden.concat(baraja(objs));
-    G.preguntas = orden.slice(0, G.total).map(function (o) { return { o: o, frase: azar(['Find the', 'Where is the', 'Touch the']) }; });
+    G.preguntas = orden.slice(0, G.total).map(function (o) { return { o: o, frase: 'Find the' }; });
   }
   function textoPD(q) { return q.frase + ' ' + q.o.w + ' ' + q.o.p + (q.frase === 'Where is the' ? '?' : '.'); }
   function pintaPD() {
