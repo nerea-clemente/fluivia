@@ -67,6 +67,7 @@
     var ruta = AQL.ruta(); var base = ruta.split('/')[0];
     var nav = document.getElementById('ln-nav');
     if (nav) nav.innerHTML = navDe(u).map(function (n) { return '<a href="#/' + n.r + '"' + (base === n.r ? ' aria-current="page"' : '') + '>' + I(n.i, 17) + n.t + '</a>'; }).join('');
+    if (nav) { var act = nav.querySelector('[aria-current]'); if (act && act.offsetLeft + act.offsetWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - 8; }
     var v = null; for (var i = 0; i < vistas.length; i++) if (ruta === vistas[i].p || ruta.indexOf(vistas[i].p + '/') === 0) { v = vistas[i]; break; }
     document.body.classList.toggle('inmersivo', !!(v && v.o.inmersivo && (typeof v.o.inmersivo !== 'function' || v.o.inmersivo(ruta))));
     document.body.classList.toggle('ln-play', base === 'play');
