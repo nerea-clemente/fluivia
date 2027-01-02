@@ -107,3 +107,9 @@ body.inmersivo .ln-contenido { max-width: none; padding: 0; }
   .learn h1 { font-size: 23px; }
   .lr-2, .lr-3, .lr-4 { grid-template-columns: 1fr; }
 }
+@media (max-width: 720px) {
+  .ln-nav a { flex: none; white-space: normal; max-width: 92px; line-height: 1.15; text-align: center; padding: 0 7px; font-size: 13px; }
+}
+@media (max-width: 720px) {
+  .ln-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 24px; }
+}
