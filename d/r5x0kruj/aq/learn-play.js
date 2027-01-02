@@ -10,7 +10,7 @@
 
   function asegurar() {
     if (window.AQPI || cargando) return; cargando = true;
-    var s = document.createElement('script'); s.src = 'play-ilustraciones.js?v=7';
+    var s = document.createElement('script'); s.src = 'play-ilustraciones.js?v=8';
     s.onload = function () {
       if (!document.getElementById('ln-contenido')) return; // el armazón aún no está montado: ya pintará con las ilustraciones
       var base = AQL.ruta().split('/')[0], u = AQD.usuario();
@@ -135,6 +135,10 @@
   }
 
   /* ---------- Alumnado ---------- */
+  var MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DIAS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function enFecha(f) { var d = new Date(f + 'T12:00:00'); return DIAS_EN[d.getDay()] + ', ' + d.getDate() + ' ' + MESES_EN[d.getMonth()]; }
+  function enRel(f) { var n = Math.round((new Date(AQD.hoy() + 'T12:00:00') - new Date(f + 'T12:00:00')) / 864e5); return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n + ' days ago'; }
   function vistaAlumno(el, u) {
     var peque = !!u.infantil;
     var al = AQD.alumno(u.alumno);
@@ -143,25 +147,26 @@
     var indiv = AQPI.JUEGOS.filter(function (j) { return j.estado === 'disponible' && j.modo.indexOf('individual') > -1; });
     var h = '<div class="lp lp-alumno' + (peque ? ' lp-peque' : '') + '">';
     if (peque) {
-      h += '<section class="lp-hola"><div class="lp-hola-pip">' + AQPI.zorro('hola', 'Pip te saluda') + '</div><div><h1 lang="en">Hi, ' + esc(u.corto) + '!</h1><p lang="en">What do you want to play today?</p></div></section>';
+      h += '<section class="lp-hola"><div class="lp-hola-pip">' + AQPI.zorro('hola', 'Pip says hello') + '</div><div><h1 lang="en">Hi, ' + esc(u.corto) + '!</h1><p lang="en">What do you want to play today?</p></div></section>';
     } else {
       h += '<section class="lp-cab-t"><p class="lp-kicker">AQ Learn · AQ Play</p><h1>AQ Play</h1><p class="gris">Juegos pensados sobre todo para Infantil y Primaria. Puedes usarlos para repasar vocabulario a tu ritmo.</p></section>';
     }
     if (asign.length) {
-      h += '<section class="ls"><div class="ls-cab"><div><h2>' + (peque ? 'Tu profe te ha mandado' : 'Asignado por tu profesora') + '</h2></div></div><div class="lp-asig">' + asign.map(function (a) {
+      h += '<section class="ls"><div class="ls-cab"><div><h2' + (peque ? ' lang="en">Homework from ' + esc(asign[0] && AQD.profesor(asign[0].autor) ? AQD.profesor(asign[0].autor).nombre.split(' ')[0] : 'your teacher') : '>Asignado por tu profesora') + '</h2></div></div><div class="lp-asig">' + asign.map(function (a) {
         var prof = AQD.profesor(a.autor), hecho = mias.filter(function (r) { return r.actividad === a.id; }).pop(), j = AQPI.juego(a.juego) || AQPI.JUEGOS[0];
-        return '<a class="lp-asig-c" href="play.html#/' + j.id + '/' + a.id + '"><span class="lp-asig-a">' + AQPI.arte(j.id) + '</span><span class="lp-asig-t"><small>' + I('bookmark', 14) + esc(prof ? prof.nombre.split(' ')[0] : '') + ' · para el ' + AQD.fecha(a.entrega, 'corta') + '</small><b lang="en">' + esc(a.titulo) + '</b><span>' + esc(j.n) + ' · ' + (a.preguntas || 10) + ' preguntas · ' + a.minutos + ' min</span>' +
-          (hecho ? AQL.tag('Hecho: ' + hecho.aciertos + ' de ' + hecho.total, 'ok') : AQL.tag('Pendiente', 'aviso', 'clock')) + '</span><span class="lb lb-pri lb-gr">' + I('play', 20) + (hecho ? 'Otra vez' : 'Play') + '</span></a>';
+        return '<a class="lp-asig-c" href="play.html#/' + j.id + '/' + a.id + '"><span class="lp-asig-a">' + AQPI.arte(j.id) + '</span><span class="lp-asig-t"><small>' + I('bookmark', 14) + (peque ? 'Due ' + enFecha(a.entrega) : esc(prof ? prof.nombre.split(' ')[0] : '') + ' · para el ' + AQD.fecha(a.entrega, 'corta')) + '</small><b lang="en">' + esc(a.titulo) + '</b><span>' + esc(j.n) + ' · ' + (a.preguntas || 10) + ' preguntas · ' + a.minutos + ' min</span>' +
+          (hecho ? AQL.tag((peque ? 'Done: ' + hecho.aciertos + '/' : 'Hecho: ' + hecho.aciertos + ' de ') + hecho.total, 'ok') : AQL.tag(peque ? 'To do' : 'Pendiente', 'aviso', 'clock')) + '</span><span class="lb lb-pri lb-gr">' + I('play', 20) + (hecho ? (peque ? 'Play again' : 'Otra vez') : 'Play') + '</span></a>';
       }).join('') + '</div></section>';
     }
-    h += '<section class="ls"><div class="ls-cab"><div><h2>' + (peque ? 'Juega tú solo' : 'Juegos disponibles') + '</h2></div></div><div class="lp-juegos-g">' + indiv.map(function (j) {
+    h += '<section class="ls"><div class="ls-cab"><div><h2' + (peque ? ' lang="en">Play on your own' : '>Juegos disponibles') + '</h2></div></div><div class="lp-juegos-g">' + indiv.map(function (j) {
       return '<a class="lp-jg" href="play.html#/' + j.id + '"><span class="lp-jg-a">' + AQPI.arte(j.id) + '</span><b>' + esc(j.n) + '</b>' + (peque ? '' : '<small>' + esc(j.cat) + ' · ' + j.min + ' min</small>') + '</a>';
     }).join('') + '</div></section>';
+    if (peque && window.AQLA_practicaCasa) h += window.AQLA_practicaCasa();
     var estrellas = mias.reduce(function (s, r) { return s + (r.juego === 'memory-match' ? r.aciertos : r.aciertos); }, 0);
-    h += '<section class="ls lr lr-2 lp-dos"><div><div class="ls-cab"><div><h2>' + (peque ? 'Tu progreso' : 'Tu progreso en AQ Play') + '</h2><p>Solo lo ves tú, tu familia y tu profesora.</p></div></div>' +
-      '<div class="lc lc-pad lp-prog"><div><b>' + mias.length + '</b><span>partidas</span></div><div><b class="lp-estr">' + I('star', 22) + estrellas + '</b><span>aciertos</span></div><div><b>' + (al ? esc(AQD.grupo(al.grupo).nombre) : '') + '</b><span>tu grupo</span></div></div>' +
-      (mias.length ? '<ul class="lp-lista lc">' + mias.slice(-4).reverse().map(function (r) { var j = AQPI.juego(r.juego) || { n: r.juego }; return '<li><span class="lp-li-a">' + AQPI.arte(r.juego) + '</span><div class="lp-li-t"><b>' + esc(j.n) + '</b><small>' + AQD.relativa(r.fecha) + ' · ' + (r.juego === 'memory-match' ? r.aciertos + ' parejas en ' + (r.intentos || r.total) + ' intentos' : r.aciertos + ' de ' + r.total) + '</small></div></li>'; }).join('') + '</ul>' : '<div class="lp-vacio lp-vacio-peq">' + I('sparkles', 20) + '<p>Cuando juegues, aquí verás tus resultados.</p></div>') + '</div>' +
-      '<div><div class="ls-cab"><div><h2>Muy pronto</h2><p>Más juegos que llegarán a AQ Play.</p></div></div><div class="lp-pronto">' + AQPI.JUEGOS.filter(function (j) { return j.estado === 'proximamente'; }).slice(0, 4).map(function (j) {
+    h += '<section class="ls lr lr-2 lp-dos"><div><div class="ls-cab"><div>' + (peque ? '<h2 lang="en">Your progress</h2><p lang="en">Only you, your family and your teacher can see this.</p>' : '<h2>Tu progreso en AQ Play</h2><p>Solo lo ves tú, tu familia y tu profesora.</p>') + '</div></div>' +
+      '<div class="lc lc-pad lp-prog"' + (peque ? ' lang="en"' : '') + '><div><b>' + mias.length + '</b><span>' + (peque ? 'games' : 'partidas') + '</span></div><div><b class="lp-estr">' + I('star', 22) + estrellas + '</b><span>' + (peque ? 'stars' : 'aciertos') + '</span></div><div><b>' + (al ? esc(AQD.grupo(al.grupo).nombre) : '') + '</b><span>' + (peque ? 'your group' : 'tu grupo') + '</span></div></div>' +
+      (mias.length ? '<ul class="lp-lista lc">' + mias.slice(-4).reverse().map(function (r) { var j = AQPI.juego(r.juego) || { n: r.juego }; return '<li><span class="lp-li-a">' + AQPI.arte(r.juego) + '</span><div class="lp-li-t"><b>' + esc(j.n) + '</b><small>' + (peque ? enRel(r.fecha) + ' · ' + (r.juego === 'memory-match' ? r.aciertos + ' pairs in ' + (r.intentos || r.total) + ' turns' : r.aciertos + '/' + r.total + ' correct') : AQD.relativa(r.fecha) + ' · ' + (r.juego === 'memory-match' ? r.aciertos + ' parejas en ' + (r.intentos || r.total) + ' intentos' : r.aciertos + ' de ' + r.total)) + '</small></div></li>'; }).join('') + '</ul>' : '<div class="lp-vacio lp-vacio-peq">' + I('sparkles', 20) + (peque ? '<p lang="en">Play a game and your results will appear here.</p>' : '<p>Cuando juegues, aquí verás tus resultados.</p>') + '</div>') + '</div>' +
+      '<div><div class="ls-cab"><div>' + (peque ? '<h2 lang="en">Coming soon</h2><p lang="en">More games are on their way to AQ Play.</p>' : '<h2>Muy pronto</h2><p>Más juegos que llegarán a AQ Play.</p>') + '</div></div><div class="lp-pronto">' + AQPI.JUEGOS.filter(function (j) { return j.estado === 'proximamente'; }).slice(0, 4).map(function (j) {
         return '<a class="lp-pronto-c" href="play.html#/' + j.id + '"><span>' + AQPI.arte(j.id) + '</span><b>' + esc(j.n) + '</b></a>';
       }).join('') + '</div></div></section>';
     h += '</div>';

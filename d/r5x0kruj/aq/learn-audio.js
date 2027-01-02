@@ -24,3 +24,7 @@ window.AQAUD_suena = function (texto, fin) {
   var p = a.play(); if (p && p.catch) p.catch(function () { acaba(false); });
   return true;
 };
+window.AQAUD_para = function () {
+  if (window.AQAUD_a) try { window.AQAUD_a.pause(); window.AQAUD_a.currentTime = 0; } catch (e) {}
+  if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch (e) {}
+};

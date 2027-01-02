@@ -556,9 +556,19 @@
   function iniciar() {
     if (!window.AQD) return;
     var d = AQD.d;
-    if (d.playFavoritos && d.playQuizzes && d.playHistorial && d.resultadosPlay) return;
+    if (d.playFavoritos && d.playQuizzes && d.playHistorial && d.resultadosPlay && d.semillaPlayPablo) return;
     AQD.guardar(function (d) {
       if (!d.resultadosPlay) d.resultadosPlay = [];
+      // Partidas de ejemplo de Pablo para que su progreso no salga vacío (ninguna es la tarea de Ana)
+      if (!d.semillaPlayPablo) {
+        d.resultadosPlay.unshift(
+          { juego: 'picture-detective', alumno: 'pablo', fecha: '2027-03-03', aciertos: 7, total: 8 },
+          { juego: 'word-builder', alumno: 'pablo', fecha: '2027-03-05', aciertos: 5, total: 6 },
+          { juego: 'memory-match', alumno: 'pablo', fecha: '2027-03-06', aciertos: 8, total: 8, intentos: 13 },
+          { juego: 'word-builder', alumno: 'pablo', fecha: '2027-03-08', aciertos: 6, total: 6 }
+        );
+        d.semillaPlayPablo = true;
+      }
       if (!d.playFavoritos) d.playFavoritos = { ana: ['listen-touch', 'picture-detective', 'classroom-quiz'], simona: ['classroom-quiz'], piti: ['listen-touch', 'memory-match'], angela: ['listen-touch', 'memory-match'] };
       if (!d.playHistorial) d.playHistorial = [
         { id: 'ph-1', juego: 'listen-touch', grupo: 'pri-mo', profesor: 'ana', fecha: '2027-03-04', tema: 'animals', modo: 'grupo', resumen: 'Red Team 8 · Blue Team 7' },

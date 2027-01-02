@@ -266,7 +266,7 @@
   function vistaInicio(el, ctx) {
     if (AQL.esProfesor()) { if (window.AQL_INICIO_PROFESOR) return window.AQL_INICIO_PROFESOR(el, ctx); el.innerHTML = '<div class="lc lc-pad">Inicio del profesorado en preparación.</div>'; return; }
     asegura();
-    if (ctx.u.infantil) return inicioInfantil(el, ctx);
+    if (ctx.u.infantil) { location.replace('#/play'); return; } // Infantil y Primaria entran directamente en AQ Play
     var al = alumnoId(), alumno = AQD.alumno(al), g = miGrupo(), prof = profeDe(g);
     var acts = AQD.actividadesDeAlumno(al);
     var lista = acts.map(function (a) { return { a: a, s: estadoAct(a, al) }; });
@@ -387,6 +387,14 @@
   }
   function media(p) { var v = ['reading', 'use', 'writing', 'listening', 'speaking'].map(function (k) { return p[k]; }).filter(function (x) { return x != null; }); return v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length) : null; }
 
+  /* Bloque “Practise at home” que AQ Play enseña a los peques */
+  window.AQLA_practicaCasa = function () {
+    var al = alumnoId(), hechas = (AQD.d.practicaLearn || []).filter(function (p) { return p.alumno === al; });
+    return '<section class="ls" lang="en"><div class="ls-cab"><div><h2>Practise at home</h2></div></div><div class="la-inf-tareas">' + ['pr-animals', 'pr-food'].map(function (id) {
+      var c = itemCat(id), r = hechas.filter(function (p) { return p.id === id; }).pop();
+      return '<a class="la-inf-t franja-' + c.comp + '" href="#/actividad/' + id + '"><span class="la-inf-t-ic">' + I(id === 'pr-food' ? 'circle-check' : 'book-a', 30) + '</span><b>' + esc(c.t) + '</b><span class="gris">' + c.n + ' questions · ' + c.min + ' min</span>' + (r ? AQL.tag('Done: ' + r.aciertos + '/' + r.total, 'ok') : AQL.tag('New', 'info', 'sparkles')) + '</a>';
+    }).join('') + '</div></section>';
+  };
   function inicioInfantil(el, ctx) {
     var al = alumnoId(), g = miGrupo(), prof = profeDe(g);
     var acts = AQD.actividadesDeAlumno(al).map(function (a) { return { a: a, s: estadoAct(a, al) }; });
@@ -1075,7 +1083,7 @@
       modo('practica', 'Modo práctica', 'Ves si aciertas en cada pregunta, con la explicación. El tiempo corre pero no hay límite.', 'lightbulb') +
       modo('examen', 'Modo examen', 'Temporizador de ' + LIM_MIN + ' minutos y resultados al final, como el día del examen.', 'timer') +
       '</div><div class="la-intro-n"><p>' + I('info', 16) + '<span>La puntuación en la Cambridge English Scale es orientativa: sirve para ver tu evolución y no equivale a un resultado oficial.</span></p>' +
-      '<p>' + I('headphones', 16) + '<span>El audio del Listening lo lee la voz del navegador en inglés británico. En la versión final se usarán grabaciones propias.</span></p></div>' +
+      '<p>' + I('headphones', 16) + '<span>El Listening es una grabación en inglés británico y se puede escuchar dos veces, como en el examen.</span></p></div>' +
       '<button type="button" class="lb lb-pri lb-gr la-intro-b" id="la-ex-go">Empezar el simulacro' + I('arrow-right', 18) + '</button>' + (ant ? '<p class="gris peq la-intro-p">Has hecho ' + ant + ' simulacros de B2 First. Al terminar verás la comparación.</p>' : '') + '</section></div></div>';
     el.innerHTML = h;
     $$('[data-modo]', el).forEach(function (b) { b.onclick = function () { EX.modo = b.dataset.modo; $$('[data-modo]', el).forEach(function (x) { x.setAttribute('aria-checked', x === b); }); }; });
@@ -1163,7 +1171,7 @@
       }).join('') + '</ol></div>';
     } else if (p.tipo === 'listen') {
       var quedan = MAX_ESCUCHAS - EX.escuchas, hay = 'speechSynthesis' in window;
-      h += '<div class="la-audio"><button type="button" class="la-audio-b" id="la-ex-play"' + (quedan <= 0 || !hay ? ' disabled' : '') + ' aria-label="Reproducir el audio">' + I(EX.sonando ? 'pause' : 'play', 26) + '</button><div><b id="la-audio-e">' + (EX.sonando ? 'Reproduciendo\u2026' : quedan <= 0 ? 'Ya has usado las dos escuchas' : 'Pulsa para escuchar') + '</b><small>Escuchas: ' + EX.escuchas + ' de ' + MAX_ESCUCHAS + ' · voz del navegador en inglés británico</small>' + (hay ? '' : '<small class="la-audio-no">' + I('volume-x', 14) + 'Este navegador no puede leer el audio. En la versión final será una grabación.</small>') + '</div>' + AQL.sim('Audio de demostración') + '</div>';
+      h += '<div class="la-audio"><button type="button" class="la-audio-b" id="la-ex-play"' + (quedan <= 0 ? ' disabled' : '') + ' aria-label="Reproducir el audio">' + I(EX.sonando ? 'pause' : 'play', 26) + '</button><div><b id="la-audio-e">' + (EX.sonando ? 'Reproduciendo\u2026' : quedan <= 0 ? 'Ya has usado las dos escuchas' : 'Pulsa para escuchar') + '</b><small>Escuchas: ' + EX.escuchas + ' de ' + MAX_ESCUCHAS + ' · grabación en inglés británico</small></div></div>';
       h += '<ol class="la-exq la-exq-l" lang="en-GB">' + p.items.map(function (it) { return '<li id="la-it-' + it.n + '"><span class="la-exq-n">' + it.n + '</span><div><p class="la-exq-q">' + esc(it.q) + '</p>' + opcionesB2(it, prac) + '</div></li>'; }).join('') + '</ol>';
     } else if (p.tipo === 'write') {
       var n = contar(EX.writing);
@@ -1176,7 +1184,7 @@
     var el = EX.el;
     $('#la-ex-salir').onclick = function () {
       var d = dialogo('<h2>¿Salir del simulacro?</h2><p class="gris" style="margin-top:8px">Tus respuestas se quedan guardadas mientras no cierres esta pestaña y el tiempo sigue corriendo.</p><div class="la-dlg-acc"><button type="button" class="lb lb-sec" data-cierra>Seguir</button><button type="button" class="lb lb-osc" id="la-ex-salir-ya">Salir</button></div>', this, 'Salir del simulacro');
-      $('#la-ex-salir-ya', d.el).onclick = function () { d.cierra(); if ('speechSynthesis' in window) speechSynthesis.cancel(); document.body.classList.remove('inmersivo'); AQL.ir('examen'); };
+      $('#la-ex-salir-ya', d.el).onclick = function () { d.cierra(); window.AQAUD_para(); document.body.classList.remove('inmersivo'); AQL.ir('examen'); };
     };
     $$('[data-parte]', el).forEach(function (b) { b.onclick = function () { irParte(+b.dataset.parte); }; });
     $$('[data-item]', el).forEach(function (b) { b.onclick = function () { var it = B2_ITEMS.filter(function (x) { return x.n === +b.dataset.item; })[0]; EX.foco = it.n; var i = B2.map(function (x) { return x.id; }).indexOf(it.parte); irParte(i, it.n); }; });
@@ -1202,7 +1210,7 @@
     });
     var ch = $('#la-ex-chk'); if (ch) ch.onclick = function () { p.items.forEach(function (it) { EX.chk[it.n] = true; }); pintaB2(); };
     var pl = $('#la-ex-play'); if (pl) pl.onclick = function () {
-      if (EX.sonando) { speechSynthesis.cancel(); EX.sonando = false; pintaB2(); return; }
+      if (EX.sonando) { window.AQAUD_para(); EX.sonando = false; pintaB2(); return; }
       if (EX.escuchas >= MAX_ESCUCHAS) return;
       EX.escuchas++; EX.sonando = true; pintaB2();
       habla(p.guion, function () { EX.sonando = false; if (EX.fase === 'haciendo' && B2[EX.parte].tipo === 'listen') pintaB2(); });
@@ -1218,7 +1226,7 @@
   }
   function irParte(i, n) {
     if (i < 0 || i >= B2.length) return;
-    if (EX.sonando && B2[i].tipo !== 'listen') { speechSynthesis.cancel(); EX.sonando = false; }
+    if (EX.sonando && B2[i].tipo !== 'listen') { window.AQAUD_para(); EX.sonando = false; }
     EX.parte = i; if (!n && B2[i].items[0]) EX.foco = B2[i].items[0].n;
     pintaB2();
     var t = n ? $('#la-it-' + n) : null;
@@ -1235,7 +1243,7 @@
     $('#la-ex-ok', d.el).onclick = function () { d.cierra(); entregaB2(); };
   }
   function entregaB2() {
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    window.AQAUD_para();
     var use = B2_ITEMS.filter(function (it) { return ['p1', 'p2', 'p3', 'p4'].indexOf(it.parte) > -1; }), rd = B2_ITEMS.filter(function (it) { return it.parte === 'p5'; }), ls = B2_ITEMS.filter(function (it) { return it.parte === 'l1'; });
     function ok(l) { return l.filter(correctaB2).length; }
     var partes = { reading: escala(ok(rd), rd.length), use: escala(ok(use), use.length), writing: null, listening: escala(ok(ls), ls.length), speaking: null };
@@ -1362,6 +1370,6 @@
   AQL.vista('examen/b2', vistaB2, { inmersivo: function () { return !!(EX && EX.fase === 'haciendo'); } });
   AQL.vista('examen/speaking', vistaSpeaking);
   AQL.vista('biblioteca', vistaBiblioteca);
-  window.addEventListener('hashchange', function () { if ('speechSynthesis' in window && !/examen\/b2/.test(location.hash)) speechSynthesis.cancel(); });
+  window.addEventListener('hashchange', function () { if (!/examen\/b2/.test(location.hash)) window.AQAUD_para(); });
   AQD.escuchar(function (m) { if (m === 'restablecer') { P = null; EX = null; FIL = null; EXSEL = null; } });
 })();

@@ -19,14 +19,13 @@
       { r: 'play', t: 'AQ Play', i: 'gamepad-2' }
     ];
     if (u.infantil) return [
-      { r: 'inicio', t: 'Inicio', i: 'house' },
       { r: 'play', t: 'AQ Play', i: 'gamepad-2' },
       { r: 'practice', t: 'Practice', i: 'target' }
     ];
     return [
       { r: 'inicio', t: 'Inicio', i: 'house' },
       { r: 'practice', t: 'Practice', i: 'target' },
-      { r: 'examen', t: 'Exam Preparation', i: 'graduation-cap' },
+      { r: 'examen', t: 'Exam Preparation', c: 'Exams', i: 'graduation-cap' },
       { r: 'biblioteca', t: 'Recursos', i: 'library' }
     ];
   }
@@ -65,7 +64,7 @@
   function pinta() {
     var ruta = AQL.ruta(); var base = ruta.split('/')[0];
     var nav = document.getElementById('ln-nav');
-    if (nav) nav.innerHTML = navDe(u).map(function (n) { return '<a href="#/' + n.r + '"' + (base === n.r ? ' aria-current="page"' : '') + '>' + I(n.i, 17) + n.t + '</a>'; }).join('');
+    if (nav) nav.innerHTML = navDe(u).map(function (n) { return '<a href="#/' + n.r + '"' + (base === n.r ? ' aria-current="page"' : '') + '>' + I(n.i, 17) + (n.c ? '<span class="ln-l">' + n.t + '</span><span class="ln-c">' + n.c + '</span>' : n.t) + '</a>'; }).join('');
     if (nav) { var act = nav.querySelector('[aria-current]'); if (act && act.offsetLeft + act.offsetWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - 8; }
     var v = null; for (var i = 0; i < vistas.length; i++) if (ruta === vistas[i].p || ruta.indexOf(vistas[i].p + '/') === 0) { v = vistas[i]; break; }
     document.body.classList.toggle('inmersivo', !!(v && v.o.inmersivo && (typeof v.o.inmersivo !== 'function' || v.o.inmersivo(ruta))));

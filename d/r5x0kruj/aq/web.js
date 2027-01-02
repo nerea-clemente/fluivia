@@ -90,7 +90,7 @@
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
   function inicio() {
-    test.innerHTML = '<div class="resultado"><div class="nivel-grande" style="font-size:40px">A1–C1</div>' +
+    test.innerHTML = '<div class="resultado"><div class="nivel-grande" style="font-size:34px;white-space:nowrap;width:auto;min-width:120px;padding:0 18px">A1–C1</div>' +
       '<h3>Dos partes, unos 15 minutos</h3><p>Primero, hasta 30 preguntas de gramática y vocabulario que van de A1 a C1 y se vuelven más difíciles poco a poco. Después, un texto corto de tu nivel con 3 preguntas de comprensión (Reading). Si un bloque te cuesta, la prueba termina ahí y no tienes que seguir. Si no sabes una respuesta, marca “No lo sé” en lugar de adivinar.</p>' +
       '<button class="btn btn-rojo" type="button" id="empezar" style="margin-top:26px">Realizar prueba de nivel</button></div>';
     document.getElementById("empezar").addEventListener("click", function () { bloque = 0; k = 0; hechas = 0; puntos = [0, 0, 0, 0, 0]; pregunta(); });

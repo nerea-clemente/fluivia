@@ -594,3 +594,11 @@ body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
   .py-consigna { position: relative; }
   .py-consigna .py-fb { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; white-space: nowrap; z-index: 2; }
 }
+
+/* Bocadillos de Pip: blancos, sin borde negro, sombra suave y piquito hacia Pip */
+.py-bocadillo, .py-pip-pop-t { background: #fff; border: 0; border-radius: 18px; color: var(--py-k); box-shadow: none; filter: drop-shadow(0 2px 1px rgba(31, 43, 64, .08)) drop-shadow(0 8px 18px rgba(31, 43, 64, .14)); }
+.py-bocadillo { padding: 13px 18px; font-size: 18px; font-weight: 800; letter-spacing: -.005em; margin-bottom: 38px; }
+.py-pip-g .py-bocadillo { font-size: 22px; padding: 15px 22px; }
+.py-pip-pop-t { padding: 10px 16px; font-size: 20px; font-weight: 800; margin-bottom: 64px; }
+.py-bocadillo::before, .py-pip-pop-t::before { content: ""; position: absolute; left: -10px; bottom: 14px; width: 14px; height: 16px; background: #fff; border: 0; border-radius: 0; transform: none; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+@media (max-width: 560px) { .py-pip-pop-t { font-size: 16px; padding: 7px 12px; margin-bottom: 40px; } .py-bocadillo { font-size: 16px; } .py-pip-g .py-bocadillo { font-size: 19px; } }
