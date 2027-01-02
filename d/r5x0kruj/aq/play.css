@@ -589,5 +589,8 @@ body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
 @media (max-width: 560px) { .py-pip-pop { left: 6px; bottom: 6px; } .py-pip-pop-fig { width: 78px; } .py-pip-pop-t { font-size: 16px; padding: 7px 12px; margin-bottom: 44px; } }
 @media (prefers-reduced-motion: reduce) { .py-pip-pop { transition: opacity .15s; transform: none; } }
 
-/* La frase de la instrucción queda en el centro: el botón de audio no la desplaza */
-.py-oir + .py-frase { margin-right: calc(clamp(56px, 8vh, 92px) + clamp(12px, 1.4vw, 22px)); }
+/* Pantallas grandes: el aviso (“Try again!”) ocupa el hueco entre la instrucción y las tarjetas sin moverlas */
+@media (min-width: 700px) {
+  .py-consigna { position: relative; }
+  .py-consigna .py-fb { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; white-space: nowrap; z-index: 2; }
+}

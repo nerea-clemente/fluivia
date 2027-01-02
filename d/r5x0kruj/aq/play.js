@@ -606,20 +606,33 @@
     }
     return mejor;
   }
+  // En pantallas grandes, la instrucción queda centrada en vertical entre el marcador y las tarjetas:
+  // el espacio libre se reparte arriba y abajo, y entre la instrucción y las tarjetas queda el hueco del aviso
+  var HUECO_AVISO = 64;
+  function centraVertical(t, g) {
+    var c = document.getElementById('py-consigna'); if (!c) return;
+    if (window.innerWidth < 700 || t.classList.contains('py-pd-scroll')) { c.style.marginTop = ''; t.style.paddingTop = ''; t.style.alignItems = ''; return; }
+    var libre = t.clientHeight - g.offsetHeight - HUECO_AVISO;
+    if (libre <= 0) { c.style.marginTop = ''; t.style.paddingTop = ''; t.style.alignItems = ''; return; }
+    c.style.marginTop = Math.floor(libre / 2) + 'px'; t.style.paddingTop = HUECO_AVISO + 'px'; t.style.alignItems = 'flex-start';
+  }
   function ajusta() {
     var t = document.getElementById('py-tablero'); if (!t || !G) return;
-    var g = t.querySelector('[data-rejilla]'); if (!g) return;
+    var c0 = document.getElementById('py-consigna'); if (c0) c0.style.marginTop = ''; t.style.paddingTop = ''; t.style.alignItems = '';
+    var g = t.querySelector('[data-rejilla]');
+    if (!g) { var wb = t.querySelector(':scope > .py-wb'); if (wb) centraVertical(t, wb); return; }
     if (g.dataset.rejilla === 'escena') {
-      var rz = P.ESCENA.W / P.ESCENA.H, an = Math.min(t.clientWidth, Math.max(t.clientHeight, 160) * rz), corta = an / rz < 200;
+      var rz = P.ESCENA.W / P.ESCENA.H, an = Math.min(t.clientWidth, Math.max(t.clientHeight - HUECO_AVISO, 160) * rz), corta = an / rz < 200;
       if (corta) an = Math.min(Math.max(t.clientHeight - 90, 210), 300) * rz;
-      t.classList.toggle('py-pd-scroll', corta); g.style.width = an + 'px'; return; }
+      t.classList.toggle('py-pd-scroll', corta); g.style.width = an + 'px'; centraVertical(t, g); return; }
     var n = g.children.length, asp = +g.dataset.aspecto || 1, gap = window.innerWidth < 700 ? 10 : Math.round(Math.min(window.innerWidth, window.innerHeight) * .022);
-    var W = t.clientWidth, H = t.clientHeight;
+    var W = t.clientWidth, H = t.clientHeight - (window.innerWidth < 700 ? 0 : HUECO_AVISO + 50);
     if (window.innerWidth < 700) H = Math.max(240, window.innerHeight - t.getBoundingClientRect().top - 16);
     var m = rejilla(n, W, H, asp, gap);
     g.style.gridTemplateColumns = 'repeat(' + m.c + ', ' + Math.floor(m.lado) + 'px)';
     g.style.gap = gap + 'px';
     g.style.setProperty('--lado', Math.floor(m.lado) + 'px');
+    centraVertical(t, g);
   }
   window.addEventListener('resize', ajusta);
   document.addEventListener('fullscreenchange', function () { document.body.classList.toggle('py-fs', !!document.fullscreenElement); setTimeout(ajusta, 60); var b = raiz.querySelector('[data-acc="completa"]'); if (b) b.setAttribute('aria-label', document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'); });
@@ -763,7 +776,7 @@
       '<div class="py-wb-huecos" id="py-huecos" aria-label="Palabra"></div>' +
       '<div class="py-wb-fichas" id="py-fichas" role="group" aria-label="Letras"></div>' +
       '<div class="py-wb-acc"><button type="button" class="py-b py-b-sec" data-wb="borrar">' + I('arrow-left', 18) + 'Borrar</button>' + (esProfe ? '<button type="button" class="py-b py-b-fant" data-wb="solucion">' + I('eye', 18) + 'Ver la solución</button>' : '') + '</div></div>';
-    pintaFichas();
+    pintaFichas(); ajusta();
     G.solucion = function () { return '“' + q.x.w + '”'; };
     G.revelar = function () { q.hueco = q.letras.map(function (l) { var i = -1; q.fichas.forEach(function (f, k) { if (i < 0 && f === l) i = k; }); return i; }); q.resuelto = true; pintaFichas(); document.getElementById('py-huecos').classList.add('bien'); };
     G.audio = function () { Voz.decir(q.x.w); };
