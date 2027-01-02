@@ -46,6 +46,7 @@
 
   /* Voz generada por el navegador (solo para la demo) */
   function habla(texto) {
+    if (window.AQAUD_suena && window.AQAUD_suena(texto)) return;
     try {
       if (!('speechSynthesis' in window)) { AQD.simulado('Este navegador no tiene voz sintética. En producción se subiría una grabación.'); return; }
       window.speechSynthesis.cancel();

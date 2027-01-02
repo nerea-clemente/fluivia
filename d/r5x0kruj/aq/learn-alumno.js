@@ -55,6 +55,7 @@
   function buscaVoz() { if (!('speechSynthesis' in window)) return; var v = speechSynthesis.getVoices(); voz = v.filter(function (x) { return x.lang === 'en-GB'; })[0] || v.filter(function (x) { return /^en/.test(x.lang); })[0] || null; }
   if ('speechSynthesis' in window) { buscaVoz(); speechSynthesis.onvoiceschanged = buscaVoz; }
   function habla(texto, fin) {
+    if (window.AQAUD_suena && window.AQAUD_suena(texto, fin)) return true;
     if (!('speechSynthesis' in window)) { if (fin) fin(false); return false; }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(texto); u.lang = 'en-GB'; u.rate = 0.95; if (voz) u.voice = voz;
