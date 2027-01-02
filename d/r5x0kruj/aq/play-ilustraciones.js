@@ -617,53 +617,53 @@
   /* Escenas de Picture Detective (láminas de AQ). Zonas en % de la imagen: [izquierda, arriba, ancho, alto]. */
   function o(id, w, p, z) { return { id: id, w: w, p: p, z: z }; }
   var ESCENAS_PD = [
-    { id: 'salon', t: 'The living room', img: 'escena-pd-salon', W: 747, H: 198, objetivos: [
-      o('sa-plant', 'plant', 'on the floor', [0, 10, 11, 72]), o('sa-globe', 'globe', 'on the bookcase', [21, 0, 7, 22]), o('sa-books', 'book', 'on the shelf', [15, 28, 12, 22]),
-      o('sa-lamp', 'lamp', 'next to the sofa', [29, 5, 8, 76]), o('sa-picture', 'picture', 'on the wall', [49, 0, 10, 24]), o('sa-yellow', 'yellow cushion', 'on the sofa', [40, 36, 9, 24]),
-      o('sa-red', 'red cushion', 'on the sofa', [57, 36, 8, 22]), o('sa-dog', 'dog', 'on the rug', [43, 69, 13, 27]), o('sa-ball', 'ball', 'next to the dog', [57, 83, 5, 16]),
-      o('sa-cup', 'cup', 'on the table', [65, 60, 6, 16]), o('sa-window', 'window', 'next to the TV', [68, 0, 13, 44]), o('sa-tv', 'TV', 'on the cupboard', [85, 17, 13, 45]),
-      o('sa-fox', 'fox', 'next to the bookcase', [11, 42, 12, 58])] },
-    { id: 'clase', t: 'The classroom', img: 'escena-pd-clase', W: 746, H: 198, objetivos: [
-      o('cl-plant', 'plant', 'on the bookcase', [4, 0, 12, 28]), o('cl-bookcase', 'bookcase', 'next to the fox', [1, 29, 12, 55]), o('cl-fox', 'fox', 'next to the bookcase', [13, 18, 16, 80]),
-      o('cl-flag', 'flag', 'on the wall', [29, 0, 14, 35]), o('cl-board', 'board', 'next to the flag', [44, 0, 33, 52]), o('cl-book', 'book', 'on the desk', [33, 58, 9, 17]),
-      o('cl-globe', 'globe', 'on the teacher’s desk', [69, 26, 8, 36]), o('cl-pot', 'pencil pot', 'on the teacher’s desk', [85, 22, 8, 36]), o('cl-chair', 'chair', 'in front of the desk', [30, 78, 9, 22])] },
-    { id: 'dormitorio', t: 'The bedroom', img: 'escena-pd-dormitorio', W: 747, H: 192, objetivos: [
-      o('do-lamp', 'lamp', 'on the bedside table', [6, 20, 6, 38]), o('do-clock', 'clock', 'on the bedside table', [10, 42, 5, 18]), o('do-star', 'star', 'on the bed', [26, 33, 8, 22]),
-      o('do-window', 'window', 'above the bed', [23, 0, 22, 32]), o('do-books', 'book', 'on the shelf', [49, 2, 8, 20]), o('do-plant', 'plant', 'on the shelf', [58, 0, 7, 23]),
-      o('do-bag', 'bag', 'next to the fox', [66, 43, 9, 38]), o('do-book', 'book', 'on the floor', [59, 77, 12, 21]), o('do-wardrobe', 'wardrobe', 'next to the bag', [75, 0, 16, 72]),
-      o('do-ball', 'ball', 'on the floor', [82, 79, 6, 20]), o('do-skate', 'skateboard', 'next to the wardrobe', [91, 38, 8, 58])] },
-    { id: 'cocina', t: 'The kitchen', img: 'escena-pd-cocina', W: 746, H: 192, objetivos: [
-      o('co-photo', 'photo', 'on the fridge', [11, 27, 7, 26]), o('co-plant', 'plant', 'on the floor', [0, 45, 6, 55]), o('co-plant2', 'plant', 'on the counter', [24, 2, 10, 40]),
-      o('co-window', 'window', 'above the sink', [36, 0, 23, 30]), o('co-sink', 'sink', 'under the window', [48, 30, 10, 12]), o('co-pot', 'pot', 'on the cooker', [75, 25, 9, 19]),
-      o('co-cooker', 'cooker', 'next to the fox', [72, 47, 13, 48]), o('co-toaster', 'toaster', 'on the counter', [88, 17, 11, 27]), o('co-bowl', 'fruit bowl', 'on the table', [30, 58, 11, 30]),
-      o('co-milk', 'glass of milk', 'on the table', [44, 63, 6, 24]), o('co-plate', 'plate', 'on the table', [48, 86, 10, 14]), o('co-chair', 'chair', 'next to the fridge', [15, 68, 10, 32]),
-      o('co-fox', 'fox', 'at the table', [55, 39, 13, 45])] },
-    { id: 'granja', t: 'The farm', img: 'escena-pd-granja', W: 747, H: 166, objetivos: [
-      o('gr-barn', 'barn', 'behind the tractor', [16, 0, 21, 42]), o('gr-tractor', 'tractor', 'next to the barn', [5, 32, 18, 62]), o('gr-hay', 'hay bale', 'in front of the barn', [26, 70, 13, 28]),
-      o('gr-cow', 'cow', 'in the field', [39, 20, 18, 62]), o('gr-pig', 'pig', 'next to the cow', [59, 30, 12, 44]), o('gr-sheep', 'sheep', 'next to the pig', [74, 30, 11, 52]),
-      o('gr-hen', 'chicken', 'in front of the pig', [54, 60, 9, 40]), o('gr-chick', 'chick', 'next to the chicken', [65, 70, 10, 27]), o('gr-tree', 'tree', 'behind the sheep', [74, 0, 14, 22]),
-      o('gr-fox', 'fox', 'with a hat', [88, 32, 12, 68])] },
-    { id: 'parque', t: 'The park', img: 'escena-pd-parque', W: 746, H: 166, objetivos: [
-      o('pa-bike', 'bike', 'next to the tree', [2, 36, 18, 55]), o('pa-tree', 'tree', 'behind the bench', [20, 0, 17, 36]), o('pa-bench', 'bench', 'next to the lamp post', [28, 38, 17, 40]),
-      o('pa-lamp', 'lamp post', 'next to the bench', [45, 3, 6, 73]), o('pa-flower', 'flower', 'on the grass', [23, 76, 5, 22]), o('pa-ball', 'ball', 'on the grass', [35, 76, 7, 24]),
-      o('pa-kite', 'kite', 'in the sky', [72, 0, 8, 26]), o('pa-cloud', 'cloud', 'in the sky', [56, 8, 11, 12]), o('pa-fox', 'fox', 'with the kite', [51, 24, 13, 76]),
-      o('pa-duck', 'duck', 'in the pond', [76, 52, 9, 32]), o('pa-duckling', 'duckling', 'next to the duck', [85, 70, 6, 20])] },
-    { id: 'zoo', t: 'The zoo', img: 'escena-pd-zoo', W: 747, H: 173, objetivos: [
-      o('zo-elephant', 'elephant', 'behind the fence', [1, 2, 27, 66]), o('zo-giraffe', 'giraffe', 'next to the elephant', [29, 0, 14, 70]), o('zo-lion', 'lion', 'on the rock', [53, 2, 14, 50]),
-      o('zo-monkey', 'monkey', 'in the tree', [71, 0, 10, 40]), o('zo-zebra', 'zebra', 'next to the monkey', [80, 15, 19, 70]), o('zo-fox', 'fox', 'in front of the fence', [40, 40, 14, 60])] },
-    { id: 'londres', t: 'London', img: 'escena-pd-londres', W: 746, H: 173, objetivos: [
-      o('lo-phone', 'phone box', 'next to the lamp post', [2, 14, 11, 82]), o('lo-lamp', 'lamp post', 'next to the phone box', [15, 0, 6, 95]), o('lo-bus', 'bus', 'on the road', [22, 23, 21, 65]),
-      o('lo-tower', 'clock tower', 'next to the bus', [44, 0, 6, 78]), o('lo-wheel', 'big wheel', 'behind the fence', [58, 2, 13, 56]), o('lo-fox', 'fox', 'with a camera', [70, 25, 14, 75]),
-      o('lo-shop', 'shop', 'next to the fox', [89, 5, 11, 50]), o('lo-plant', 'plant', 'in front of the shop', [85, 56, 5, 30])] },
-    { id: 'super', t: 'The supermarket', img: 'escena-pd-super', W: 747, H: 176, objetivos: [
-      o('su-apple', 'apple', 'on the top shelf', [15, 0, 12, 22]), o('su-banana', 'banana', 'on the top shelf', [27, 0, 8, 20]), o('su-tomato', 'tomato', 'on the middle shelf', [7, 32, 11, 22]),
-      o('su-orange', 'orange', 'on the middle shelf', [28, 28, 8, 24]), o('su-lettuce', 'lettuce', 'on the bottom shelf', [9, 58, 14, 26]), o('su-fox', 'fox', 'next to the trolley', [35, 10, 19, 88]),
-      o('su-trolley', 'trolley', 'next to the fox', [56, 72, 16, 26]), o('su-milk', 'milk', 'in the trolley', [65, 42, 4, 28]), o('su-bread', 'bread', 'in the trolley', [69, 47, 5, 25])] },
-    { id: 'playa', t: 'The beach', img: 'escena-pd-playa', W: 746, H: 176, objetivos: [
-      o('pl-umbrella', 'umbrella', 'above the deckchair', [0, 0, 22, 34]), o('pl-chair', 'deckchair', 'under the umbrella', [1, 40, 16, 55]), o('pl-ball', 'beach ball', 'next to the deckchair', [19, 55, 10, 40]),
-      o('pl-fox', 'fox', 'with sunglasses', [29, 18, 17, 80]), o('pl-bucket', 'bucket', 'next to the sandcastle', [48, 65, 8, 30]), o('pl-castle', 'sandcastle', 'next to the bucket', [55, 20, 10, 62]),
-      o('pl-shell', 'shell', 'in front of the sandcastle', [57, 82, 5, 17]), o('pl-gull', 'seagull', 'on the rock', [66, 0, 7, 28]), o('pl-star', 'starfish', 'on the sand', [68, 70, 7, 22]),
-      o('pl-towel', 'towel', 'on the sand', [75, 72, 19, 25]), o('pl-house', 'lighthouse', 'on the island', [89, 0, 5, 24])] }
+    { id: 'salon', t: 'The living room', img: 'escena-pd-salon', W: 1536, H: 1024, objetivos: [
+      o('sa-plant', 'plant', 'on the floor', [1, 30, 13, 40]), o('sa-globe', 'globe', 'on the bookcase', [19, 24, 9, 14]), o('sa-books', 'book', 'on the shelf', [18, 44, 8, 6]),
+      o('sa-lamp', 'lamp', 'next to the sofa', [28, 30, 9, 40]), o('sa-picture', 'picture', 'on the wall', [44, 25, 14, 15]), o('sa-yellow', 'yellow cushion', 'on the sofa', [39, 46, 9, 11]),
+      o('sa-red', 'red cushion', 'on the sofa', [54, 46, 9, 11]), o('sa-dog', 'dog', 'on the rug', [36, 66, 17, 13]), o('sa-ball', 'ball', 'next to the dog', [54, 72, 5, 8]),
+      o('sa-cup', 'cup', 'on the table', [69, 59, 7, 9]), o('sa-window', 'window', 'next to the TV', [64, 23, 20, 27]), o('sa-tv', 'TV', 'on the cupboard', [84, 37, 15, 21]),
+      o('sa-fox', 'fox', 'next to the bookcase', [8, 50, 16, 30])] },
+    { id: 'clase', t: 'The classroom', img: 'escena-pd-clase', W: 1536, H: 1024, objetivos: [
+      o('cl-plant', 'plant', 'on the bookcase', [4, 17, 18, 19]), o('cl-bookcase', 'bookcase', 'next to the fox', [1, 36, 19, 41]), o('cl-fox', 'fox', 'next to the bookcase', [20, 34, 20, 43]),
+      o('cl-flag', 'flag', 'on the wall', [28, 12, 21, 21]), o('cl-board', 'board', 'next to the flag', [50, 11, 41, 33]), o('cl-book', 'book', 'on the desk', [46, 55, 13, 10]),
+      o('cl-globe', 'globe', 'on the teacher’s desk', [70, 35, 11, 21]), o('cl-pot', 'pencil pot', 'on the teacher’s desk', [88, 41, 8, 15]), o('cl-chair', 'chair', 'in front of the desk', [36, 65, 18, 29])] },
+    { id: 'dormitorio', t: 'The bedroom', img: 'escena-pd-dormitorio', W: 1536, H: 1024, objetivos: [
+      o('do-lamp', 'lamp', 'on the bedside table', [3, 37, 8, 20]), o('do-clock', 'clock', 'on the bedside table', [8.5, 50, 6.5, 10]), o('do-star', 'star', 'on the bed', [26, 50, 10, 14]),
+      o('do-window', 'window', 'above the bed', [17.5, 17, 25, 28]), o('do-books', 'book', 'on the shelf', [46.5, 24.5, 5.5, 11]), o('do-plant', 'plant', 'on the shelf', [54, 21, 9, 14]),
+      o('do-bag', 'bag', 'next to the fox', [59, 55, 12, 22]), o('do-book', 'book', 'on the floor', [50, 77, 18, 11]), o('do-wardrobe', 'wardrobe', 'next to the bag', [68, 22, 26, 49]),
+      o('do-ball', 'ball', 'on the floor', [77, 73, 8.5, 12]), o('do-skate', 'skateboard', 'next to the wardrobe', [87.5, 47, 10, 31])] },
+    { id: 'cocina', t: 'The kitchen', img: 'escena-pd-cocina', W: 1536, H: 1024, objetivos: [
+      o('co-photo', 'photo', 'on the fridge', [17, 25, 10, 15]), o('co-plant', 'plant', 'on the floor', [0.5, 35, 14, 40]), o('co-plant2', 'plant', 'on the counter', [30, 23, 9, 18]),
+      o('co-window', 'window', 'above the sink', [39, 8, 28, 26]), o('co-sink', 'sink', 'under the window', [45.5, 30, 16, 13]), o('co-pot', 'pot', 'on the cooker', [69, 27, 12, 12]),
+      o('co-cooker', 'cooker', 'next to the fox', [66.5, 37, 14, 28]), o('co-toaster', 'toaster', 'on the counter', [85, 27, 14, 14]), o('co-bowl', 'fruit bowl', 'on the table', [30, 55, 14, 17]),
+      o('co-milk', 'glass of milk', 'on the table', [46, 58, 6.5, 14]), o('co-plate', 'plate', 'on the table', [53.5, 64, 13, 8]), o('co-chair', 'chair', 'next to the fridge', [15, 51, 14, 39]),
+      o('co-fox', 'fox', 'at the table', [74.5, 46, 21, 39])] },
+    { id: 'granja', t: 'The farm', img: 'escena-pd-granja', W: 1536, H: 1024, objetivos: [
+      o('gr-barn', 'barn', 'behind the tractor', [13, 25, 27, 27]), o('gr-tractor', 'tractor', 'next to the barn', [1, 44, 26, 32]), o('gr-hay', 'hay bale', 'in front of the barn', [27, 67, 15, 14]),
+      o('gr-cow', 'cow', 'in the field', [33, 40, 21, 26]), o('gr-pig', 'pig', 'next to the cow', [53, 47, 14, 19]), o('gr-sheep', 'sheep', 'next to the pig', [66.5, 43, 13.5, 22]),
+      o('gr-hen', 'chicken', 'in front of the pig', [49.5, 61, 11, 22]), o('gr-chick', 'chick', 'next to the chicken', [61.5, 70, 7, 11]), o('gr-tree', 'tree', 'behind the sheep', [66, 8, 32, 34]),
+      o('gr-fox', 'fox', 'with a hat', [79, 48, 18, 37])] },
+    { id: 'parque', t: 'The park', img: 'escena-pd-parque', W: 1536, H: 1024, objetivos: [
+      o('pa-bike', 'bike', 'next to the tree', [0.5, 48, 24, 26]), o('pa-tree', 'tree', 'behind the bench', [5, 3, 40, 44]), o('pa-bench', 'bench', 'next to the lamp post', [25, 50, 21, 22]),
+      o('pa-lamp', 'lamp post', 'next to the bench', [44.5, 28, 7, 42]), o('pa-flower', 'flower', 'on the grass', [14, 77, 12, 16]), o('pa-ball', 'ball', 'on the grass', [33, 74, 12, 19]),
+      o('pa-kite', 'kite', 'in the sky', [80, 17, 14, 18]), o('pa-cloud', 'cloud', 'in the sky', [57.5, 7, 18, 13]), o('pa-fox', 'fox', 'with the kite', [51, 38, 20, 41]),
+      o('pa-duck', 'duck', 'in the pond', [77, 60, 12, 16]), o('pa-duckling', 'duckling', 'next to the duck', [90, 67, 8, 10])] },
+    { id: 'zoo', t: 'The zoo', img: 'escena-pd-zoo', W: 1536, H: 1024, objetivos: [
+      o('zo-elephant', 'elephant', 'behind the fence', [1.5, 27, 31, 38]), o('zo-giraffe', 'giraffe', 'next to the elephant', [31, 21, 15, 43]), o('zo-lion', 'lion', 'on the rock', [48.5, 28, 19, 31]),
+      o('zo-monkey', 'monkey', 'in the tree', [73, 15, 12, 19]), o('zo-zebra', 'zebra', 'next to the monkey', [70.5, 37, 25, 33]), o('zo-fox', 'fox', 'in front of the fence', [21.5, 58, 21, 37])] },
+    { id: 'londres', t: 'London', img: 'escena-pd-londres', W: 1536, H: 1024, objetivos: [
+      o('lo-phone', 'phone box', 'next to the lamp post', [3.5, 42, 11, 35]), o('lo-lamp', 'lamp post', 'next to the phone box', [14.5, 31, 5, 47]), o('lo-bus', 'bus', 'on the road', [20, 49, 21.5, 23]),
+      o('lo-tower', 'clock tower', 'next to the bus', [43, 22, 7, 37]), o('lo-wheel', 'big wheel', 'behind the fence', [55, 28, 17, 25]), o('lo-fox', 'fox', 'with a camera', [60.5, 53, 12, 26]),
+      o('lo-shop', 'shop', 'next to the fox', [72.5, 27, 23, 49]), o('lo-plant', 'plant', 'in front of the shop', [74, 62, 7, 15])] },
+    { id: 'super', t: 'The supermarket', img: 'escena-pd-super', W: 1536, H: 1024, objetivos: [
+      o('su-apple', 'apple', 'on the top shelf', [8, 18, 22, 16]), o('su-banana', 'banana', 'on the top shelf', [31, 17, 13, 17]), o('su-tomato', 'tomato', 'on the middle shelf', [8.5, 40, 20, 14]),
+      o('su-orange', 'orange', 'on the middle shelf', [29.5, 39, 15, 15]), o('su-lettuce', 'lettuce', 'on the bottom shelf', [9, 59, 36, 15]), o('su-fox', 'fox', 'next to the trolley', [46, 22, 26, 65]),
+      o('su-trolley', 'trolley', 'next to the fox', [71, 56, 26, 32]), o('su-milk', 'milk', 'in the trolley', [78.5, 47, 9, 22]), o('su-bread', 'bread', 'in the trolley', [86, 45, 10, 25])] },
+    { id: 'playa', t: 'The beach', img: 'escena-pd-playa', W: 1536, H: 1024, objetivos: [
+      o('pl-umbrella', 'umbrella', 'above the deckchair', [0.5, 17, 32, 25]), o('pl-chair', 'deckchair', 'under the umbrella', [2.5, 45, 23, 31]), o('pl-ball', 'beach ball', 'next to the deckchair', [15, 71, 13.5, 21]),
+      o('pl-fox', 'fox', 'with sunglasses', [27.5, 35, 22, 45]), o('pl-bucket', 'bucket', 'next to the sandcastle', [51, 63, 9.5, 14]), o('pl-castle', 'sandcastle', 'next to the bucket', [60.5, 44, 19, 31]),
+      o('pl-shell', 'shell', 'in front of the sandcastle', [65, 72, 9, 8.5]), o('pl-gull', 'seagull', 'on the rock', [68, 23, 10, 13]), o('pl-star', 'starfish', 'on the sand', [52, 80, 12, 13]),
+      o('pl-towel', 'towel', 'on the sand', [67.5, 76, 30, 19]), o('pl-house', 'lighthouse', 'on the island', [79.5, 16, 20, 22])] }
   ];
   function usarEscena(id) {
     var e = ESCENAS_PD.filter(function (x) { return x.id === id; })[0] || ESCENAS_PD[0];
