@@ -1044,7 +1044,7 @@
   function ruta() {
     var partes = location.hash.replace(/^#\/?/, '').split('/');
     idJuego = partes[0] || '';
-    if (!idJuego) { location.replace('learn.html#/play'); return; }
+    if (!idJuego || (esAlumno && !u.infantil)) { location.replace('learn.html#/play'); return; }
     J = P.juego(idJuego);
     act = partes[1] ? AQD.actividad(partes[1]) : null;
     if (act && (!esAlumno || act.tipo !== 'AQ Play')) act = esAlumno ? null : act;

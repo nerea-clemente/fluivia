@@ -193,6 +193,13 @@
     AQPI.iniciar();
     document.title = 'AQ Play · AQ Learn';
     var u = ctx.u || AQD.usuario();
+    // AQ Play es para Infantil, Primaria y la clase: el alumnado de Secundaria no lo tiene
+    if (u.rol === 'alumno' && !u.infantil) {
+      el.innerHTML = '<section class="ls lp-no" style="max-width:640px;margin:48px auto"><h1 style="margin-bottom:12px">AQ Play es para Infantil, Primaria y la clase</h1>' +
+        '<p class="gris">' + u.corto + ' está en Secundaria, así que en su AQ Learn tiene Practice y Exam Preparation en lugar de juegos.</p>' +
+        '<p style="margin-top:24px"><a class="lb lb-pri lb-gr" href="learn.html?como=pablo#/play">Ver AQ Play como Pablo (Primaria)</a></p></section>';
+      return;
+    }
     if (AQL.esProfesor()) vistaProfe(el, u); else vistaAlumno(el, u);
   });
 })();

@@ -27,7 +27,6 @@
       { r: 'inicio', t: 'Inicio', i: 'house' },
       { r: 'practice', t: 'Practice', i: 'target' },
       { r: 'examen', t: 'Exam Preparation', i: 'graduation-cap' },
-      { r: 'play', t: 'AQ Play', i: 'gamepad-2' },
       { r: 'biblioteca', t: 'Recursos', i: 'library' }
     ];
   }

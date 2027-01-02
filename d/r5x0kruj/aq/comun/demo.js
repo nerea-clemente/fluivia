@@ -47,7 +47,7 @@
       '<a href="index.html"' + (prod === 'web' ? ' aria-current="true"' : '') + '><span class="fv-larga">AQ </span>Website</a>' +
       '<a href="portal.html"' + (prod === 'portal' ? ' aria-current="true"' : '') + '><span class="fv-larga">AQ </span>Portal</a>' +
       '<a href="learn.html#/inicio"' + (prod === 'learn' ? ' aria-current="true"' : '') + '><span class="fv-larga">AQ </span>Learn</a>' +
-      '<a href="learn.html#/play"' + (prod === 'play' ? ' aria-current="true"' : '') + '><span class="fv-larga">AQ </span>Play</a>' +
+      '<a href="' + (AQD.usuario().rol === 'alumno' && !AQD.usuario().infantil ? 'learn.html?como=pablo#/play' : 'learn.html#/play') + '"' + (prod === 'play' ? ' aria-current="true"' : '') + '><span class="fv-larga">AQ </span>Play</a>' +
     '</nav>' +
     '<div class="fv-demo-der">' +
       '<label for="fv-como">Ver como</label><select id="fv-como" aria-label="Ver la demo como">' + opciones + '</select>' +
