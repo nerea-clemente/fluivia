@@ -588,3 +588,9 @@ body.play { --py-crema: #FFF8EE; --py-borde: #E3D6C2; }
 .py-pip-pop-t::before { content: ""; position: absolute; left: -13px; bottom: 14px; width: 20px; height: 20px; background: #fff; border-left: 3px solid var(--py-k); border-bottom: 3px solid var(--py-k); transform: rotate(45deg) skew(8deg, 8deg); border-radius: 0 0 0 5px; }
 @media (max-width: 560px) { .py-pip-pop { left: 6px; bottom: 6px; } .py-pip-pop-fig { width: 78px; } .py-pip-pop-t { font-size: 16px; padding: 7px 12px; margin-bottom: 44px; } }
 @media (prefers-reduced-motion: reduce) { .py-pip-pop { transition: opacity .15s; transform: none; } }
+
+/* Pantallas grandes: el aviso (“Try again!”) ocupa el hueco entre la instrucción y las tarjetas sin moverlas */
+@media (min-width: 700px) {
+  .py-consigna { position: relative; }
+  .py-consigna .py-fb { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; white-space: nowrap; z-index: 2; }
+}
