@@ -518,12 +518,88 @@
   }
 
   var P = null; // estado del reproductor en memoria
+
+  /* ---------- Listening largo, como en el examen: se escucha la entrevista entera (dos veces) con todas las preguntas delante ---------- */
+  var LISTENING_LARGO = {
+    'pr-listen-b2': {
+      audio: 'learn-audio/inventor-completo.mp3',
+      dura: '2 min 15 s',
+      intro: 'You will hear an interview with a young inventor called Oliver Grant. For questions 1\u20137, choose the best answer (A, B or C). You will hear the recording twice.',
+      guion: [["Presenter", "Good morning and welcome to Young Minds. My guest today is seventeen-year-old Oliver Grant, who has just won a national prize for his invention. Oliver, how did it all start?"], ["Oliver", "Well, it actually started with my gran. She kept forgetting to water her plants, and they kept dying. So I thought, there must be a way to make the plants ask for water themselves."], ["Presenter", "And what exactly does your invention do?"], ["Oliver", "It's a small sensor that you push into the soil. When the soil gets too dry, it sends a message to your phone. At first I wanted it to water the plant automatically, but that made it far too big and expensive, so I kept it simple."], ["Presenter", "How long did it take you to build?"], ["Oliver", "About eight months in total. The first version was ready in six weeks, but it only worked for a couple of days before the battery died. Most of the time went into making the battery last longer. Now it lasts nearly a year."], ["Presenter", "Did anyone help you along the way?"], ["Oliver", "My physics teacher, Mrs Patel, was brilliant. She didn't give me the answers, though. Whenever I got stuck, she'd just ask me the right question, and I'd work it out myself. That was really frustrating at the time, but I learnt so much more that way."], ["Presenter", "You've just won the Young Inventor of the Year award. How did that feel?"], ["Oliver", "Honestly, I didn't expect it at all. The other finalists had much more complicated projects, like a robot that sorts rubbish. I think the judges liked mine because anyone could actually use it at home."], ["Presenter", "What are you going to do with the prize money?"], ["Oliver", "Part of it is going towards producing the first hundred sensors, which a local garden centre has offered to sell. The rest I'm saving for university. I'd love to study engineering, maybe in Manchester."], ["Presenter", "Finally, what advice would you give to other young people with an idea?"], ["Oliver", "Don't wait until it's perfect. My first version was terrible, but building it showed me what was wrong. If I'd waited until I had the perfect design in my head, I'd never have started."]]
+    }
+  };
+  var LL = null;
+  function vistaListeningLargo(el, id) {
+    var cfg = LISTENING_LARGO[id], cat = itemCat(id), qs = CONTENIDO[id].preguntas, MAX = 2;
+    if (!LL || LL.id !== id || LL.alumno !== alumnoId()) {
+      if (LL && LL.a) try { LL.a.pause(); } catch (e) {}
+      LL = { id: id, alumno: alumnoId(), resp: {}, escuchas: 0, sonando: false, hecho: false, t0: Date.now(), a: new Audio(cfg.audio) };
+      LL.a.preload = 'auto';
+    }
+    var a = LL.a;
+    function nResp() { return Object.keys(LL.resp).length; }
+    function pinta() {
+      var quedan = MAX - LL.escuchas, ok = 0, n = nResp();
+      qs.forEach(function (q) { if (LL.resp[q.id] === q.correctas[0]) ok++; });
+      var h = '<div class="la-pl franja-listening' + (LL.hecho ? ' la-pl-fin' : '') + '">';
+      h += '<header class="la-pl-top"><button type="button" class="la-pl-x" id="ll-salir" aria-label="Salir de la actividad">' + I('x', 22) + '</button>' +
+        '<div class="la-pl-tit"><b>' + esc(cat.t) + '</b><span>Listening · ' + esc(cat.nivel) + '</span></div>' +
+        (LL.hecho ? '' : '<div class="la-pl-prog"><span class="la-pl-num">' + n + ' de ' + qs.length + ' respondidas</span><div class="la-pl-barra" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="' + qs.length + '" aria-valuenow="' + n + '"><i style="width:' + (n / qs.length * 100) + '%"></i></div></div>') + '</header>';
+      h += '<main class="la-pl-cuerpo"><div class="la-pl-col">';
+      if (LL.hecho) h += '<section class="ll-nota"><p class="la-pre">Resultado</p><h1>' + ok + ' de ' + qs.length + ' correctas</h1><p class="gris">' + (ok === qs.length ? 'Perfecto. Has entendido toda la entrevista.' : ok >= 5 ? 'Muy bien. Repasa las que has fallado con la transcripción.' : 'Vuelve a escuchar la entrevista con la transcripción delante y fíjate en las frases clave.') + '</p></section>';
+      h += '<p class="ll-intro" lang="en-GB">' + esc(cfg.intro) + '</p>';
+      h += '<div class="la-audio ll-audio"><button type="button" class="la-audio-b" id="ll-play"' + (quedan <= 0 && !LL.sonando && !LL.hecho ? ' disabled' : '') + ' aria-label="' + (LL.sonando ? 'Pausar' : 'Reproducir la entrevista') + '">' + I(LL.sonando ? 'pause' : 'play', 26) + '</button>' +
+        '<div><b>' + (LL.sonando ? 'Reproduciendo\u2026' : LL.hecho ? 'Puedes volver a escucharla las veces que quieras' : quedan <= 0 ? 'Ya has usado las dos escuchas' : LL.escuchas ? 'Pulsa para la segunda escucha' : 'Pulsa para escuchar la entrevista') + '</b>' +
+        '<div class="ll-barra"><i id="ll-barra" style="width:' + (a.duration ? a.currentTime / a.duration * 100 : 0) + '%"></i></div>' +
+        '<small>' + (LL.hecho ? 'Entrevista completa · ' + cfg.dura : 'Escuchas: ' + LL.escuchas + ' de ' + MAX + ' · ' + cfg.dura) + '</small></div></div>';
+      h += '<ol class="la-exq la-exq-l" lang="en-GB">' + qs.map(function (q, i) {
+        var r = LL.resp[q.id], bienR = r === q.correctas[0];
+        return '<li><span class="la-exq-n">' + (i + 1) + '</span><div><p class="la-exq-q">' + esc(q.enunciado) + '</p><div class="la-exo" role="radiogroup" aria-label="Pregunta ' + (i + 1) + '">' +
+          q.opciones.map(function (o, k) {
+            var sel = r === o, bien = q.correctas[0] === o, cl = sel ? ' sel' : '';
+            if (LL.hecho) cl += bien ? ' ok' : sel ? ' mal' : '';
+            return '<button type="button" role="radio" aria-checked="' + sel + '" data-q="' + q.id + '" data-o="' + esc(o) + '" class="la-exo-b' + cl + '"' + (LL.hecho ? ' aria-disabled="true"' : '') + '><span class="la-op-l">' + 'ABC'[k] + '</span><span>' + esc(o) + '</span></button>';
+          }).join('') + '</div>' +
+          (LL.hecho ? '<p class="la-exfb ' + (bienR ? 'ok' : 'mal') + '">' + I(bienR ? 'circle-check' : 'circle-x', 16) + '<span><b lang="es">' + (bienR ? 'Correcto. ' : r ? 'No es correcto. ' : 'Sin responder. ') + '</b>' + esc(q.explicacion) + '</span></p>' : '') + '</div></li>';
+      }).join('') + '</ol>';
+      if (LL.hecho) h += '<details class="ll-trans"><summary>Ver la transcripción</summary><div lang="en-GB">' + cfg.guion.map(function (x) { return '<p><b>' + x[0] + ':</b> ' + esc(x[1]) + '</p>'; }).join('') + '</div></details>';
+      h += '</div></main>';
+      h += '<footer class="la-pl-pie">' + (LL.hecho
+        ? '<button type="button" class="lb lb-sec lb-gr" id="ll-otra">' + I('rotate-ccw', 18) + '<span>Repetir</span></button><span style="flex:1"></span><a class="lb lb-pri lb-gr" href="#/practice">Volver a Practice' + I('arrow-right', 18) + '</a>'
+        : '<span class="gris peq" style="flex:1">' + (n < qs.length ? 'Te faltan ' + (qs.length - n) + ' por responder' : 'Has respondido todas') + '</span><button type="button" class="lb lb-pri lb-gr" id="ll-fin"' + (n ? '' : ' disabled') + '>Comprobar respuestas' + I('arrow-right', 18) + '</button>') + '</footer></div>';
+      el.innerHTML = h; AQI.pinta(el); enlaza();
+    }
+    function repinta() { var y = window.scrollY; pinta(); window.scrollTo(0, y); }
+    function enlaza() {
+      $('#ll-salir').onclick = function () { try { a.pause(); } catch (e) {} LL.sonando = false; AQL.ir('practice'); };
+      $('#ll-play').onclick = function () {
+        if (LL.sonando) { a.pause(); return; }
+        if (!LL.hecho && (a.currentTime === 0 || a.ended)) { if (LL.escuchas >= MAX) return; LL.escuchas++; a.currentTime = 0; }
+        var p = a.play(); if (p && p.catch) p.catch(function () { LL.sonando = false; repinta(); });
+      };
+      $$('.la-exo-b', el).forEach(function (b) { b.onclick = function () { if (LL.hecho) return; LL.resp[b.dataset.q] = b.dataset.o; repinta(); }; });
+      var fin = $('#ll-fin'); if (fin) fin.onclick = function () {
+        var ok = 0; qs.forEach(function (q) { if (LL.resp[q.id] === q.correctas[0]) ok++; });
+        LL.hecho = true; try { a.pause(); } catch (e) {} a.currentTime = 0;
+        var al = alumnoId(), min = Math.max(1, Math.round((Date.now() - LL.t0) / 60000));
+        AQD.guardar(function (d) { d.practicaLearn = d.practicaLearn || []; d.practicaLearn.push({ alumno: al, id: id, aciertos: ok, total: qs.length, fecha: AQD.hoy(), minutos: min }); }, 'practica');
+        pinta(); window.scrollTo(0, 0);
+      };
+      var otra = $('#ll-otra'); if (otra) otra.onclick = function () { try { a.pause(); } catch (e) {} LL = null; vistaListeningLargo(el, id); window.scrollTo(0, 0); };
+    }
+    a.onplay = function () { LL.sonando = true; repinta(); };
+    a.onpause = function () { if (LL) { LL.sonando = false; repinta(); } };
+    a.onended = function () { if (LL) { LL.sonando = false; a.currentTime = 0; repinta(); } };
+    a.ontimeupdate = function () { var b = document.getElementById('ll-barra'); if (b && a.duration) b.style.width = (a.currentTime / a.duration * 100) + '%'; };
+    pinta();
+  }
   function vistaActividad(el, ctx) {
     asegura();
     var id = ctx.partes[1];
     var a = AQD.actividad(id);
     if (a && a.tipo === 'Writing') return vistaWriting(el, ctx, a);
     if (a && a.tipo === 'AQ Play') { AQL.ir('play'); return; }
+    if (LISTENING_LARGO[id]) return vistaListeningLargo(el, id);
     var f = fuente(id);
     if (!f) {
       el.innerHTML = '<div class="la-pl"><div class="la-pl-top"><a class="la-pl-x" href="#/inicio" aria-label="Volver a AQ Learn">' + I('x', 22) + '</a></div><div class="la-pl-cuerpo"><div class="la-pl-col"><h1 class="la-pl-h">Esta actividad no está disponible</h1><p class="gris">Puede que tu profesora la haya retirado o que aún no esté publicada.</p><p style="margin-top:20px"><a class="lb lb-pri" href="#/inicio">Volver a AQ Learn</a></p></div></div></div>';
