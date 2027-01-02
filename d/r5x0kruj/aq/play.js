@@ -76,6 +76,12 @@
     'congratulations, yellow team!': 'gana-yellow-team', 'congratulations, green team!': 'gana-green-team', 'oops! try again.': 'mal-oops' };
   var FRASE = { 'find the': 'f-find-the', 'touch the': 'f-touch-the', 'where is the': 'f-where-is-the', 'show me the': 'f-show-me-the' };
   var PALABRAS = null, TITULOS = null, ORDENES = null;
+  // Una sola voz para enunciados y palabras en cada partida: depende del tema (o de la escena en Picture Detective)
+  var VOZ_TEMA = { colours: 'lucy', classroom: 'julian', home: 'lucy', animals: 'julian', food: 'lucy' };
+  function vozProfe() {
+    if (idJuego === 'picture-detective' && P.ESCENAS && P.ESCENA) return P.ESCENAS.indexOf(P.ESCENA) % 2 ? 'julian' : 'lucy';
+    return (cfg && VOZ_TEMA[cfg.tema]) || 'lucy';
+  }
   function slugA(t) { return t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function indices() {
     if (PALABRAS) return; PALABRAS = {}; TITULOS = {}; ORDENES = {};
@@ -87,7 +93,8 @@
     var t = String(texto).trim(), l = t.toLowerCase(), m, out = [];
     function pip(f) { out.push(AUD + 'pip/' + f + '.mp3'); }
     function voz(f) { out.push(AUD + profe + '/' + f + '.mp3'); }
-    function pregunta(clave) { if (clave !== ultimaPregunta) { ultimaPregunta = clave; profe = profe === 'lucy' ? 'julian' : 'lucy'; } }
+    function pregunta() {}
+    profe = vozProfe();
     function resto(x) { // una parte de la frase: devuelve true si tiene audio
       x = x.trim(); var xl = x.toLowerCase(), mm;
       if (!x) return true;
@@ -569,7 +576,21 @@
     f.className = 'py-fb py-fb-' + tipo; f.setAttribute('lang', lang || 'en');
     f.innerHTML = (tipo === 'aviso' ? '<img src="' + UI + 'ui-cronometro.webp" alt="">' : '<i class="py-fb-ic" aria-hidden="true"></i>') + '<span>' + esc(texto) + '</span>';
     vivo(texto);
+    if (lang !== 'es') pipDice(tipo, texto);
   }
+  // Pip sale en la esquina cada vez que dice algo (ánimos, “Oops!”, “Time’s up!”)
+  var pipT = null;
+  function pipDice(tipo, texto) {
+    if (!conZorro) return;
+    var frase = tipo === 'ok' ? (String(texto).match(/^[^!]*!/) || [texto])[0] : tipo === 'mal' ? 'Oops! Try again.' : tipo === 'aviso' ? 'Time’s up!' : '';
+    if (!frase) return;
+    var d = document.getElementById('py-pip-pop');
+    if (!d) { d = document.createElement('div'); d.id = 'py-pip-pop'; d.className = 'py-pip-pop'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); }
+    d.innerHTML = '<div class="py-pip-pop-fig">' + P.zorro(tipo === 'ok' ? 'salta' : 'piensa', '') + '</div><p class="py-pip-pop-t" lang="en">' + esc(frase) + '</p>';
+    d.classList.remove('on'); void d.offsetWidth; d.classList.add('on');
+    clearTimeout(pipT); pipT = setTimeout(pipFuera, 1900);
+  }
+  function pipFuera() { clearTimeout(pipT); var d = document.getElementById('py-pip-pop'); if (d) d.classList.remove('on'); }
   function consigna(texto, conAudio, oculto) {
     var c = document.getElementById('py-consigna');
     c.innerHTML = (conAudio && G.tieneAudio ? '<button type="button" class="py-oir" data-acc="repetir" aria-label="Escuchar otra vez">' + I('volume-2', 30) + '</button>' : '') +
@@ -910,7 +931,7 @@
     raiz.oninput = function (e) { if (e.target.id === 'py-volumen') { Voz.vol = +e.target.value; } };
     raiz.onchange = function (e) { if (e.target.id === 'py-volumen') Voz.decir('Hello!', false); };
   }
-  function salir() { paraTiempo(); if (G) clearTimeout(G.tAvance); Voz.callar(); G = null; pantallaInicio(); window.scrollTo(0, 0); var m = document.getElementById('py-main'); if (m) m.focus(); }
+  function salir() { paraTiempo(); if (G) clearTimeout(G.tAvance); Voz.callar(); pipFuera(); G = null; pantallaInicio(); window.scrollTo(0, 0); var m = document.getElementById('py-main'); if (m) m.focus(); }
   function pantallaCompleta(si) {
     try {
       if (si && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
@@ -926,6 +947,7 @@
   });
 
   function final(cortada) {
+    pipFuera();
     paraTiempo(); if (G.tAvance) clearTimeout(G.tAvance);
     G.fin = true; var capa = document.getElementById('py-capa'); if (capa) { capa.hidden = true; }
     var h = '', titulo = '', fiesta = true; // confeti solo cuando ha ido todo bien (o hay un equipo ganador)
